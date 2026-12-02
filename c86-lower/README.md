@@ -52,6 +52,6 @@ Two independent checks were run; both pass.
 
    Output: `PASS MPFR hats leaves=30321 checks=60641 left=ok right=ok`.
 
-## Credits and AI use
+## Credits
 
-The base certificate and the MPFR checker are by W. Kirschenman (MIT License).  This work was prepared with AI assistance; models used: OpenAI GPT-6.2-Astra and Anthropic Claude Opus 5.5.
+The base certificate and the MPFR checker are by W. Kirschenman (MIT License).
