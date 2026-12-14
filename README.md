@@ -9,7 +9,7 @@ Certificates and replay scripts for bounds on constants recorded in [Optimizatio
 - [`real-grothendieck-constant/`](real-grothendieck-constant/): 1.77325029862512 < K_G^ℝ < 1.77966856 (real Grothendieck constant, constant 10a).
 - [`brun-constant/`](brun-constant/): B > 1.84180169665638 (Brun's constant, constant 81a).
 - [`kissing-numbers/`](kissing-numbers/): bounds on the kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128.
-- [`diagonal-ramsey/`](diagonal-ramsey/): a logarithmic second-order term in the lower bound for diagonal Ramsey numbers.
+- [`diagonal-ramsey/`](diagonal-ramsey/): C₁₇ < 3.44156 (growth constant of diagonal Ramsey numbers, constant 17a), and a logarithmic second-order term in the lower bound for R(k,k).
 - [`tsp-subtour-lp-gap/`](tsp-subtour-lp-gap/): C₇₅ ≤ 3/2 − 4.90·10⁻¹⁸ (metric TSP subtour-LP integrality gap, constant 75a).
 - [`stanley-wilf-1324/`](stanley-wilf-1324/): C₃₀ < 12.994 (Stanley–Wilf limit of the pattern 1324, constant 30a).
 
@@ -53,10 +53,14 @@ In dimensions 18, 19, 23 and 42 the proof keeps Kremer's three-point kernel coef
 
 ## Diagonal Ramsey numbers
 
-The diagonal Ramsey number R(k,k) is the least n such that every red/blue colouring of the edges of the complete graph Kₙ contains a monochromatic Kₖ; see [Wikipedia](https://en.wikipedia.org/wiki/Ramsey%27s_theorem). Spencer (1975) applied the Lovász local lemma to obtain R(k,k) ≥ (1+o(1))·(√2/e)·k·2^(k/2), and his argument gives R(k,k) > (√2/e)·2^(k/2)·(k − (3/2) ln k + O(1)). We prove that for every fixed ε > 0 and all sufficiently large k, R(k,k) > (√2/e)·2^(k/2)·(k + ½ ln k + ½ ln(2π) − 3 − ε); in particular R(k,k) − (√2/e)·k·2^(k/2) → ∞. The proof adapts the random recolouring method of Kozik and Shabanov to the hypergraph of k-cliques, which is far from simple.
+The diagonal Ramsey number R(k,k) is the least n such that every red/blue colouring of the edges of the complete graph Kₙ contains a monochromatic Kₖ; see [Wikipedia](https://en.wikipedia.org/wiki/Ramsey%27s_theorem).
 
-- Paper: [diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf](diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf) (LaTeX source alongside).
-- Zenodo: [doi:10.5281/zenodo.25196117](https://doi.org/10.5281/zenodo.25196117)
+Upper bound. The growth constant C₁₇ = lim R(k,k)^(1/k), with upper bounds read as bounds on the lim sup, is the constant 17a of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/17a.html), where the recorded upper bounds were 3.7992027396 (Gupta, Ndiaye, Norin and Wei) and, unverified, 3.6960839126; Chen, Fan and Wang ([arXiv:2612.04894](https://arxiv.org/abs/2612.04894)) prove R(k,k) ≤ 3.4451^k for all large k. We prove lim sup R(k,k)^(1/k) ≤ exp(424847900977699/343750000000000) = 3.4415473… < 3.44156, so R(k,k) ≤ 3.44156^k for all large k. The proof uses the score of Chen, Fan and Wang for two disjoint vertex sets and their off-diagonal bound log R(k,ℓ) ≤ 1.062857803645·k + 0.323622466355·ℓ + O(1) for k ≤ ℓ. The masses of all blue neighbourhoods used in the score recursion are computed from one row distribution. When the score is large, this distribution has small atoms, and if every blue neighbourhood had small mass, sampling from it would give an induced subgraph of too high red density; so in a range of values of the score only vertices of large blue mass need to be treated. Interpolating between this range and the score bounds already established gives a new score bound on the whole parameter range, and the argument is repeated after every red or blue choice. With density threshold 1/2 and weight 3/8, 141 interpolation steps at x = j/1000, 350 ≤ j ≤ 490, are checked in exact rational arithmetic.
+
+Lower bound. Spencer (1975) applied the Lovász local lemma to obtain R(k,k) ≥ (1+o(1))·(√2/e)·k·2^(k/2), and his argument gives R(k,k) > (√2/e)·2^(k/2)·(k − (3/2) ln k + O(1)). We prove that for every fixed ε > 0 and all sufficiently large k, R(k,k) > (√2/e)·2^(k/2)·(k + ½ ln k + ½ ln(2π) − 3 − ε); in particular R(k,k) − (√2/e)·k·2^(k/2) → ∞. The proof adapts the random recolouring method of Kozik and Shabanov to the hypergraph of k-cliques, which is far from simple.
+
+- Paper: [diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf](diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf) (LaTeX source alongside). The exact checker `verify_upper_bound.py` (Python standard library; `python3 -I -B verify_upper_bound.py`) is in the same directory.
+- Zenodo: [doi:10.5281/zenodo.25215303](https://doi.org/10.5281/zenodo.25215303) (version 2; version 1, with the lower bound only, is [doi:10.5281/zenodo.25196117](https://doi.org/10.5281/zenodo.25196117))
 
 ## Metric TSP subtour-LP integrality gap
 
