@@ -7,6 +7,7 @@ Certificates and replay scripts for bounds on constants recorded in [Optimizatio
 - [`erdos-minimum-overlap/`](erdos-minimum-overlap/): C₁b ≤ 0.380854886984126670 (Erdős minimum overlap constant, constant 1b).
 - [`cap-set-constant/`](cap-set-constant/): C₄ > 2.229710563 (cap set growth constant, constant 4a).
 - [`real-grothendieck-constant/`](real-grothendieck-constant/): 1.77325029862512 < K_G^ℝ < 1.77966856 (real Grothendieck constant, constant 10a).
+- [`brun-constant/`](brun-constant/): B > 1.84180169665638 (Brun's constant, constant 81a).
 - [`kissing-numbers/`](kissing-numbers/): bounds on the kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128.
 - [`diagonal-ramsey/`](diagonal-ramsey/): a logarithmic second-order term in the lower bound for diagonal Ramsey numbers.
 
@@ -32,6 +33,12 @@ Lower bound. Any odd sign game bounded uniformly in the dimension gives a lower 
 
 - Upper bound: [real-grothendieck-constant/PROOF.md](real-grothendieck-constant/PROOF.md). The exact checker `verify.py` (Python standard library) and `verify_tail.py` (python-flint), which bisects each of the 2048 tail panels of Du's certificate, are alongside.
 - Lower bounds: [real-grothendieck-constant/PROOF_lower.md](real-grothendieck-constant/PROOF_lower.md). The checkers `verify_lower.py` and `verify_fibres.py` (python-flint) are alongside.
+
+## Brun's constant
+
+Brun's constant B is the sum of 1/p + 1/(p+2) over all twin prime pairs (p, p+2); see [Wikipedia](https://en.wikipedia.org/wiki/Brun%27s_theorem). It is the constant 81a of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/81a.html), where the largest recorded lower bound was 1.840503 (Platt and Trudgian). We prove B ≥ B(10¹⁹) > 1.84180169665638. The inputs are Chaffin's corrected counts of twin prime pairs in short blocks up to 10¹⁹, the totals of the primes of all pairs at 10¹⁶, 10¹⁷, 10¹⁸ and 10¹⁹ (OEIS A118552), and Sorenson and Webster's value of B(10¹⁷). Bounded block by block, the pairs of every block could all sit at the far end at once; the totals rule this out. On each decade [A, 10A), a common term 2x/T² is added at every pair centre x and the decade's total of the primes is subtracted once, so that each block is bounded at its point closest to T. Since the centres are multiples of 6 avoiding ±1 modulo every prime from 5 to 53, at most (t/6)·∏(1 − 2/ℓ) + 3¹⁴ of them lie in any interval of length t, which bounds their distances to that point from below.
+
+- Proof: [brun-constant/PROOF.md](brun-constant/PROOF.md). The exact checker `verify.py` (Python standard library) is alongside; it reads Chaffin's block table from `Brun_Constant_v1_Lean.zip` in [Zenodo record 24686577](https://zenodo.org/records/24686577): `python3 -I -B verify.py Brun_Constant_v1_Lean.zip` (about 15 seconds).
 
 ## Kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128
 
