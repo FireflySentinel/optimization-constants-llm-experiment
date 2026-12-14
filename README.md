@@ -10,6 +10,7 @@ Certificates and replay scripts for bounds on constants recorded in [Optimizatio
 - [`brun-constant/`](brun-constant/): B > 1.84180169665638 (Brun's constant, constant 81a).
 - [`kissing-numbers/`](kissing-numbers/): bounds on the kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128.
 - [`diagonal-ramsey/`](diagonal-ramsey/): a logarithmic second-order term in the lower bound for diagonal Ramsey numbers.
+- [`tsp-subtour-lp-gap/`](tsp-subtour-lp-gap/): C₇₅ ≤ 3/2 − 4.90·10⁻¹⁸ (metric TSP subtour-LP integrality gap, constant 75a).
 
 ## Erdős minimum overlap problem
 
@@ -55,3 +56,9 @@ The diagonal Ramsey number R(k,k) is the least n such that every red/blue colour
 
 - Paper: [diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf](diagonal-ramsey/paper/diagonal_ramsey_lower_bound.pdf) (LaTeX source alongside).
 - Zenodo: [doi:10.5281/zenodo.25196117](https://doi.org/10.5281/zenodo.25196117)
+
+## Metric TSP subtour-LP integrality gap
+
+For a metric TSP instance with costs c, let TSP(c) be the cost of an optimal tour and SEP(c) the optimum of the subtour-elimination LP (degree 2 at every vertex, capacity at least 2 across every nontrivial cut, x ≥ 0). The supremum of TSP(c)/SEP(c) over all metric instances is the constant 75a of [Tao's table of optimization constants](https://teorth.github.io/optimizationproblems/constants/75a.html), conjectured to be 4/3, where the smallest recorded upper bound was 3/2 − 2.78621·10⁻¹⁸ (Z. Song, [arXiv:2609.34600](https://arxiv.org/abs/2609.34600)). We prove TSP(c) ≤ (3/2 − 4.90·10⁻¹⁸)·SEP(c) for every metric c. The proof draws the maximum-entropy spanning tree whose marginals are an optimal LP solution and writes the saving SEP(c)/2 − E J(T), where J(T) is the minimum cost of an O-join on the odd-degree vertices of the tree, through the LP dual of the O-join polytope as an integral over a threshold t with weight (2+t)⁻². At each t ≤ 1.97·10⁻⁹ it compares two independent trees on the same edge costs: the reduction vector built for one tree is priced with the cut weights of the other, which gives F(t) ≥ (k/(1+k) − 5t(2+t)/(1−t))·SEP(c) with k = 1.98·10⁻⁸. Cuts crossed on one side only are charged by their actual deficit, w(δS) ≤ x(O_S) + (2+t)·1_{M_P}, at total cost at most 5.1t times the cost of the bottom edges, and the hierarchy of near-minimum cuts is built with error 7t. Integrating over t gives the saving 392029921791/80000000157600000077618000000 > 4.90·10⁻¹⁸.
+
+- Proof: [tsp-subtour-lp-gap/PROOF.md](tsp-subtour-lp-gap/PROOF.md).
