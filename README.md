@@ -12,6 +12,7 @@ Proofs and checkers for bounds on mathematical constants, one folder each.
 | Diagonal Ramsey numbers (17a) | lim sup R(k,k)^(1/k) < 3.4271; R(k,k) − (√2/e)·k·2^(k/2) → ∞ | [paper](diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25218092) |
 | Stanley–Wilf limit of 1324 (30a) | C₃₀ < 12.994 | [paper](stanley-wilf-1324/paper/stanley-wilf-1324-12994.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217451) |
 | Square-lattice self-avoiding walk connective constant (38a) | μ > 2.632845 | [proof](saw-connective-constant/PROOF.md) |
+| Landau's constant (57b) | L ≥ 2581/5000 = 0.5162 | [proof](landau-constant/PROOF.md) |
 | Metric TSP subtour-LP gap (75a) | C₇₅ ≤ 3/2 − 4.90·10⁻¹⁸ | [proof](tsp-subtour-lp-gap/PROOF.md) |
 | Conway thrackle constant (78a) | C₇₈ ≤ 28/23 | [proof](conway-thrackle/PROOF.md) |
 | Brun's constant (81a) | 1.84180169665638 < B < 2.076423 | [lower](brun-constant/PROOF.md) · [upper](brun-constant/PROOF_upper.md) |
