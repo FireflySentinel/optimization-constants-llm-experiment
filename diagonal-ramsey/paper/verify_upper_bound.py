@@ -1,111 +1,171 @@
-"""Exact rational check of the fixed recursion in Section 7 of the paper
-(upper bound for diagonal Ramsey numbers). Uses only the Python standard library."""
+"""Exact rational check of the recursion in Section 3 of the paper
+(upper bound for diagonal Ramsey numbers). Uses only the Python standard library.
 
+log_hi: the rational upper bound for the logarithm; div_hi: the upper bound for D_p(r);
+initial: the initial pair bound; advance: one change of the weight;
+cut: the exponent bound at density p; seed: the choice of r in the initial pair bound;
+triangle: the recursion H(J, s, x, n); outer, inner: the two off-diagonal bounds;
+diagonal: the recursion at density 1/2 and the final exponent.
+"""
 from fractions import Fraction as Q
 
-
-def check(condition):
-    if not condition:
-        raise ArithmeticError("inequality fails")
-
-
-a = Q("1.062857803645")
-B = Q("1.38648027") - a
-half = Q(1, 2)
-gamma = Q("0.6195")
+INNER = (Q(".72"), Q(".525"))
+OUTER = (Q("1.066"), Q(".32002"))
 scale = 10**15
 
 
-def up(t):
-    return Q(-((-t * scale) // 1), scale)
+def check(ok):
+    if not ok:
+        raise ArithmeticError("inequality fails")
 
 
 def down(t):
     return Q((t * scale) // 1, scale)
 
 
+def up(t):
+    return -down(-t)
+
+
 def log_hi(t):
-    """Upper bound for log(t), with error strictly less than 3 / scale."""
-    u = (t - 1) / (t + 1)
-    check(isinstance(u, Q) and abs(u) <= Q(3, 5))
+    """Upper bound for log(t) from the atanh series, with all roundings upward."""
+    check(t > 0)
+    if t < Q(1, 4):
+        return log_hi(2 * t) + log_hi(Q(1, 2))
+    if t > 4:
+        return log_hi(t / 2) + log_hi(Q(2))
+    v = (t - 1) / (t + 1)
+    check(isinstance(v, Q) and abs(v) <= Q(3, 5))
+    u = -((-v * scale) // 1)
     power = u
-    value = Q(0)
-    for j in range(40):
-        value += 2 * power / (2 * j + 1)
-        power *= u * u
-    return down(value) + Q(2, scale)
+    total = 1
+    for j in range(1, 81, 2):
+        total -= (-2 * power) // j
+        power = -((-power * u * u) // (scale * scale))
+    return Q(total, scale)
 
 
-def divergence(p, r):
-    check(0 < p < 1 and 0 < r < 1)
+def div_hi(p, r):
+    check(0 < p < 1 and 0 <= r < 1)
     v = p + (1 - p) * r
     return v * log_hi(v / p) + (1 - v) * log_hi(1 - r)
 
 
-def density(p):
-    q = Q(".38") + Q(".48") * (p - half)
-    r = Q(".365") + Q(".95") * (p - half)
-    check(0 < q < 1 and 0 < r < 1)
-    v = (a - log_hi(1 / p)) / (log_hi(1 / (1 - q)) + q * (1 - r) / r)
-    c = divergence(p, r) + v * (log_hi(1 / q) - (1 - q) * (1 - r))
-    check(v > 0 and c > 0)
-    return up(a / (1 + v)), up((B + c) / (1 + v))
+def initial(p, s, r, red, intercept):
+    check(0 < s < 1 and 0 < r < 1)
+    L = log_hi(1 / (1 - s)) + s * (1 - r) / r
+    w = down((red - log_hi(1 / p)) / L)
+    C = up(div_hi(p, r) + w * (log_hi(1 / s) - (1 - s) * (1 - r)))
+    check(L > 0 and w > 0 and C > 0)
+    return w, red, intercept, C
 
 
-def symmetric_bound():
-    q, r, d = Q(".38"), Q(".365"), Q(".3434")
-    u = 1 - r
-    L = log_hi(1 / (1 - q)) + q * u / r
-    M = log_hi(1 / q) - (1 - q) * u
-    v = (a - log_hi(Q(2))) / L
-    D = divergence(half, r)
-    D1 = u * log_hi(1 + 2 * r / u) - 2 * r
-    f = a + B + D - 2 * gamma + (M - 2 * gamma) * v
-    df = -a + B + D + M * v - d * (D1 + 2 * (M - 2 * gamma) / L)
-    check(abs(df) < Q(".000019") and f < -Q(".000201"))
-    check(L > Q("1.13901") and M / L > Q(".50301"))
-    check(Q(".8") * a + Q("1.2") * B < 2 * gamma)
-    check(log_hi(Q(100, 43)) < a)
-    low, high = Q(".43"), Q(".57")
-    h = Q(".503")
-    check(r * r / (r + u * low) < h)
-    check(2 * gamma * d / Q("1.139") + (half + d - high) *
-          (r * r / (r + u * low) - h) - 2 * low * (h - r)
-          - 4 * u * r * low**2 / (2 * u * low + r) < 0)
+def advance(p, state, x, graph):
+    w, A, b, C = state
+    alpha, theta = graph
+    h = (1 - x) / x
+    L = log_hi(1 / (1 - x))
+    M = log_hi(1 / x)
+    z = h * (A - log_hi(1 / p) - w * L)
+    u = z / (1 - p)
+    if u <= 0:
+        r = Q(0)
+    else:
+        v = p * (1680 * u + 40 * u**3)
+        r = down(v / (v + 1680 - 840 * u + 180 * u**2 - 20 * u**3 + u**4))
+    D = div_hi(p, r)
+    den = M - theta - r * h * (alpha - L)
+    check(den > 0)
+    delta = down((C - D - w * M + r * z) / den)
+    check(delta > 0)
+    wn = w + delta
+    An = A + delta * alpha
+    Cn = C + delta * theta
+    zn = h * (An - log_hi(1 / p) - wn * L)
+    check(Cn >= D + wn * M - r * zn)
+    check(r * zn <= wn * (1 - x) * (1 - r))
+    return wn, up(An), b, up(Cn)
 
 
-def bound():
-    w, q = Q(3, 8), Q(".345")
-    L = log_hi(Q(2))
-    r = q / ((a - L) / w - log_hi(1 / (1 - q)) + q)
-    A, b = a, B
-    c = up(divergence(half, r) + w * (log_hi(1 / q) - (1 - q) * (1 - r)))
-    check(c > 0)
-    for j in range(350, 491):
-        x = Q(j, 1000)
-        alpha, theta = density(1 - x)
-        K, T = gamma + w * alpha, w * theta
-        h = (1 - x) / x
-        P = L + w * log_hi(1 / (1 - x))
-        z = h * (A - P)
-        r = down(z - z**3 / 3)
-        J = divergence(half, r) + w * log_hi(1 / x)
-        den = c - T + r * h * (A - K)
-        check(den > 0)
-        lam = (c - J + r * z) / den
-        check(0 < lam < 1)
-        A1 = (1 - lam) * A + lam * K
-        b1 = (1 - lam) * b + lam * gamma
-        c1 = (1 - lam) * c + lam * T
-        z1 = h * (A1 - P)
-        check(c1 == J - r * z1 and r * z1 <= w * (1 - r) * (1 - x))
-        A, b, c = up(A1), up(b1), up(c1)
-    value = (A + b + c) / (1 + w)
-    check(value < Q("1.235922") < log_hi(Q("3.44156")) - Q(3, scale))
-    return A, b, c, value
+def cut(state):
+    w, A, b, C = state
+    return up(A / (1 + w)), up((b + C) / (1 + w))
+
+
+
+def seed(p, s, red):
+    L = log_hi(1 / (1 - s))
+    target = (1 - s) * (red - log_hi(1 / p)) / (1 - p)
+    u = Q(1)
+    for _ in range(5):
+        Z = log_hi(1 + u / p)
+        B = s + L * u
+        u = down(u - (Z * B - target) / (L * Z + B / (p + u)))
+    return down(u / (1 + u))
+
+
+def triangle(line, s, X, m):
+    check(0 < s < X < 1)
+    nodes = []
+    for i in range(1, m + 1):
+        x = s + (X - s) * i / m
+        p = 1 - x
+        state = initial(p, s, seed(p, s, line[0]), *line)
+        for y, H in nodes:
+            state = advance(p, state, y, H)
+        nodes.append((x, cut(state)))
+    return nodes[-1][1]
+
+
+def outer():
+    x = Q(".345")
+    alpha, theta = triangle(INNER, Q(".195"), x, 48)
+    check(alpha <= OUTER[1] and max(theta, log_hi(1 / x)) <= OUTER[0])
+    return alpha, theta
+
+def inner():
+    a, b = INNER
+    cap = Q(".26")
+    check(OUTER[0] - OUTER[1] > a - b)
+    check(OUTER[0] * (1 - cap) + OUTER[1] * (1 + cap) <= a * (1 - cap) + b * (1 + cap))
+    y = Q(0)
+    count = 0
+    while y < cap:
+        v = Q(".37") * y
+        u = Q(".2") * y
+        A, B = triangle(OUTER, Q(".348") + u, Q(".5") + v, 24)
+        C, D = triangle(OUTER, Q(".348") - u, Q(".5") - v, 24)
+        check(A - B >= a - b)
+        check(A * (1 - y) + B * (1 + y) <= a * (1 - y) + b * (1 + y))
+        E = a - b + C - D
+        yn = min(cap, down((a + b - C - D) / E)) if E > 0 else cap
+        check(yn > y)
+        check(C + D + E * y <= a + b and C + D + E * yn <= a + b)
+        y = yn
+        count += 1
+    return count
+
+def diagonal():
+    H = {}
+    for i in range(174, 251):
+        p = 1 - Q(i, 500)
+        e = p - Q(1, 2)
+        s = Q(".348") + Q(".65") * e
+        state = initial(p, s, seed(p, s, OUTER[0]), *OUTER)
+        for j in range(174, i):
+            x = Q(j, 500)
+            if x >= s + Q(".001"):
+                state = advance(p, state, x, H[j])
+        H[i] = cut(state)
+    F = sum(H[250])
+    return state, F
 
 
 if __name__ == "__main__":
     check(2 * Q(3, 5)**81 / (81 * (1 - Q(3, 5)**2)) < Q(1, scale))
-    symmetric_bound()
-    print(*bound(), sep="\n")
+    print("I to O: (alpha, theta) =", outer())
+    print("O to I: number of intervals =", inner())
+    state, F = diagonal()
+    check(F < -log_hi(1 / Q("3.4271")))
+    print("diagonal: (w, A, b, C) =", state)
+    print("exponent =", F, "=", float(F))
