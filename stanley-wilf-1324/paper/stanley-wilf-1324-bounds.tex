@@ -1,0 +1,1260 @@
+\documentclass[11pt]{article}
+
+\usepackage[a4paper,margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{cite}
+\usepackage{url}
+\usepackage{booktabs}
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\usepackage{thm-restate}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\theoremstyle{plain}
+
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{definition}{Definition}{Definitions}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+\Crefname{table}{Table}{Tables}
+
+\numberwithin{equation}{section}
+
+\newcommand{\Av}{\mathrm{Av}}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cB}{\mathcal B}
+\newcommand{\cG}{\mathcal G}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\cR}{\mathcal R}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\cZ}{\mathcal Z}
+\newcommand{\bl}{\mathsf b}
+\newcommand{\rd}{\mathsf r}
+\newcommand{\epos}{\varepsilon_{\mathrm{pos}}}
+\newcommand{\eval}{\varepsilon_{\mathrm{val}}}
+\newcommand{\pre}{\operatorname{pre}}
+\newcommand{\post}{\operatorname{post}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\tV}{\widetilde V}
+\newcommand{\tN}{\widetilde N}
+
+\title{The growth rate of $1324$-avoiding permutations\\ is between $32/3$ and $12.994$}
+\author{Qiyuan (Alex) Gu\thanks{%
+University of Chicago,
+Chicago, IL, USA.
+Email: \texttt{phoenix1203@uchicago.edu}.}
+}
+\date{}
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Let $S_n$ be the number of permutations of length $n$ that avoid the pattern $1324$. We prove that the Stanley--Wilf limit $\lim_{n\to\infty}S_n^{1/n}$ is at least $32/3$ and less than $12.994$. Bevan, Brignall, Elvey Price and Pantone proved the bounds $10.27$ and $13.5$, and Brignall improved the upper bound to $13.167248$; the largest lower bound and the smallest upper bound recorded in the table of optimization constants of Tao and collaborators before this work were $10.4561$ and $13.080539616$. For the upper bound, we split every $1324$-avoider into a $213$-avoiding and a $132$-avoiding part, and use that it is determined by the two parts together with the interleavings of their points in the order of positions and in the order of values. Hölder's inequality then bounds $S_n$ by a weighted count of dominoes, which we control through a solution of its functional equation by a power series with nonnegative coefficients, and by a weighted sixth moment of the numbers of restricted shuffles of pairs of binary words, which we control by an explicit potential function. For the lower bound, we fill a descending staircase of cells with $213$-avoiding and $132$-avoiding permutations encoded by plane forests, and we let every cell be interleaved in all admissible ways with both of its neighbours. A correlation inequality for Galton--Watson forests separates neighbouring cells, and the resulting gain is estimated in terms of the sizes of the subtrees to the right of the vertices of the forests.
+\end{abstract}
+
+\section{Introduction}
+
+A permutation $\pi$ of $[n]=\{1,\dots,n\}$ \emph{contains} the pattern $1324$ if there are indices $i<j<k<l$ with $\pi(i)<\pi(k)<\pi(j)<\pi(l)$, and \emph{avoids} it otherwise. Let $\Av_n(1324)$ be the set of $1324$-avoiding permutations of $[n]$ and $S_n=|\Av_n(1324)|$. Since $S_{m+n}\ge S_mS_n$ for all $m,n\ge1$ (\Cref{lem:fekete}), the Stanley--Wilf limit
+\[
+C=\lim_{n\to\infty}S_n^{1/n}
+\]
+exists. It is the constant $C_{30}$ of the table of optimization constants~\cite{Tao26}, and its exact value is unknown.
+
+Bevan, Brignall, Elvey Price and Pantone~\cite{BBEP20} proved that $10.27\le C\le 13.5$. Their proof is based on the fact that every $1324$-avoider can be gridded in a descending staircase of cells which alternately avoid $213$ and $132$, and on the exact enumeration of \emph{dominoes}, the $1324$-avoiders gridded in two adjacent cells of this staircase. Brignall~\cite{Bri26} improved the upper bound to $13.167248$. Before this work, the largest lower bound and the smallest upper bound recorded in~\cite{Tao26} were $10.4561$ and $13.080539616$. We prove the following two bounds.
+
+\begin{restatable}{theorem}{upperThm}\label{thm:upper}
+The Stanley--Wilf limit of $1324$ satisfies
+\[
+C\le\left[\left(\frac{59514}{10000}\right)^{10}\left(\frac{59341}{25000}\right)^{12}\right]^{1/11}=12.9939949508\ldots .
+\]
+In particular, $C<12.994$.
+\end{restatable}
+
+\begin{restatable}{theorem}{lowerThm}\label{thm:lower}
+The Stanley--Wilf limit of $1324$ satisfies $C\ge 32/3$.
+\end{restatable}
+
+Together, the two theorems give $10.666<C<12.994$. We now describe the proofs, beginning with \Cref{thm:upper}.
+
+Colouring the points of a $1324$-avoider greedily from left to right, we split them into a $213$-avoiding set of blue points and a $132$-avoiding set of red points such that no red point lies northeast of a blue point (\Cref{lem:colouring}). Let $\sigma$ and $\tau$ be the permutations formed by the blue and by the red points. Moving all blue points above all red points, without changing the positions or the relative order of the values within each colour, produces a domino, and the same holds after the roles of positions and values are exchanged (\Cref{lem:projections}). Since the permutation is determined by $\sigma$, $\tau$ and the sets of positions and of values of its blue points, it follows that
+\[
+S_n\le\sum_{\sigma,\tau}F(\sigma,\tau)\,F(\sigma^{-1},\tau^{-1}),
+\]
+where $F(\sigma,\tau)$ is the number of dominoes with upper cell $\sigma$ and lower cell $\tau$ (\Cref{cor:product}).
+
+We apply Hölder's inequality with the exponents $11/5$, $11/5$ and $11$ to this sum (\Cref{prop:holder}). The first two factors are both equal to a count $D_n$ of dominoes in which every internal point has the weight $4/5$ and every run of internal points has the weight $8/9$; these two statistics were introduced by Brignall~\cite{Bri26}. Using the arch systems of~\cite{BBEP20}, we derive a functional equation with one catalytic variable for the generating function of $D_n$. A power series with nonnegative coefficients solves this equation, and it shows that the growth rate of $D_n$ is less than $5.9514$ (\Cref{prop:Dn}). The third factor is a weighted sixth moment $T_n$ of the number $s(u,v)$ of shuffles of two binary words $u$ and $v$ in which no letter $1$ of $v$ immediately follows a letter $1$ of $u$. Here $u$ records which blue points have a blue point to their northeast, and $v$ records which red points have a red point to their southwest (\Cref{lem:shuffle}).
+
+The main step of the proof of \Cref{thm:upper} is the bound $\limsup_{n\to\infty}T_n^{1/n}\le K^6$ with $K=59341/25000$ (\Cref{prop:Tn}). For a fixed word $u$, Minkowski's inequality bounds the $\ell^6$ norm of $s(u,\cdot)$ over the words of a given length by a recursion in that length (\Cref{lem:recursion}), and this recursion is closed by a potential on the words $u$ (\Cref{lem:potential}). We construct the potential letter by letter from two functions $p_0,p_1$ of one real variable, and we control the sum over $u$ by a second potential given by two binary sextic forms (\Cref{prop:blue}). The functions $p_0,p_1$ are defined by two polynomials of degree $11$, and all the inequalities required in \Cref{prop:blue} reduce to the positivity of the coefficients of four polynomials of degree $66$ and to a few comparisons of rational numbers (\Cref{lem:certificate}).
+
+For \Cref{thm:lower}, we fill the cells of the staircase of~\cite{BBEP20} alternately with $213$-avoiding and $132$-avoiding permutations. We encode both kinds of cells by plane forests, in such a way that the increasing pairs of points of a cell correspond to the pairs formed by a vertex and one of its descendants (\Cref{lem:forests}). A permutation obtained in this way avoids $1324$ as soon as every two adjacent cells do, and the number of admissible interleavings of two adjacent cells with forests $T$ and $U$ is the same number $f(T,U)$ for vertically and for horizontally adjacent cells (\Cref{lem:interleave-forests,lem:staircase}). We do not separate the dominoes by connecting cells as in~\cite{BBEP20}: every cell is interleaved in all admissible ways with both of its neighbours, so that the staircases are counted by sums of products $\prod_i f(T_{i-1},T_i)$ over sequences of forests. If $C<32/3$, the total weight of the staircases with $3h+1$ cells and the weight $3/32$ per point grows at most exponentially in $h$ (\Cref{lem:staircase-weight}).
+
+Two consecutive factors $f(T_{i-1},T_i)$ and $f(T_i,T_{i+1})$ depend on the whole forest $T_i$. We show that adding a leaf to a forest $S$ multiplies the total weight $\cH(S',S)$ of the configurations of two cells between the forests $S'$ and $S$ by at least $\theta=704/625$ (\Cref{prop:leaf}). Thus, after a normalization, $\cH$ is an increasing function of the numbers of children of the vertices of the forests at its two ends. If these forests are chosen as Galton--Watson forests with a geometric offspring distribution, Harris's inequality bounds the total weight of the staircase from below by the powers of a symmetric matrix indexed by the numbers of roots. The spectral radius of this matrix is therefore bounded, and this shows that a weighted sum $\cZ_v$ over pairs of adjacent cells converges (\Cref{prop:Zfinite}).
+
+For a fixed forest $T$, the generating function of the admissible interleavings of $T$ with all forests satisfies a linear recursion along the decomposition of $T$ into its last tree and the remaining forest, which we solve by the kernel method (\Cref{lem:kernel,lem:WT}). From this solution we derive a lower bound for this generating function in terms of the sum $\Lambda(T)=\sum_x\lambda^{d_x(T)}$, where $d_x(T)$ is the number of vertices in the subtrees of the siblings to the right of the vertex $x$ (\Cref{prop:Mbound}). Inserting this bound into $\cZ_v$, we find that if $C<32/3$, then for the pairs $(T,U)$ of forests weighted by their numbers of admissible interleavings, near the singularity of the generating function of dominoes, the average of $\Lambda(T)+\Lambda(\bar U)$ would have to exceed $\frac{33}{50}(|T|+|U|)$. We compute this average at the singularity from the functional equations of the generating functions in which the vertices of $T$ carry the weights $\lambda^{d_x(T)}$, and we find that it is smaller (\Cref{prop:density}). This contradiction proves \Cref{thm:lower} (\Cref{sec:lowerproof}).
+
+Apart from the arguments above, the proofs use only finitely many comparisons of rational numbers. We verified them in exact arithmetic with a short program which accompanies this paper and uses only the Python standard library.
+
+The paper is organized as follows. \Cref{sec:prelim} contains notation, the supermultiplicativity of $S_n$, and the definition and a characterization of dominoes. \Cref{sec:colouring,sec:holder,sec:dominoes,sec:fixed,sec:blue,sec:certificate} contain the proof of \Cref{thm:upper}. In \Cref{sec:colouring} we define the colouring and prove \Cref{cor:product}. In \Cref{sec:holder} we apply Hölder's inequality and deduce \Cref{thm:upper} from \Cref{prop:Dn,prop:Tn}. \Cref{prop:Dn} is proved in \Cref{sec:dominoes}, and \Cref{prop:Tn} in \Cref{sec:fixed,sec:blue,sec:certificate}. \Cref{sec:forests,sec:leaves,sec:harris,sec:fixedforest,sec:rightsubtrees,sec:density,sec:lowerproof} contain the proof of \Cref{thm:lower}. In \Cref{sec:forests} we encode the cells by forests and describe the staircases, in \Cref{sec:leaves} we study the effect of adding a leaf, and in \Cref{sec:harris} we prove the convergence of $\cZ_v$. \Cref{sec:fixedforest,sec:rightsubtrees} contain the recursion for a fixed forest and the resulting lower bound, \Cref{sec:density} contains the computation at the singularity, and \Cref{sec:lowerproof} completes the proof.
+
+\section{Preliminaries}\label{sec:prelim}
+
+The points of a permutation $\pi$ are the pairs $(i,\pi(i))$ in the plane, and $i$ and $\pi(i)$ are the position and the value of the point. A point $q$ lies \emph{northeast} of a point $p$ if $q$ is to the right of and above $p$, and \emph{southwest} of $p$ if $p$ is northeast of $q$. A finite set of points with distinct positions and distinct values contains a pattern if the permutation obtained by standardizing it does. Words are read from left to right; for a word $u=u_1\cdots u_a$ and $0\le k\le a$ we write $u_{>k}=u_{k+1}\cdots u_a$, so $u_{>0}=u$ and $u_{>a}$ is the empty word $\varnothing$.
+
+\begin{lemma}\label{lem:fekete}
+For all $m,n\ge1$ we have $S_{m+n}\ge S_mS_n$. Consequently, $\lim_{n\to\infty}S_n^{1/n}$ exists in $[1,\infty]$ and equals $\sup_{n\ge1}S_n^{1/n}$.
+\end{lemma}
+
+\begin{proof}
+Place a $1324$-avoider of length $m$ to the left of and above a $1324$-avoider of length $n$. The resulting permutation of length $m+n$ avoids $1324$: an occurrence of $1324$ cannot lie inside one of the two parts, and an occurrence meeting both parts would have its first point in the left part and its last point in the right part, so its first entry would exceed its last, whereas in $1324$ the first entry is the smaller. Different pairs of avoiders give different permutations, so $S_{m+n}\ge S_mS_n$. Hence $\log S_n$ is superadditive, and the claim follows from Fekete's lemma.
+\end{proof}
+
+\subsection{Dominoes}\label{sec:domino-def}
+
+Let $a,b\ge0$, $\sigma\in\Av_a(213)$ and $\tau\in\Av_b(132)$. An \emph{interleaving} for $(\sigma,\tau)$ is a word $\varepsilon\in\{\bl,\rd\}^{a+b}$ with $a$ letters $\bl$. It defines a permutation $\pi_\varepsilon$ of $[a+b]$: the positions of the letters $\bl$ carry the values $b+1,\dots,a+b$ in the relative order $\sigma$, and the positions of the letters $\rd$ carry the values $1,\dots,b$ in the relative order $\tau$. We call the points of $\pi_\varepsilon$ in $\bl$-positions blue and the others red. The interleaving is \emph{admissible} if $\pi_\varepsilon$ avoids $1324$, and we let $F(\sigma,\tau)$ be the number of admissible interleavings for $(\sigma,\tau)$.
+
+The coloured permutation $\pi_\varepsilon$, for $\varepsilon$ admissible, is a \emph{domino}~\cite{BBEP20}: a $1324$-avoiding permutation divided by a horizontal line into an upper cell, which avoids $213$, and a lower cell, which avoids $132$. Every domino with $n$ points arises from exactly one triple $(\sigma,\tau,\varepsilon)$ with $a+b=n$. Throughout, sums over $(\sigma,\tau)$ run over all $a,b\ge0$ with $a+b=n$ and all $\sigma\in\Av_a(213)$, $\tau\in\Av_b(132)$; one of the two colours may be empty.
+
+\begin{lemma}\label{lem:domino-pattern}
+Let $\varepsilon$ be an interleaving for $(\sigma,\tau)$. Then $\pi_\varepsilon$ contains $1324$ if and only if there are points $p_1,p_2,p_3,p_4$ of $\pi_\varepsilon$, in this order from left to right, such that $p_1,p_3$ are red, $p_2,p_4$ are blue, $p_3$ lies northeast of $p_1$, and $p_4$ lies northeast of $p_2$.
+\end{lemma}
+
+\begin{proof}
+If such points exist, then the values satisfy $\pi_\varepsilon(p_1)<\pi_\varepsilon(p_3)<\pi_\varepsilon(p_2)<\pi_\varepsilon(p_4)$, because every red point lies below every blue point, so they form a $1324$. Conversely, suppose that $\pi_\varepsilon$ contains $1324$ at the points $p_1,p_2,p_3,p_4$, from left to right, so that $\pi_\varepsilon(p_1)<\pi_\varepsilon(p_3)<\pi_\varepsilon(p_2)<\pi_\varepsilon(p_4)$. The blue points among them are those with the largest values. If at most one of them is blue, then $p_1,p_2,p_3$ are red and form a $132$; if at least three of them are blue, then $p_2,p_3,p_4$ are blue and form a $213$. Both are impossible, since $\tau$ avoids $132$ and $\sigma$ avoids $213$. Hence $p_2,p_4$ are blue and $p_1,p_3$ are red, and the inequalities $\pi_\varepsilon(p_1)<\pi_\varepsilon(p_3)$ and $\pi_\varepsilon(p_2)<\pi_\varepsilon(p_4)$ say that $p_3$ lies northeast of $p_1$ and $p_4$ northeast of $p_2$.
+\end{proof}
+
+\section{A colouring of $1324$-avoiding permutations}\label{sec:colouring}
+
+\subsection{A greedy colouring}\label{sec:greedy}
+
+Let $\pi\in\Av_n(1324)$. Colour the points of $\pi$ from left to right as follows: the current point is coloured blue if it lies above some point already coloured blue, or if colouring it red would create an occurrence of $132$ among the red points; otherwise it is coloured red.
+
+\begin{lemma}\label{lem:colouring}
+The colouring has the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The red points avoid $132$.
+\item No red point lies northeast of a blue point.
+\item The blue points avoid $213$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) holds by construction, and (b) holds because a point northeast of a blue point lies above a point already coloured blue when it is reached.
+
+(c) Suppose that three blue points $b,c,d$, in this order from left to right, have values $c<b<d$. No point to the left of $b$ has value smaller than $c$, since it would form a $1324$ with $b,c,d$. Let $e$ be the leftmost blue point with value at most $c$. Then $e$ lies to the right of $b$, and $e$ is $c$ or lies to the left of $c$. No blue point to the left of $e$ has a smaller value, so $e$ was coloured blue because colouring it red would have created a red $132$: there are red points $f,g$ to the left of $e$, in this order, with $f<e<g$. Since $f<c$, the point $f$ lies to the right of $b$, and hence so does $g$. As $g$ is red and to the right of the blue point $b$, (b) gives $g<b$. Now $f,g,e,d$ occur in this order from left to right and $f<e<g<b<d$, so they form a $1324$, a contradiction.
+\end{proof}
+
+\subsection{Interleavings in the order of positions and of values}\label{sec:twoproj}
+
+For $\pi\in\Av_n(1324)$ coloured as in \Cref{lem:colouring}, let $\sigma$ and $\tau$ be the standardizations of the blue and of the red points, let $\epos(\pi)$ be the word of colours read in increasing order of position, and let $\eval(\pi)$ be the word of colours read in increasing order of value.
+
+\begin{lemma}\label{lem:projections}
+The word $\epos(\pi)$ is an admissible interleaving for $(\sigma,\tau)$, and $\eval(\pi)$ is an admissible interleaving for $(\sigma^{-1},\tau^{-1})$.
+\end{lemma}
+
+\begin{proof}
+The permutation $\pi'=\pi_{\epos(\pi)}$ is obtained from $\pi$ by moving all blue points above all red points, keeping all positions and the relative order of the values within each colour. Suppose that $\pi'$ contains $1324$. By \Cref{lem:domino-pattern} there are points $p_1,p_2,p_3,p_4$, from left to right, such that $p_1,p_3$ are red, $p_2,p_4$ are blue, $\pi'(p_1)<\pi'(p_3)$ and $\pi'(p_2)<\pi'(p_4)$. These two inequalities concern points of the same colour, so they also hold in $\pi$. In $\pi$, the red point $p_3$ lies to the right of the blue point $p_2$, so $\pi(p_3)<\pi(p_2)$ by \Cref{lem:colouring}(b). Hence $\pi(p_1)<\pi(p_3)<\pi(p_2)<\pi(p_4)$, and $p_1,p_2,p_3,p_4$ form a $1324$ in $\pi$, a contradiction.
+
+For the second statement, consider $\pi^{-1}$, whose points are the reflections $(\pi(i),i)$ of the points of $\pi$ in the main diagonal, and give each reflected point the colour of the original point. The reflection maps northeast to northeast, and each of the patterns $132$, $213$ and $1324$ is its own inverse. Hence $\pi^{-1}$ avoids $1324$ and its colouring has the properties (a)--(c) of \Cref{lem:colouring}, which are the only properties used above. Its blue and red points standardize to $\sigma^{-1}$ and $\tau^{-1}$, and its colours read in position order form the word $\eval(\pi)$. The argument of the first paragraph therefore shows that $\eval(\pi)$ is admissible for $(\sigma^{-1},\tau^{-1})$.
+\end{proof}
+
+Let $G(\sigma,\tau)=F(\sigma^{-1},\tau^{-1})$ be the number of admissible interleavings for $(\sigma^{-1},\tau^{-1})$.
+
+\begin{corollary}\label{cor:product}
+For every $n\ge1$,
+\[
+S_n\le\sum_{\sigma,\tau}F(\sigma,\tau)\,G(\sigma,\tau).
+\]
+\end{corollary}
+
+\begin{proof}
+The map $\pi\mapsto(\sigma,\tau,\epos(\pi),\eval(\pi))$ is injective, because $\epos(\pi)$ gives the set of positions of the blue points, $\eval(\pi)$ gives the set of their values, and together with $\sigma$ and $\tau$ this determines $\pi$. By \Cref{lem:projections}, for fixed $(\sigma,\tau)$ the image lies in a set of size $F(\sigma,\tau)G(\sigma,\tau)$.
+\end{proof}
+
+\subsection{Labels and words}\label{sec:labels}
+
+Label a blue point $1$ if some blue point lies northeast of it, and $0$ otherwise. Label a red point $1$ if some red point lies southwest of it, and $0$ otherwise. The labels of the blue points depend only on $\sigma$, and those of the red points only on $\tau$. Let $X=X(\sigma,\tau)$ be the ordered pair of binary words obtained by reading the labels of the blue points and of the red points, each in increasing order of position, and let $Y=Y(\sigma,\tau)$ be the pair obtained by reading them in increasing order of value. For a pair $Z=(u,v)$ of binary words, let $i(Z)$ be the total number of letters $1$ in $u$ and $v$, and let $r(Z)$ be the number of maximal runs of $1$s in $u$ plus the number in $v$. Clearly $i(X)=i(Y)$, and we write $i=i(\sigma,\tau)$ for this number. Reflection in the main diagonal maps northeast to northeast and southwest to southwest and exchanges positions with values, so
+\begin{equation}\label{eq:XYswap}
+X(\sigma^{-1},\tau^{-1})=Y(\sigma,\tau),\qquad Y(\sigma^{-1},\tau^{-1})=X(\sigma,\tau).
+\end{equation}
+
+\begin{lemma}\label{lem:injective}
+The map $(\sigma,\tau)\mapsto(X(\sigma,\tau),Y(\sigma,\tau))$ is injective.
+\end{lemma}
+
+\begin{proof}
+The red points labelled $0$ are the left-to-right minima of $\tau$. The second word of $X$ gives their positions and the second word of $Y$ gives their values. Left-to-right minima decrease from left to right, so the $k$-th leftmost of them has the $k$-th largest of these values. The remaining positions are filled from left to right, and each receives the smallest unused value that exceeds the value of the last left-to-right minimum to its left: if it received a larger value, then a smaller unused value above that minimum would appear later, and the three points would form a $132$. Hence $\tau$ is determined. Rotating by $180^\circ$, which reverses both the order of positions and the order of values, maps $\Av(213)$ to $\Av(132)$ and the blue points with a blue point to their northeast to the points with a point to their southwest, so $\sigma$ is determined in the same way.
+\end{proof}
+
+For a pair $Z=(u,v)$ of binary words, a \emph{shuffle} of $u$ and $v$ is a word obtained by interleaving the letters of $u$ and of $v$, keeping the order within each of them. Let $s(Z)=s(u,v)$ be the number of shuffles of $u$ and $v$ in which no letter $1$ of $v$ immediately follows a letter $1$ of $u$. In what follows, $u$ stands for a word of labels of blue points and $v$ for a word of labels of red points.
+
+\begin{lemma}\label{lem:shuffle}
+$F(\sigma,\tau)\le s(X(\sigma,\tau))$ and $G(\sigma,\tau)\le s(Y(\sigma,\tau))$.
+\end{lemma}
+
+\begin{proof}
+Writing the label of each point in place of its colour turns an interleaving for $(\sigma,\tau)$ into a shuffle of the two words of $X(\sigma,\tau)$, and this correspondence is injective. Suppose that $\varepsilon$ is admissible but that in $\pi_\varepsilon$ a red point $p_3$ labelled $1$ immediately follows a blue point $p_2$ labelled $1$ in position order. Let $p_1$ be a red point southwest of $p_3$ and $p_4$ a blue point northeast of $p_2$. Then $p_1$ lies to the left of $p_3$, and hence to the left of $p_2$, and $p_4$ lies to the right of $p_2$, and hence to the right of $p_3$. By \Cref{lem:domino-pattern}, the points $p_1,p_2,p_3,p_4$ form a $1324$, a contradiction. This proves the first inequality, and the second follows from it applied to $(\sigma^{-1},\tau^{-1})$, by \eqref{eq:XYswap}.
+\end{proof}
+
+\section{Reduction to a sixth moment}\label{sec:holder}
+
+In this section we bound $S_n$ by a product of two weighted counts of dominoes and a weighted sixth moment of numbers of shuffles, and we deduce \Cref{thm:upper} from bounds on the growth rates of these quantities.
+
+\subsection{Hölder's inequality}\label{sec:hoelder}
+
+Fix
+\[
+x=\frac45,\qquad y=\frac89,\qquad t=x^{-5},\qquad q=y^{-5},
+\]
+and define
+\begin{align}
+D_n&=\sum_{\sigma,\tau}F(\sigma,\tau)\,x^{i(\sigma,\tau)}y^{r(Y(\sigma,\tau))},\label{eq:Dn}\\
+W(Z)&=t^{i(Z)}q^{r(Z)}s(Z)^6,\qquad T_n=\sum_{|u|+|v|=n}W(u,v),\notag
+\end{align}
+where $T_n$ is a sum over all pairs of binary words of total length $n$. The bijection $(\sigma,\tau)\mapsto(\sigma^{-1},\tau^{-1})$ of the index set exchanges $F$ and $G$, exchanges $X$ and $Y$ by \eqref{eq:XYswap}, and preserves $i$; hence also
+\[
+D_n=\sum_{\sigma,\tau}G(\sigma,\tau)\,x^{i(\sigma,\tau)}y^{r(X(\sigma,\tau))}.
+\]
+
+\begin{proposition}\label{prop:holder}
+$S_n\le D_n^{10/11}\,T_n^{2/11}$.
+\end{proposition}
+
+\begin{proof}
+Fix $(\sigma,\tau)$ and write $F,G,X,Y,i$ for the corresponding quantities. Since $x^{10/11}t^{2/11}=1$ and $y^{5/11}q^{1/11}=1$,
+\[
+\bigl(Fx^iy^{r(Y)}\bigr)^{5/11}\bigl(Gx^iy^{r(X)}\bigr)^{5/11}\bigl(W(X)W(Y)\bigr)^{1/11}
+=(FG)^{5/11}\bigl(s(X)s(Y)\bigr)^{6/11}\ge FG
+\]
+by \Cref{lem:shuffle}. Summing over $(\sigma,\tau)$ and applying \Cref{cor:product} and Hölder's inequality with the exponents $11/5$, $11/5$ and $11$ gives
+\[
+S_n\le D_n^{5/11}D_n^{5/11}\Bigl(\sum_{\sigma,\tau}W(X)W(Y)\Bigr)^{1/11}.
+\]
+By \Cref{lem:injective}, distinct $(\sigma,\tau)$ give distinct pairs $(X,Y)$, and each of $X$ and $Y$ is a pair of binary words of total length $n$. Hence the last sum is at most $T_n^2$.
+\end{proof}
+
+\subsection{Proof of \Cref{thm:upper}}\label{sec:mainproof}
+
+We bound the growth rates of the two factors in \Cref{prop:holder} as follows.
+
+\begin{proposition}\label{prop:Dn}
+Let $M=59514/10000$. Then $\limsup_{n\to\infty}D_n^{1/n}<M$.
+\end{proposition}
+
+\begin{proposition}\label{prop:Tn}
+Let $K=59341/25000$. Then $\limsup_{n\to\infty}T_n^{1/n}\le K^6$.
+\end{proposition}
+
+\Cref{prop:Dn} is proved in \Cref{sec:dominoes}, and \Cref{prop:Tn} in \Cref{sec:fixed,sec:blue,sec:certificate}. We now deduce \Cref{thm:upper} from them.
+
+\upperThm*
+
+\begin{proof}
+By \Cref{prop:holder}, $S_n^{1/n}\le\bigl(D_n^{1/n}\bigr)^{10/11}\bigl(T_n^{1/n}\bigr)^{2/11}$, so \Cref{prop:Dn,prop:Tn} give
+\[
+\limsup_{n\to\infty}S_n^{1/n}\le M^{10/11}K^{12/11}<\frac{6497}{500}
+\]
+by \Cref{lem:certificate}(f). By \Cref{lem:fekete}, the limit $C$ exists and is equal to $\limsup_{n\to\infty}S_n^{1/n}$.
+\end{proof}
+
+\section{The weighted count of dominoes}\label{sec:dominoes}
+
+In this section we prove \Cref{prop:Dn}. For a domino $\delta=\pi_\varepsilon$, where $\varepsilon$ is an admissible interleaving for $(\sigma,\tau)$, a blue point is labelled $1$ in \Cref{sec:labels} exactly when it is not a right-to-left maximum of the blue points, and a red point exactly when it is not a left-to-right minimum of the red points. These are the \emph{internal} points of~\cite{Bri26}, and $D_n$ is the sum of $x^{i}y^{r}$ over all dominoes with $n$ points, where $i$ is the number of internal points and $r$ is the number of maximal runs of internal points of each colour in the order of values. We bound $D_n$ by means of the arch systems of~\cite{BBEP20}.
+
+\subsection{Arch systems}\label{sec:arches}
+
+Let $\pi$ be a permutation of length $m$. An \emph{arc} of $\pi$ is a pair $(i,j)$ of positions with $i<j$ and $\pi(j)=\pi(i)+1$; its left end is $i$ and its right end is $j$. The set of arcs of $\pi$ is its \emph{arch system}~\cite{BBEP20}. Two arcs $(i,j)$ and $(i',j')$ \emph{cross} if $i<i'<j<j'$ or $i'<i<j'<j$. A \emph{chain} is a sequence of positions $i_0<i_1<\dots<i_k$, $k\ge0$, such that $(i_{l-1},i_l)$ is an arc for $1\le l\le k$, and it has $k$ arcs. Since the values along a chain are consecutive integers, every position lies in exactly one maximal chain.
+
+\begin{lemma}\label{lem:arch}
+Let $\pi$ be a permutation which avoids $213$ or avoids $132$.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item No two arcs of $\pi$ cross, and every position is the left end of at most one arc and the right end of at most one arc.
+\item If it is known which of the two patterns $\pi$ avoids, then $\pi$ is determined by its arch system.
+\item If $\pi$ avoids $213$, then a point of $\pi$ has a point northeast of it if and only if its position is the left end of an arc. If $\pi$ avoids $132$, then a point of $\pi$ has a point southwest of it if and only if its position is the right end of an arc.
+\item Label each point of $\pi$ as in \textup{(c)}: with $1$ if its position is the left end of an arc in the first case, and the right end of an arc in the second case, and with $0$ otherwise. Read the labels in increasing order of value. Then the maximal runs of $1$s correspond bijectively to the maximal chains with at least one arc, and the run corresponding to a chain with $k$ arcs has length $k$.
+\end{enumerate}
+\end{lemma}
+
+Parts (a) and (b) are contained in~\cite[Proposition~3.2]{BBEP20}; we include the short proofs.
+
+\begin{proof}
+(a) Let $(i,j)$ and $(i',j')$ be arcs with $i<i'<j<j'$, and put $c=\pi(i)$ and $c'=\pi(i')$. The values at $i,i',j,j'$ are $c,c',c+1,c'+1$. If $c<c'$, then $c+1<c'$ and these four points form a $1324$; if $c>c'$, then $c'+1<c$ and they form a $3142$. Both patterns contain $213$ and $132$. The second statement holds because the values $\pi(i)\pm1$ are attained at only one position each.
+
+(b) Suppose that $\pi$ avoids $213$, and let $c$ be its last value. The values $1,\dots,c-1$ occur in increasing order, since an inversion among them would form a $213$ with the last point. Hence the positions of the values $1,\dots,c$ form a chain ending at the last position, and this chain is maximal at its start because no value precedes $1$. Thus the arch system determines the position $i_0$ of the value $1$. Every value to the left of $i_0$ exceeds every value to its right, since otherwise two such values would form a $213$ together with the value $1$. The arcs not incident with $i_0$ join positions on the same side of $i_0$, because an arc goes from a value $c'$ to $c'+1$ and the values to the right of $i_0$ are smaller than those to the left. Hence deleting $i_0$ and the arcs incident with it leaves the arch systems of the standardizations of the two sides, which determine the two sides by induction; since the sides have known lengths and known sets of values, $\pi$ is determined. The case of $132$ follows by rotating by $180^\circ$, which maps $\Av(132)$ to $\Av(213)$ and arcs to arcs.
+
+(c) Suppose that $\pi$ avoids $213$ and that the point with value $c$ has a point with a larger value to its right. If the point with value $c+1$ were to its left, these three points would form a $213$; hence $c+1$ lies to the right of $c$, and the position of $c$ is a left end. The converse is clear. The case of $132$ is symmetric: if the point with value $c$ has a point with a smaller value to its left, then $c-1$ lies to the left of $c$, since otherwise the three points would form a $132$.
+
+(d) Suppose that $\pi$ avoids $213$, and let $i_0<\dots<i_k$ be a maximal chain with $k\ge1$ arcs, with values $c,\dots,c+k$. The points with the values $c,\dots,c+k-1$ are left ends and are labelled $1$. The point with value $c+k$ is not a left end, by the maximality of the chain, and if $c>1$, the point with value $c-1$ is not a left end either, since an arc from it would end at $i_0$. Hence the values of the chain contain a maximal run of $k$ letters $1$, and since every left end lies in a maximal chain with at least one arc, this gives the bijection. The case of $132$ is the same with right ends and the values $c+1,\dots,c+k$.
+\end{proof}
+
+\subsection{Coloured arch configurations}\label{sec:configurations}
+
+A \emph{coloured arch configuration} on $n$ points consists of a word in $\{\bl,\rd\}^n$, whose positions we call blue and red points, and a set of arcs $(p,p')$ with $p<p'$, each joining two points of the same colour; we speak of blue and red arcs. Let $\cG_n$ be the set of coloured arch configurations on $n$ points with the following two properties.
+\begin{enumerate}[label=\textup{(G\arabic*)}]
+\item No two arcs of the same colour cross, and every point is the left end of at most one arc and the right end of at most one arc.
+\item There are no red arc $(p,p')$ and blue arc $(q,q')$ with $p<q<p'<q'$.
+\end{enumerate}
+Chains are defined as before, with arcs of one colour. For $\Gamma\in\cG_n$ let $a(\Gamma)$ be its number of arcs and $c(\Gamma)$ its number of maximal chains with at least one arc.
+
+For a domino $\delta=\pi_\varepsilon$, with $\varepsilon$ an admissible interleaving for $(\sigma,\tau)$, let $\Gamma(\delta)$ be the coloured arch configuration consisting of the word $\varepsilon$ and of the arcs $(p,p')$ such that $p,p'$ have the same colour and $\pi_\varepsilon(p')=\pi_\varepsilon(p)+1$. Its blue arcs form the arch system of $\sigma$, transferred to the blue points, and its red arcs form that of $\tau$.
+
+\begin{lemma}\label{lem:configurations}
+For every domino $\delta$ with $n$ points, $\Gamma(\delta)\in\cG_n$, the configuration $\Gamma(\delta)$ determines $\delta$, and $\delta$ has $a(\Gamma(\delta))$ internal points and $c(\Gamma(\delta))$ maximal runs of internal points. Consequently,
+\[
+D_n\le\sum_{\Gamma\in\cG_n}x^{a(\Gamma)}y^{c(\Gamma)}.
+\]
+\end{lemma}
+
+\begin{proof}
+(G1) follows from \Cref{lem:arch}(a). If a red arc $(p,p')$ and a blue arc $(q,q')$ satisfied $p<q<p'<q'$, then $p'$ would lie northeast of $p$ and $q'$ northeast of $q$, and \Cref{lem:domino-pattern} would give a $1324$ in $\delta$; this proves (G2). The word $\varepsilon$ and the arch systems of $\sigma$ and $\tau$ determine $\delta$ by \Cref{lem:arch}(b). The statement on internal points follows from \Cref{lem:arch}(c) and~(d), and the inequality follows from \eqref{eq:Dn}, since every domino arises from exactly one triple $(\sigma,\tau,\varepsilon)$.
+\end{proof}
+
+\subsection{A functional equation}\label{sec:fe}
+
+We count the configurations in $\cG_n$ by adding points from left to right. A \emph{prefix} on $m$ points is a coloured arch configuration on $m$ points together with a set of red points, called the left ends of \emph{open} arcs, such that every point is the left end of at most one arc or open arc, (G1) and (G2) hold, and no red arc $(p',p'')$ satisfies $p'<p<p''$ for the left end $p$ of an open arc. Thus an open arc behaves like a red arc whose right end lies to the right of all points. A maximal chain is \emph{finished} if its last point is not the left end of an open arc. The weight of a prefix with $m$ points, $a$ arcs, $o$ open arcs and $c$ finished maximal chains with at least one arc is $z^mx^ay^cv^o$. Let
+\[
+A(v)=\sum_{\text{prefixes}}z^mx^ay^cv^o,\qquad D=A(0).
+\]
+For each $m$ there are finitely many prefixes on $m$ points, so $A(v)$ is a formal power series in $z$ whose coefficients are polynomials in $v$. The prefixes without open arcs are exactly the configurations in $\cG_m$, so \Cref{lem:configurations} gives $D_n\le[z^n]D$ for all $n$.
+
+\begin{lemma}\label{lem:fe}
+The series $A(v)$ satisfies
+\begin{equation}\label{eq:fe}
+A(v)=1+2zA(v)+zvA(v)+xz\Bigl(1+\frac yv\Bigr)\bigl(A(v)-D\bigr)+\frac{xyz^2A(v)^2}{1-xzA(v)}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The term $1$ accounts for the empty prefix. Let $\Pi$ be a prefix on $m\ge1$ points with last point $\ell$. The point $\ell$ is not the left end of an arc, and if it is blue, it is not the left end of an open arc. There are four cases.
+
+\emph{(i) $\ell$ is not an end of an arc or of an open arc.} Deleting $\ell$ gives a prefix, and conversely a point of either colour without arcs may be added to any prefix. This gives $2zA(v)$.
+
+\emph{(ii) $\ell$ is red, the left end of an open arc, and not the right end of an arc.} As in (i), this gives $zvA(v)$.
+
+\emph{(iii) $\ell$ is red and the right end of an arc $(p,\ell)$.} Delete $\ell$, together with its open arc if it has one, and declare $p$ to be the left end of an open arc. The result is a prefix $\Pi'$, because a red arc $(p',p'')$ with $p'<p<p''$ would cross $(p,\ell)$. In $\Pi'$, the point $p$ is the largest left end of an open arc, because an open arc of $\Pi$ with left end $p''>p$ would satisfy $p<p''<\ell$ and would be enclosed by the red arc $(p,\ell)$. Conversely, let $\Pi'$ be a prefix with at least one open arc, let $p$ be the largest left end of an open arc, and add a red point $\ell$ which closes the open arc at $p$ into the arc $(p,\ell)$ and which is or is not the left end of a new open arc. The result is a prefix: a red arc $(p',p'')$ crossing $(p,\ell)$ would satisfy $p'<p<p''$, contrary to the definition of $\Pi'$; the other open arcs have left ends smaller than $p$; and (G2) cannot fail for $(p,\ell)$, because all blue arcs end before $\ell$. The arc $(p,\ell)$ contributes the factor $x$. If $\ell$ is the left end of a new open arc, the numbers of open arcs and of finished chains do not change; otherwise the maximal chain ending at $\ell$ becomes finished and the number of open arcs decreases by one. This gives $xz(1+y/v)(A(v)-A(0))$.
+
+\emph{(iv) $\ell$ is blue and the right end of an arc.} Let $p_0<p_1<\dots<p_k=\ell$ be the maximal chain ending at $\ell$, where $k\ge1$. Let $I_0$ be the set of points to the left of $p_0$, and $I_j$ the set of points strictly between $p_{j-1}$ and $p_j$ for $1\le j\le k$. We claim that every arc of $\Pi$ which is not an arc of the chain has both ends in the same set $I_j$, and that every open arc has its left end in some $I_j$. The only arcs at the points $p_j$ are the arcs of the chain, since $p_0$ is not a right end by maximality and $\ell$ is not a left end. A blue arc from $I_j$ to $I_{j'}$ with $j<j'$ would cross the arc $(p_{j'-1},p_{j'})$ of the chain, contradicting (G1), and a red arc from $I_j$ to $I_{j'}$ with $j<j'$ would contradict (G2) together with the blue arc $(p_{j'-1},p_{j'})$. Thus the restriction of $\Pi$ to each $I_j$ is a prefix, and the weight of $\Pi$ is $z^{k+1}x^ky$ times the product of the weights of these $k+1$ prefixes. Conversely, any $k+1$ prefixes placed in the sets $I_0,\dots,I_k$ between the points of a blue chain $p_0<\dots<p_k$ with $k$ arcs form a prefix: arcs in different sets do not cross, each arc of the chain encloses or avoids every other arc, the left end of an open arc in one set is not enclosed by a red arc of another set, and the chain is maximal and finished. Summing over $k\ge1$ gives $\sum_{k\ge1}yx^kz^{k+1}A(v)^{k+1}=xyz^2A(v)^2/(1-xzA(v))$.
+
+These cases are exhaustive, and \eqref{eq:fe} follows.
+\end{proof}
+
+\subsection{A parametrization}\label{sec:param}
+
+The next lemma solves \eqref{eq:fe} by means of a power series with nonnegative coefficients. It uses only the equation \eqref{eq:fe}, and we shall apply it again in \Cref{sec:density}.
+
+\begin{lemma}\label{lem:param}
+Let $x,y>0$, and let $A(v)$ be a formal power series in $z$, with coefficients that are polynomials in $v$ and constant term $1$, which satisfies \eqref{eq:fe} with $D=A(0)$. Let $R$ be the unique formal power series in $z$ with zero constant term such that
+\begin{equation}\label{eq:Rcubic}
+R=z\Bigl(xy+(2+x)R+3R^2+\frac{R^3}{y}\Bigr).
+\end{equation}
+Then
+\begin{equation}\label{eq:param}
+xzA(R)=\frac{R}{R+y}\qquad\text{and}\qquad\Bigl(1+\frac Ry\Bigr)D=\frac{R}{xyz}\Bigl(1-\frac{R^2}{xy}\Bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We work in the field of formal Laurent series in $z$. Put $Z(v)=xzA(v)$ and $d=Z(0)=xzD$. Multiplying \eqref{eq:fe} by $x$ shows that it is equivalent to $P(v,Z(v))=0$, where
+\[
+P(v,X)=x+\Bigl(2+x+v+\frac{xy}{v}-\frac1z\Bigr)X-x\Bigl(1+\frac yv\Bigr)d+\frac{yX^2}{1-X}.
+\]
+Let $R_1$ be the formal power series in $z$ with zero constant term determined by
+\[
+R_1=z\Bigl(xy+(2+x)R_1+R_1^2+yR_1\frac{Z(R_1)(2-Z(R_1))}{(1-Z(R_1))^2}\Bigr);
+\]
+since $Z(R_1)$ has the factor $z$, the right-hand side determines the coefficients of $R_1$ one after the other, and $R_1=xyz+O(z^2)$. Dividing by $zR_1$ shows that $P_X(R_1,Z(R_1))=0$, where $P_X$ and $P_v$ denote partial derivatives. In $P(v,Z(v))$, the negative powers of $v$ occur only in the terms with $xy/v$ and $y/v$, which are multiplied by series with the factor $z$; hence the substitution $v=R_1$ into $P(v,Z(v))$ and into its derivative with respect to $v$ is well defined in the field of formal Laurent series. Differentiating the identity $P(v,Z(v))=0$ with respect to $v$ gives $P_v+P_XZ'=0$, and substituting $v=R_1$ gives $P_v(R_1,Z(R_1))=0$.
+
+Write $X=Z(R_1)$, $s=R_1/y$ and $w=X/(1-X)$. From $P_v=(1-xy/v^2)X+xyd/v^2$ and $P-XP_X=x-x(1+y/v)d-yX^2/(1-X)^2$ we obtain
+\[
+d=X\Bigl(1-\frac{R_1^2}{xy}\Bigr),\qquad x\Bigl(1+\frac y{R_1}\Bigr)d=x-yw^2 .
+\]
+Eliminating $d$ and substituting $X=w/(1+w)$, we get after multiplication by $s(1+w)$
+\[
+(1+s)w(x-ys^2)=s(1+w)(x-yw^2),
+\]
+which is equivalent to
+\[
+(w-s)\Bigl(\frac xy+sw(1+s+w)\Bigr)=0 .
+\]
+The second factor has the nonzero constant term $x/y$, so $w=s$, that is, $Z(R_1)=s/(1+s)=R_1/(R_1+y)$. Then $Z(R_1)(2-Z(R_1))/(1-Z(R_1))^2=(1+s)^2-1=s(2+s)$, and the equation defining $R_1$ becomes \eqref{eq:Rcubic}. Since \eqref{eq:Rcubic} determines its solution with zero constant term uniquely, $R_1=R$. Finally, the second relation above with $w=s$ gives $x(1+y/R)xzD=x-R^2/y$, which is the second identity in \eqref{eq:param}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:Dn}]
+Let $x=4/5$ and $y=8/9$. By \Cref{lem:fe}, the series $A(v)$ of \Cref{sec:fe} satisfies the assumptions of \Cref{lem:param}. By \eqref{eq:Rcubic}, $R$ has nonnegative coefficients, and $D$ has nonnegative coefficients by definition. The second identity in \eqref{eq:param} gives
+\[
+D=\frac{R}{xyz}-\frac Ry\,D-\frac{R^3}{x^2y^2z},
+\]
+so every coefficient of $D$ is at most the corresponding coefficient of $R/(xyz)$.
+
+Let $r_0=53/125$ and
+\[
+m_0=2+x+3r_0+\frac{r_0^2}{y}+\frac{xy}{r_0}=\frac{354852037}{59625000}=5.9513968\ldots ,
+\]
+so that $m_0<M$ (\Cref{lem:certificate}(e)). The function $\Psi(\xi)=m_0^{-1}(xy+(2+x)\xi+3\xi^2+\xi^3/y)$ is increasing on $[0,\infty)$ and satisfies $\Psi(r_0)=r_0$. Let $R^{(0)}=0$ and $R^{(k+1)}=z(xy+(2+x)R^{(k)}+3(R^{(k)})^2+(R^{(k)})^3/y)$. These are polynomials in $z$ with nonnegative coefficients, $R^{(k)}$ agrees with $R$ up to the coefficient of $z^k$, and by induction $R^{(k)}(1/m_0)\le\Psi(r_0)=r_0$ for all $k$. Hence every partial sum of the series $R(1/m_0)$ is at most $r_0$, and $[z^{n+1}]R\le r_0m_0^{n+1}$ for all $n$. Therefore
+\[
+D_n\le[z^n]D\le\frac{[z^{n+1}]R}{xy}\le\frac{r_0}{xy}\,m_0^{n+1},
+\]
+and $\limsup_{n\to\infty}D_n^{1/n}\le m_0<M$.
+\end{proof}
+
+\section{The sum over $v$ for a fixed word $u$}\label{sec:fixed}
+
+Let
+\[
+w_0=tq,\qquad w_1=t .
+\]
+For $j\in\{0,1\}$ and a binary word $v=v_1\cdots v_b$, put $v_0=j$ and
+\[
+\omega_j(v)=\prod_{1\le m\le b,\ v_m=1}w_{v_{m-1}} ,
+\]
+that is, each letter $0$ contributes the factor $1$ and each letter $1$ contributes $w_k$, where $k$ is the letter immediately before it (for the first letter, $k=j$). We write $\omega=\omega_0$. A letter $1$ contributes $tq$ if it starts a maximal run of $1$s and $t$ otherwise, so $\omega(v)=t^{i(v)}q^{r(v)}$, with $i(v)$ and $r(v)$ the number of $1$s and of maximal runs of $1$s in $v$. Hence
+\[
+W(u,v)=\omega(u)\,\omega(v)\,s(u,v)^6 .
+\]
+For a binary word $u$ and $b\ge0$ define
+\[
+N_j(u,b)=\Bigl(\sum_{|v|=b}\omega_j(v)\,s(u,v)^6\Bigr)^{1/6}.
+\]
+
+\begin{lemma}\label{lem:recursion}
+Let $u=u_1\cdots u_a$. Then $N_j(u,0)=1$, and for $b\ge1$
+\begin{equation}\label{eq:recursion}
+N_j(u,b)^6\le\Bigl(\sum_{k=0}^{a}N_0(u_{>k},b-1)\Bigr)^6+w_j\Bigl(N_1(u,b-1)+\sum_{\substack{1\le k\le a\\u_k=0}}N_1(u_{>k},b-1)\Bigr)^6 .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+The only shuffle of $u$ and $\varnothing$ is $u$, so $N_j(u,0)=1$. Let $b\ge1$ and $v=cv'$ with $c\in\{0,1\}$. Classify the shuffles of $u$ and $v$ by the number $k$ of letters of $u$ that precede the first letter of $v$. If $c=0$, every $0\le k\le a$ is possible; if $c=1$, the letter immediately before $c$ must not be a $1$ of $u$, so $k=0$ or $u_k=0$. Deleting the first $k$ letters of $u$ and the letter $c$ leaves a shuffle of $u_{>k}$ and $v'$, and it is subject only to the original condition, because the deleted part ends with a letter of $v$; conversely, every admissible shuffle of $u_{>k}$ and $v'$ arises in this way. Hence
+\[
+s(u,0v')=\sum_{k=0}^{a}s(u_{>k},v'),\qquad s(u,1v')=s(u,v')+\sum_{\substack{1\le k\le a\\u_k=0}}s(u_{>k},v').
+\]
+Moreover $\omega_j(0v')=\omega_0(v')$ and $\omega_j(1v')=w_j\,\omega_1(v')$. Therefore
+\[
+N_j(u,b)^6=\sum_{|v'|=b-1}\omega_0(v')\Bigl(\sum_{k=0}^{a}s(u_{>k},v')\Bigr)^6+w_j\sum_{|v'|=b-1}\omega_1(v')\Bigl(s(u,v')+\sum_{\substack{1\le k\le a\\u_k=0}}s(u_{>k},v')\Bigr)^6,
+\]
+and Minkowski's inequality in $\ell^6$, with the weights $\omega_0$ and $\omega_1$ respectively on the words $v'$ of length $b-1$, gives \eqref{eq:recursion}.
+\end{proof}
+
+For positive functions $V_0,V_1$ on binary words, put
+\[
+A(u)=\sum_{k=0}^{|u|}V_0(u_{>k}),\qquad B(u)=\sum_{\substack{1\le k\le|u|\\u_k=0}}V_1(u_{>k}).
+\]
+
+\begin{lemma}\label{lem:potential}
+Suppose that $V_0,V_1$ are positive functions on binary words such that, for every binary word $u$ and $j\in\{0,1\}$, $KV_j(u)\ge1$ and
+\begin{equation}\label{eq:potential}
+\bigl(KV_j(u)\bigr)^6\ge A(u)^6+w_j\bigl(B(u)+V_1(u)\bigr)^6 .
+\end{equation}
+Then $N_j(u,b)\le K^{b+1}V_j(u)$ for all $u$, $j$ and $b\ge0$.
+\end{lemma}
+
+\begin{proof}
+By induction on $b$. For $b=0$ this is $1\le KV_j(u)$. If it holds for $b-1$, then \eqref{eq:recursion} gives
+\[
+N_j(u,b)^6\le K^{6b}\Bigl(A(u)^6+w_j\bigl(V_1(u)+B(u)\bigr)^6\Bigr)\le K^{6b}\bigl(KV_j(u)\bigr)^6 .\qedhere
+\]
+\end{proof}
+
+\section{The sum over $u$}\label{sec:blue}
+
+Let $I=[21/50,1]$. Suppose that $p_0,p_1\colon I\to\mathbb R$ are continuous functions and that
+\[
+H_j(\cA,\cB)=\sum_{i=0}^{6}h_{j,i}\,\cA^{6-i}\cB^{i}\qquad(j=0,1)
+\]
+are binary sextic forms with $h_{j,0}>0$ and $h_{j,i}\ge0$, such that for all $r\in I$ and $j\in\{0,1\}$, writing $p_j=p_j(r)$,
+\begin{gather}
+p_j>0,\qquad p_j^6\ge1+w_jr^6,\qquad p_0<K,\label{eq:c1}\\
+\phi(21/50)<0,\qquad \phi(1)>1,\qquad\text{where }\phi(r)=\frac{Kr-p_1(r)}{K-p_0(r)},\label{eq:c2}\\
+H_j\bigl(K-p_0,\,Kr-p_1\bigr)\ge H_0(1,r)+w_j\,H_1\bigl(1,\,r-p_1/K\bigr).\label{eq:c3}
+\end{gather}
+
+\begin{proposition}\label{prop:blue}
+If $p_0,p_1,H_0,H_1$ satisfy \eqref{eq:c1}--\eqref{eq:c3}, then $\limsup_{n\to\infty}T_n^{1/n}\le K^6$.
+\end{proposition}
+
+\begin{proof}
+We define $V_0(u)$ and $V_1(u)$ by induction on the length of $u$ and check along the way that \eqref{eq:potential}, $KV_j(u)\ge1$ and
+\begin{equation}\label{eq:invariant}
+B(u)+V_1(u)\le A(u)
+\end{equation}
+hold. Note that $A(u)=V_0(u)+A(v)$ and $B(u)=B(v)+(1-c)V_1(v)$ when $u=cv$ with $c\in\{0,1\}$, so $B(u)$ depends only on the values of $V_1$ on proper suffixes of $u$.
+
+Put $V_0(\varnothing)=V_1(\varnothing)=1$. Then $A(\varnothing)=1$ and $B(\varnothing)=0$, so \eqref{eq:invariant} holds, and \eqref{eq:potential} reads $K^6\ge1+w_j$, which follows from \eqref{eq:c1} at $r=1$: $K^6>p_0(1)^6\ge1+w_0>1+w_1$.
+
+Let $u=cv$, where $V_0,V_1$ are already defined on $v$ and its suffixes. By \eqref{eq:invariant} for $v$, $B(u)/A(v)\in[0,1]$. Since $K-p_0>0$, the function $\phi$ is continuous on $I$, and by \eqref{eq:c2} and the intermediate value theorem there is $r=r_u\in I$ with $\phi(r)=B(u)/A(v)$. With $p_j=p_j(r)$ set
+\[
+A(u)=\frac{K\,A(v)}{K-p_0},\qquad V_j(u)=\frac{p_j}{K}\,A(u)\quad(j=0,1).
+\]
+This agrees with the definition of $A$, since $A(u)-V_0(u)=A(u)(K-p_0)/K=A(v)$. Moreover
+\[
+B(u)+V_1(u)=\frac{Kr-p_1}{K-p_0}A(v)+\frac{p_1}{K}A(u)=rA(u)\le A(u),
+\]
+so \eqref{eq:invariant} holds for $u$. As $A(u)\ge A(v)\ge\dots\ge A(\varnothing)=1$ and $p_j\ge1$ by \eqref{eq:c1}, we have $KV_j(u)=p_jA(u)\ge1$. Finally, by \eqref{eq:c1},
+\[
+\bigl(KV_j(u)\bigr)^6=p_j^6A(u)^6\ge A(u)^6+w_j\bigl(rA(u)\bigr)^6=A(u)^6+w_j\bigl(B(u)+V_1(u)\bigr)^6 .
+\]
+
+By \Cref{lem:potential}, $N_0(u,b)\le K^{b+1}V_0(u)$ for all $u$ and $b$, and therefore
+\begin{equation}\label{eq:Tsplit}
+T_n=\sum_{a+b=n}\ \sum_{|u|=a}\omega(u)N_0(u,b)^6\le\sum_{a+b=n}K^{6(b+1)}\sum_{|u|=a}\omega(u)V_0(u)^6 .
+\end{equation}
+
+It remains to bound the inner sum. For a nonempty word $u=cv$ let
+\[
+E(u)=H_c\bigl(A(v),B(u)\bigr).
+\]
+With $r=r_u$ and $p_j=p_j(r)$,
+\[
+A(v)=\frac{A(u)\,(K-p_0)}{K},\qquad B(u)=rA(u)-V_1(u)=\frac{A(u)\,(Kr-p_1)}{K},
+\]
+so by homogeneity
+\[
+E(u)=\Bigl(\frac{A(u)}{K}\Bigr)^6H_c\bigl(K-p_0,\,Kr-p_1\bigr).
+\]
+For the words $0u$ and $1u$ we have $B(0u)=B(u)+V_1(u)=rA(u)$ and $B(1u)=B(u)=(r-p_1/K)A(u)$, hence
+\[
+E(0u)=A(u)^6H_0(1,r),\qquad E(1u)=A(u)^6H_1\bigl(1,\,r-p_1/K\bigr),
+\]
+and \eqref{eq:c3} with $j=c$ gives
+\begin{equation}\label{eq:Estep}
+E(0u)+w_c\,E(1u)\le K^6E(u).
+\end{equation}
+Prepending a letter $1$ to $u=cv$ starts a new run of $1$s exactly when $c=0$; hence $\omega(0u)=\omega(u)$ and $\omega(1u)=w_c\,\omega(u)$. Multiplying \eqref{eq:Estep} by $\omega(u)$ and summing over all words $u$ of length $a\ge1$ gives
+\[
+\sum_{|u'|=a+1}\omega(u')E(u')\le K^6\sum_{|u|=a}\omega(u)E(u),
+\]
+so $\sum_{|u|=a}\omega(u)E(u)=O(K^{6a})$. Since $B(u)\ge0$, $E(u)\ge h_{c,0}A(v)^6$. The continuous function $K-p_0$ has a positive lower bound $\kappa$ on $I$, so $V_0(u)\le A(u)\le(K/\kappa)A(v)$. Hence $\sum_{|u|=a}\omega(u)V_0(u)^6=O(K^{6a})$, which also holds for $a=0$. Substituting into \eqref{eq:Tsplit} gives $T_n=O\bigl((n+1)K^{6n}\bigr)$.
+\end{proof}
+
+\section{Explicit functions and forms}\label{sec:certificate}
+
+For $z\ge0$ let
+\[
+L(z)=10^9(1+z)^{11},\qquad R(z)=10^7(42+100z)(1+z)^{10}.
+\]
+Then $R(z)/L(z)=(21/50+z)/(1+z)$ increases from $21/50$ to $1$ as $z$ goes from $0$ to $\infty$. Let $P_0,P_1$ be the polynomials of degree $11$ whose coefficients, in increasing order of degree, are given in \Cref{tab:cert}, and let $h_{j,i}$ be as given there. Define $p_j$ on $I$ by
+\[
+p_j\Bigl(\frac{R(z)}{L(z)}\Bigr)=\frac{P_j(z)}{L(z)}\quad(z\ge0),\qquad p_j(1)=\lim_{z\to\infty}\frac{P_j(z)}{L(z)} ,
+\]
+so that $p_0,p_1$ are continuous on $I$. Put
+\[
+\cA=KL-P_0,\qquad \cB=KR-P_1,
+\]
+so that $K-p_0=\cA/L$, $Kr-p_1=\cB/L$, $\phi=\cB/\cA$ and $r-p_1/K=\cB/(KL)$ at $r=R/L$. For $j=0,1$ let
+\begin{align*}
+U_j&=P_j^6-L^6-w_jR^6,\\
+V_j^*&=H_j(\cA,\cB)-H_0(L,R)-w_j\,H_1(L,\cB/K),
+\end{align*}
+which are polynomials in $z$ of degree at most $66$.
+
+\begin{table}[ht]
+\centering
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$i$ & \multicolumn{1}{c}{$P_0$} & \multicolumn{1}{c}{$P_1$} & \multicolumn{1}{c}{$h_{0,i}$} & \multicolumn{1}{c}{$h_{1,i}$}\\
+\midrule
+0 & 1004969951 & 1002773605 & 999975640 & 728444651\\
+1 & 11095318091 & 11053316583 & 1465971472 & 1167037446\\
+2 & 55816953797 & 55458427515 & 2336696032 & 1861731016\\
+3 & 169097470777 & 167314543313 & 3823189408 & 3236104768\\
+4 & 343506826694 & 337665351890 & 4283204224 & 3116497280\\
+5 & 491690298302 & 479215589382 & 5402197504 & 4718533120\\
+6 & 508044661786 & 488927495478 & 4704849920 & 4363542528\\
+7 & 377056791490 & 358977002626 &  & \\
+8 & 196737066763 & 185446942265 &  & \\
+9 & 68580152295 & 64126343971 &  & \\
+10 & 14356551537 & 13337280735 &  & \\
+11 & 1366088469 & 1262624669 &  & \\
+\bottomrule
+\end{tabular}
+\caption{The coefficients of $z^i$ in the polynomials $P_0$ and $P_1$, and the coefficients $h_{0,i}$ and $h_{1,i}$ of the forms $H_0$ and $H_1$.}\label{tab:cert}
+\end{table}
+
+\begin{lemma}\label{lem:certificate}
+The following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item All coefficients of $P_0$, $P_1$ and $\cA$ are positive, and all $h_{j,i}$ are positive.
+\item The constant term of $\cB$ is negative, and the coefficient of $z^{11}$ in $\cB$ exceeds that in $\cA$.
+\item For $j=0,1$, all $67$ coefficients of $U_j$ and of $V_j^*$, from degree $0$ to degree $66$, are positive.
+\item $K^6>1+w_0>1+w_1$.
+\item $m_0=2+x+3r_0+r_0^2/y+xy/r_0<M$, where $r_0=53/125$ and $(x,y)=(4/5,8/9)$.
+\item $M^{10}K^{12}<(6497/500)^{11}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are finitely many comparisons of rational numbers. We carried them out in exact arithmetic with the program \texttt{verify.py}, which accompanies this paper and uses only the Python standard library: it computes the coefficients of $L$, $R$, $\cA$, $\cB$, $U_j$ and $V_j^*$ from the entries of \Cref{tab:cert} and checks (a)--(f). For (d), $w_0=184528125/33554432$, $w_1=3125/1024$ and $K^6=178.85\ldots$.
+\end{proof}
+
+\begin{corollary}\label{cor:certificate}
+The functions $p_0,p_1$ and the forms $H_0,H_1$ satisfy \eqref{eq:c1}--\eqref{eq:c3}.
+\end{corollary}
+
+\begin{proof}
+By (a), $p_j>0$ and $K-p_0=\cA/L>0$ for $r<1$, and $K-p_0(1)$ is the leading coefficient of $\cA$ divided by $10^9$, which is positive. By (b), $\phi(21/50)=\cB(0)/\cA(0)<0$, and $\phi(1)$ is the ratio of the leading coefficients of $\cB$ and $\cA$, which exceeds $1$. All of $L,R,\cA,\cB$ have degree at most $11$, so dividing $U_j$ and $V_j^*$ by $L^6$ and using homogeneity gives
+\[
+\frac{U_j}{L^6}=p_j^6-1-w_jr^6,\qquad \frac{V_j^*}{L^6}=H_j(K-p_0,Kr-p_1)-H_0(1,r)-w_jH_1(1,r-p_1/K)
+\]
+at $r=R/L$. By (c) both are positive for $z\ge0$, that is, for $r\in[21/50,1)$, and by continuity they are nonnegative at $r=1$. This proves the remaining inequalities in \eqref{eq:c1} and \eqref{eq:c3}.
+\end{proof}
+
+\begin{proof}[Proof of \Cref{prop:Tn}]
+By \Cref{cor:certificate}, the functions $p_0,p_1$ and the forms $H_0,H_1$ satisfy \eqref{eq:c1}--\eqref{eq:c3}, so the claim follows from \Cref{prop:blue}.
+\end{proof}
+
+\section{Forests and staircases}\label{sec:forests}
+
+In \Cref{sec:forests,sec:leaves,sec:harris,sec:fixedforest,sec:rightsubtrees,sec:density,sec:lowerproof} we prove \Cref{thm:lower}. We use the notions of \Cref{sec:prelim}; the notation introduced in \Cref{sec:colouring,sec:holder,sec:dominoes,sec:fixed,sec:blue,sec:certificate} is not used, except that we apply \Cref{lem:param} in \Cref{sec:density}, and several letters are given new meanings.
+
+\subsection{Plane forests}\label{sec:planeforests}
+
+A \emph{plane tree} is a rooted tree in which the children of every vertex are linearly ordered, and a \emph{forest} is a finite sequence of plane trees, possibly empty. For a forest $T$ we write $|T|$ for its number of vertices and $k(T)$ for its number of trees. The roots of the trees are regarded as siblings of each other, ordered as the trees. Ancestors and descendants are always proper. The \emph{mirror image} $\bar T$ of $T$ is obtained by reversing the order of the trees and the order of the children of every vertex. We write $\pre_T(x)$ and $\post_T(x)$ for the positions of a vertex $x$ in the preorder and in the postorder of $T$. In both orders the trees, and the subtrees of the children of each vertex, are traversed from left to right; in the preorder each vertex precedes its descendants, and in the postorder it follows them. The preorder of $\bar T$ is the reverse of the postorder of $T$. Hence, if neither of two vertices is a descendant of the other, their order is the same in the preorder and the postorder of $T$, and it is reversed in $\bar T$.
+
+For a forest $T$ with $n$ vertices, let $\sigma_T$ and $\tau_T$ be the permutations of $[n]$ with
+\[
+\sigma_T\bigl(\pre_T(x)\bigr)=\pre_{\bar T}(x),\qquad \tau_T\bigl(\post_T(x)\bigr)=\post_{\bar T}(x)
+\]
+for all vertices $x$ of $T$. We call $(\pre_T(x),\pre_{\bar T}(x))$ the point of $x$ in $\sigma_T$, and $(\post_T(x),\post_{\bar T}(x))$ the point of $x$ in $\tau_T$. The \emph{rotation} of a permutation $\pi$ of $[n]$ is the permutation $i\mapsto n+1-\pi(n+1-i)$, whose points are the images of the points of $\pi$ under the rotation by $180^\circ$.
+
+\begin{lemma}\label{lem:forests}
+Let $T$ be a forest.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item For distinct vertices $x,y$ of $T$, the point of $y$ lies northeast of the point of $x$ in $\sigma_T$ if and only if $y$ is a descendant of $x$, and in $\tau_T$ if and only if $x$ is a descendant of $y$.
+\item $\sigma_T$ avoids $213$, and $\tau_T$ avoids $132$.
+\item The maps $T\mapsto\sigma_T$ and $T\mapsto\tau_T$ are injective.
+\item $\sigma_T^{-1}=\sigma_{\bar T}$ and $\tau_T^{-1}=\tau_{\bar T}$, and the rotations of $\sigma_T$ and of $\tau_T$ are $\tau_{\bar T}$ and $\sigma_{\bar T}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) Suppose that $x$ precedes $y$ in the preorder of $T$. If $y$ is a descendant of $x$, then $x$ also precedes $y$ in the preorder of $\bar T$. Otherwise neither is a descendant of the other, and $y$ precedes $x$ in the preorder of $\bar T$. This proves the claim for $\sigma_T$, and the same argument with the postorder, in which descendants precede their ancestors, proves it for $\tau_T$.
+
+(b) If the points of $x_1,x_2,x_3$, from left to right, formed a $213$ in $\sigma_T$, then $x_3$ would be a descendant of $x_1$ and of $x_2$ by (a). Then $x_1$ and $x_2$ are comparable, and since $x_1$ precedes $x_2$ in the preorder, $x_2$ is a descendant of $x_1$, so that the point of $x_2$ lies northeast of that of $x_1$, a contradiction. Similarly, if the points of $x_1,x_2,x_3$ formed a $132$ in $\tau_T$, then $x_1$ would be a descendant of $x_2$ and of $x_3$. Since $x_2$ precedes $x_3$ in the postorder, $x_2$ is a descendant of $x_3$, and the point of $x_3$ lies northeast of that of $x_2$, a contradiction.
+
+(c) By (a), $\sigma_T$ determines the set of vertices ordered by the preorder together with the descendant relation. The parent of a vertex is its last ancestor in the preorder, and the children of each vertex and the roots are ordered by the preorder, so this information determines $T$. The same holds for $\tau_T$ and the postorder.
+
+(d) The point of $x$ in $\sigma_T^{-1}$ is $(\pre_{\bar T}(x),\pre_T(x))$, which is its point in $\sigma_{\bar T}$, and similarly for $\tau_T$. The rotation maps the point of $x$ in $\sigma_T$ to $(n+1-\pre_T(x),n+1-\pre_{\bar T}(x))=(\post_{\bar T}(x),\post_T(x))$, which is its point in $\tau_{\bar T}$, and similarly for $\tau_T$.
+\end{proof}
+
+\subsection{Interleavings of forests}\label{sec:forest-interleavings}
+
+For forests $T$ and $U$, an interleaving for $(T,U)$ is an interleaving for $(\sigma_T,\tau_U)$. We identify the $k$-th letter $\bl$ of such an interleaving with the $k$-th vertex of $T$ in the preorder, and the $k$-th letter $\rd$ with the $k$-th vertex of $U$ in the postorder; thus the letters of an interleaving are the vertices of $T$ and of $U$, in a linear order. Let $f(T,U)=F(\sigma_T,\tau_U)$ be the number of admissible interleavings for $(T,U)$.
+
+\begin{lemma}\label{lem:interleave-forests}
+Let $T,U$ be forests.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item An interleaving $\varepsilon$ for $(T,U)$ is admissible if and only if there are no vertices $x,x'$ of $U$ and $y,y'$ of $T$ such that $x$ is a descendant of $x'$, $y'$ is a descendant of $y$, and $x,y,x',y'$ appear in $\varepsilon$ in this order.
+\item $f(T,U)=f(\bar U,\bar T)$.
+\item $1\le f(T,U)\le\binom{|T|+|U|}{|T|}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(a) follows from \Cref{lem:domino-pattern} and \Cref{lem:forests}(a). (b) The rotation of $\pi_\varepsilon$ is a domino whose upper cell is the rotation of $\tau_U$, which is $\sigma_{\bar U}$, and whose lower cell is the rotation of $\sigma_T$, which is $\tau_{\bar T}$, by \Cref{lem:forests}(d); its interleaving is obtained from $\varepsilon$ by reversing the word and exchanging the letters $\bl$ and $\rd$. Since the rotation of $1324$ is $1324$, this is a bijection between the admissible interleavings for $(T,U)$ and for $(\bar U,\bar T)$. (c) The interleaving $\bl^{|T|}\rd^{|U|}$ is admissible by (a), and there are $\binom{|T|+|U|}{|T|}$ interleavings.
+\end{proof}
+
+\subsection{The staircase}\label{sec:staircase}
+
+We use the descending staircase of~\cite{BBEP20} with the numbering of its cells from~\cite[Section~5]{BBEP20}: for $j\ge1$, the cell $2j-1$ lies in column $j$ and row $j$, and the cell $2j$ lies in column $j$ and row $j+1$, where the columns are numbered from left to right and the rows from top to bottom. Thus two consecutive cells $i,i+1$ lie in the same column if $i$ is odd and in the same row if $i$ is even.
+
+A \emph{staircase} of length $m\ge1$ consists of forests $F_1,\dots,F_m$ and interleavings $\varepsilon_1,\dots,\varepsilon_{m-1}$ such that $\varepsilon_i$ is an admissible interleaving for $(F_i,F_{i+1})$ if $i$ is odd, and for $(\bar F_{i+1},\bar F_i)$ if $i$ is even. Its size is $n=|F_1|+\dots+|F_m|$. The staircase defines a permutation $\pi$ of $[n]$ as follows. Let $n_i=|F_i|$ for $1\le i\le m$ and $n_i=0$ otherwise. The positions of $\pi$ are divided into consecutive intervals, from left to right, the $j$-th of which has length $n_{2j-1}+n_{2j}$, and the values into consecutive intervals, from top to bottom, the $j$-th of which has length $n_{2j-2}+n_{2j-1}$. The $k$-th position of the $j$-th interval of positions, from the left, is assigned to the cell $2j-1$ if the $k$-th letter of $\varepsilon_{2j-1}$ is $\bl$, and to the cell $2j$ if it is $\rd$. The $k$-th smallest value of the $(j+1)$-st interval of values is assigned to the cell $2j+1$ if the $k$-th letter of $\varepsilon_{2j}$ is $\bl$, and to the cell $2j$ if it is $\rd$. If one of the two cells does not exist, the whole interval is assigned to the other one. The cell $i$ thus receives a set of $n_i$ positions and a set of $n_i$ values, and we place its points so that they form the permutation $\sigma_{F_i}$ if $i$ is odd and $\tau_{F_i}$ if $i$ is even.
+
+\begin{lemma}\label{lem:staircase}
+The permutation $\pi$ defined by a staircase avoids $1324$, and the staircase is determined by $\pi$ and the numbers $|F_1|,\dots,|F_m|$.
+\end{lemma}
+
+\begin{proof}
+For odd $i$, the points of the cells $i$ and $i+1$ lie in one interval of positions and, standardized, form the domino $\pi_{\varepsilon_i}$ for $(\sigma_{F_i},\tau_{F_{i+1}})$. For even $i$, they lie in one interval of values; by \Cref{lem:forests}(d) the inverse of their standardization is the domino $\pi_{\varepsilon_i}$ for $(\sigma_{\bar F_{i+1}},\tau_{\bar F_i})$, and $1324$ is its own inverse. Hence the points of any two consecutive cells avoid $1324$.
+
+If $i'\ge i+2$, then the cell $i'$ lies in a column to the right of and in a row below the cell $i$, so a point of the cell $i$ and a point of the cell $i'$ form an inversion. Suppose that $\pi$ contains $1324$ at points $p_1,p_2,p_3,p_4$ lying in the cells $c_1,c_2,c_3,c_4$. The only inversion in $1324$ is formed by the second and the third entry, so $|c_a-c_b|\le1$ for all other pairs $a,b$, and if the cells of $p_2$ and $p_3$ differ by at least $2$, then $c_3\ge c_2+2$, since $p_2$ lies to the left of $p_3$. In this case $c_1$ and $c_4$ differ by at most $1$ from both $c_2$ and $c_3$, so $c_3=c_2+2$ and $c_1=c_4=c_2+1$. If $c_2$ is odd, then the cell of $p_4$ lies in the row below the cell of $p_2$, so $p_2$ is higher than $p_4$. If $c_2$ is even, then the cell of $p_1$ lies in the column to the right of the cell of $p_2$, so $p_2$ lies to the left of $p_1$. Both contradict the pattern $1324$. Hence $p_1,\dots,p_4$ lie in one cell or in two consecutive cells, which is impossible, since every cell avoids $213$ or $132$ and by the first paragraph.
+
+Given the numbers $|F_i|$, the intervals of positions and of values are known, so $\pi$ determines the set of points of every cell, hence the permutations $\sigma_{F_i}$ and $\tau_{F_i}$, and, by \Cref{lem:forests}(c), the forests $F_i$. The interleavings $\varepsilon_i$ are read off from the colours in the intervals of positions and of values.
+\end{proof}
+
+\begin{lemma}\label{lem:staircase-weight}
+For $z>0$ and $m\ge1$,
+\[
+\sum_{F_1,\dots,F_m}z^{|F_1|+\dots+|F_m|}\prod_{i=1}^{m-1}f(F_i,F_{i+1})\le\sum_{n\ge0}\binom{n+m-1}{m-1}S_nz^n,
+\]
+where the sum is over all sequences of $m$ forests and $S_0=1$. If $zC<1$ and $z<z_1<1/C$, then the right-hand side is at most $(1-z/z_1)^{-m}\sum_{n\ge0}S_nz_1^n$, and this sum is finite.
+\end{lemma}
+
+\begin{proof}
+By \Cref{lem:interleave-forests}(b), $f(\bar F_{i+1},\bar F_i)=f(F_i,F_{i+1})$, so the left-hand side is the sum of $z^n$ over all staircases of length $m$, where $n$ is the size. By \Cref{lem:staircase}, the number of staircases of size $n$ is at most $S_n$ times the number $\binom{n+m-1}{m-1}$ of sequences $(n_1,\dots,n_m)$ of nonnegative integers with sum $n$. For the second statement, $\binom{n+m-1}{m-1}(z/z_1)^n\le\sum_{k\ge0}\binom{k+m-1}{m-1}(z/z_1)^k=(1-z/z_1)^{-m}$, and $\sum_nS_nz_1^n<\infty$ because $S_n^{1/n}\to C<1/z_1$.
+\end{proof}
+
+\section{Adding leaves}\label{sec:leaves}
+
+A forest $S^+$ is obtained from a forest $S$ by \emph{adding a leaf} if $S^+$ arises from $S$ by inserting a new vertex without children at some place in the sequence of children of some vertex, or at some place in the sequence of roots. The mirror image of a leaf addition is a leaf addition. If the trees of a forest $A$ are inserted as consecutive siblings at some place in a forest $U$, then the resulting forest is obtained from $U$ by $|A|$ leaf additions, adding the vertices of $A$ in the preorder.
+
+For $0\le t\le1/4$ let
+\[
+\kappa(t)=\frac{1-\sqrt{1-4t}}{2},\qquad \Phi(t)=\frac1{1-\kappa(t)} .
+\]
+Every tree consists of a root and the forest of the subtrees of its children, so the generating function of trees counted by vertices is the power series $\kappa(t)$, which satisfies $\kappa=t/(1-\kappa)$, and
+\begin{equation}\label{eq:forestgf}
+\sum_{k(S)=i}t^{|S|}=\kappa(t)^i,\qquad \sum_St^{|S|}=\Phi(t)\qquad(0\le t\le1/4).
+\end{equation}
+The function $\kappa$ is the inverse of $c\mapsto c(1-c)$ on $[0,1/2]$, so for $\mu>1$ with $1-1/\mu\le1/2$ and $t\le1/4$ we have $\Phi(t)>\mu$ if and only if $t>(1-1/\mu)/\mu$.
+
+\begin{lemma}\label{lem:insertion}
+Let $S^+$ be obtained from a forest $S$ by adding a leaf. Let $\mathcal X$ be the set of triples $(U,\varepsilon,A)$ of forests $U,A$ and admissible interleavings $\varepsilon$ for $(U,S)$, and let $\mathcal Y$ be the set of pairs $(U',\varepsilon')$ of forests $U'$ and admissible interleavings $\varepsilon'$ for $(U',S^+)$. There is an injective map $\mathcal X\to\mathcal Y$, $(U,\varepsilon,A)\mapsto(U',\varepsilon')$, such that $U'$ is obtained from $U$ by $|A|$ leaf additions.
+\end{lemma}
+
+\begin{proof}
+Let $\ell$ be the new leaf, and let $d$ be the vertex of $S$ that follows $\ell$ in the postorder of $S^+$, if there is one. The postorder of $S^+$ consists of the vertices of $S$ before $d$, then $\ell$, then $d$ and the remaining vertices of $S$. Every ancestor of $\ell$ is $d$ or an ancestor of $d$: if $\ell$ is the last child of its parent, then $d$ is the parent, and otherwise $d$ is the next sibling of $\ell$ or one of its descendants. If $d$ does not exist, then $\ell$ is the last root and has no ancestors.
+
+Let $(U,\varepsilon,A)\in\mathcal X$. The \emph{insertion place} in $\varepsilon$ is immediately before the letter $d$, or the end of $\varepsilon$ if $d$ does not exist. Let $e$ be the first vertex of $U$ after the insertion place, if there is one. Let $U'$ be the forest obtained from $U$ by inserting the trees of $A$, in their order, into the sequence of siblings of $e$ immediately before $e$, or at the end of the sequence of roots if $e$ does not exist. Then the preorder of $U'$ consists of the vertices of $U$ before $e$, then the vertices of $A$ in the preorder of $A$, then $e$ and the remaining vertices of $U$. Let $\varepsilon'$ be obtained from $\varepsilon$ by inserting, at the insertion place, the letter $\rd$ standing for $\ell$ followed by the letters $\bl$ standing for the vertices of $A$ in the preorder. By the descriptions of the two orders, $\varepsilon'$ is an interleaving for $(U',S^+)$ whose letters are identified with the vertices as stated.
+
+We show that $\varepsilon'$ is admissible, using \Cref{lem:interleave-forests}(a). Suppose that $x,y,x',y'$ appear in $\varepsilon'$ in this order, where $x,x'$ are vertices of $S^+$ with $x$ a descendant of $x'$, and $y,y'$ are vertices of $U'$ with $y'$ a descendant of $y$. The descendants of a vertex of $A$ are vertices of $A$, and no red letter lies between two letters of $A$ in $\varepsilon'$; hence $y$ is not a vertex of $A$, since $x'$ lies between $y$ and $y'$. If $y'$ is a vertex of $A$, then $y$ is an ancestor of the inserted trees, hence $e$ exists and $y$ is an ancestor of $e$; since $e$ comes after $y'$, we may replace $y'$ by $e$. The leaf $\ell$ has no descendants, so $x'\ne\ell$. If $x=\ell$, then $y$ is a vertex of $U$ after $\ell$, and since only letters of $A$ lie between $\ell$ and $d$, the letter $d$ exists and comes before $y$. The vertex $x'$ is an ancestor of $\ell$ after $y$, so $x'\ne d$, and $x'$ is an ancestor of $d$; hence we may replace $x$ by $d$. The two replacements are never both needed, because if $x=\ell$, then $y'$ comes after $d$, whereas the vertices of $A$ come before $d$. After the replacement, we obtain four vertices of $S$ and $U$ which appear in $\varepsilon$ in the same order and have the same descendant relations in $S$ and $U$ as in $S^+$ and $U'$; this contradicts the admissibility of $\varepsilon$.
+
+The map is injective: given $(U',\varepsilon')$, the letter $\ell$ is the $\post_{S^+}(\ell)$-th letter $\rd$ of $\varepsilon'$, the letters $\bl$ between it and the next letter $\rd$ (or the end) are the vertices of $A$, and these vertices form complete subtrees of $U'$. Deleting $\ell$ and these letters gives $\varepsilon$, deleting these subtrees from $U'$ gives $U$, and the subtrees form the forest $A$.
+\end{proof}
+
+Taking $A=\varnothing$ in \Cref{lem:insertion} shows that $f(U,S^+)\ge f(U,S)$, and by \Cref{lem:interleave-forests}(b) also $f(U^+,S)\ge f(U,S)$ if $U^+$ is obtained from $U$ by adding a leaf.
+
+\begin{lemma}\label{lem:transfer}
+Let $z,\mu>0$ with $z\mu\le1/4$, and let $G$ be a function from forests to $[0,\infty]$ such that $G(U^+)\ge\mu\,G(U)$ whenever $U^+$ is obtained from $U$ by adding a leaf. Then the function
+\[
+(\cT G)(S)=\sum_Uz^{|U|}f(U,S)\,G(U)
+\]
+satisfies $(\cT G)(S^+)\ge\Phi(z\mu)\,(\cT G)(S)$ whenever $S^+$ is obtained from $S$ by adding a leaf.
+\end{lemma}
+
+\begin{proof}
+With the notation of \Cref{lem:insertion}, and since $G(U')\ge\mu^{|A|}G(U)$,
+\[
+(\cT G)(S^+)=\sum_{(U',\varepsilon')\in\mathcal Y}z^{|U'|}G(U')\ge\sum_{(U,\varepsilon,A)\in\mathcal X}z^{|U|+|A|}\mu^{|A|}G(U)=(\cT G)(S)\sum_A(z\mu)^{|A|},
+\]
+and the last sum is $\Phi(z\mu)$ by \eqref{eq:forestgf}.
+\end{proof}
+
+From now on let
+\[
+z=\frac3{32},\qquad \theta=\frac{704}{625}.
+\]
+For forests $S_1,S_2$ let
+\[
+\cH(S_1,S_2)=\sum_{T,U}z^{|T|+|U|}f(S_1,T)\,f(T,U)\,f(U,S_2),
+\]
+the sum over all pairs of forests.
+
+\begin{proposition}\label{prop:leaf}
+For all forests $S_1,S_2$, the number $\cH(S_1,S_2)$ is finite and $\cH(S_1,S_2)=\cH(\bar S_2,\bar S_1)$. If $S^+$ is obtained from $S$ by adding a leaf, then $\cH(S_1,S^+)\ge\theta\,\cH(S_1,S)$ and $\cH(S^+,S_2)\ge\theta\,\cH(S,S_2)$.
+\end{proposition}
+
+\begin{proof}
+By \Cref{lem:interleave-forests}(c), $f(S_1,T)\le(|T|+1)^{|S_1|}$, $f(U,S_2)\le(|U|+1)^{|S_2|}$ and $f(T,U)\le2^{|T|+|U|}$. There are at most $4^k$ forests with $k$ vertices, and $8z<1$, so $\cH(S_1,S_2)<\infty$. By \Cref{lem:interleave-forests}(b), the summand for $(T,U)$ in $\cH(S_1,S_2)$ equals the summand for $(\bar U,\bar T)$ in $\cH(\bar S_2,\bar S_1)$, which proves the symmetry.
+
+The function $G_0(T)=f(S_1,T)$ does not decrease under leaf additions. Since $z>9/100=(1-\frac9{10})\cdot\frac9{10}$, we have $\Phi(z)>10/9$, so by \Cref{lem:transfer} the function $G_1=\cT G_0$, that is, $G_1(U)=\sum_Tz^{|T|}f(T,U)f(S_1,T)$, increases at least by the factor $10/9$ under leaf additions. Since $10z/9=5/48\le1/4$ and $5/48>(1-1/\theta)/\theta=49375/495616$, we have $\Phi(10z/9)>\theta$, and \Cref{lem:transfer} applied to $G_1$ with $\mu=10/9$ shows that $\cT G_1=\cH(S_1,\cdot)$ increases at least by the factor $\theta$. The statement for the first argument follows by the symmetry.
+\end{proof}
+
+\section{A correlation inequality}\label{sec:harris}
+
+\subsection{Harris's inequality for Galton--Watson forests}\label{sec:gw}
+
+We use the following form of Harris's inequality; we include the standard proof.
+
+\begin{lemma}\label{lem:harris}
+Let $\xi_1,\dots,\xi_N$ be independent random variables, each taking finitely many real values, and let $g_1,\dots,g_k\colon\mathbb R^N\to[0,\infty)$ be nondecreasing in each coordinate. Then
+\[
+\E\bigl[g_1(\xi)\cdots g_k(\xi)\bigr]\ge\E\bigl[g_1(\xi)\bigr]\cdots\E\bigl[g_k(\xi)\bigr].
+\]
+\end{lemma}
+
+\begin{proof}
+Since products of nonnegative nondecreasing functions are nondecreasing, it suffices to consider $k=2$. For $N=1$, let $\xi'$ be an independent copy of $\xi_1$; then $(g_1(\xi_1)-g_1(\xi'))(g_2(\xi_1)-g_2(\xi'))\ge0$, and taking expectations gives $2\E[g_1g_2]-2\E[g_1]\E[g_2]\ge0$. For $N>1$, conditionally on $\xi_N=c$ the functions $g_j(\cdot,c)$ are nondecreasing in the first $N-1$ coordinates, so by induction $\E[g_1g_2\mid\xi_N]\ge h_1(\xi_N)h_2(\xi_N)$, where $h_j(c)=\E[g_j(\xi_1,\dots,\xi_{N-1},c)]$ is nondecreasing in $c$. By the case $N=1$, $\E[h_1(\xi_N)h_2(\xi_N)]\ge\E[h_1(\xi_N)]\E[h_2(\xi_N)]=\E[g_1]\E[g_2]$.
+\end{proof}
+
+Let $\mathbb U$ be the set of finite sequences of positive integers, and for $i\ge0$ let $\mathbb V_i=\{1,\dots,i\}\times\mathbb U$. A family $\xi=(\xi_x)_{x\in\mathbb V_i}$ of nonnegative integers defines a possibly infinite forest $S(\xi)$ with $i$ trees: its vertices are the labels $(k,j_1\cdots j_l)$ with $j_{l'}\le\xi_{(k,j_1\cdots j_{l'-1})}$ for $1\le l'\le l$, the children of a vertex $x$ are $x1,\dots,x\xi_x$ in this order, and the trees are ordered by $k$. If $\xi\le\xi'$ coordinatewise and both forests are finite, then $S(\xi')$ is obtained from $S(\xi)$ by $|S(\xi')|-|S(\xi)|$ leaf additions: the vertices of $S(\xi')$ not in $S(\xi)$ can be added in the preorder of $S(\xi')$, each as the last child of its parent at the time it is added.
+
+Let
+\[
+\hat q=\kappa(z\theta^2),\qquad z\theta^2=\frac{46464}{390625}.
+\]
+Let the $\xi_x$, $x\in\mathbb V_i$, be independent with $\Pr(\xi_x=j)=(1-\hat q)\hat q^j$ for $j\ge0$. For every finite forest $S$ with $i$ trees, the event $S(\xi)=S$ prescribes the values of $\xi_x$ for the $|S|$ vertices $x$ of $S$, whose sum is $|S|-i$, so
+\[
+\Pr\bigl(S(\xi)=S\bigr)=(1-\hat q)^{|S|}\hat q^{|S|-i}=\nu_i(S),\qquad\text{where }\nu_i(S)=(z\theta^2)^{|S|}\hat q^{-i},
+\]
+because $(1-\hat q)\hat q=z\theta^2$. By \eqref{eq:forestgf}, $\sum_{k(S)=i}\nu_i(S)=1$, so $S(\xi)$ is finite almost surely and has the distribution $\nu_i$ on the forests with $i$ trees. Note that $\nu_i(\bar S)=\nu_i(S)$. For forests $S_1,S_2$ let
+\[
+\cH_*(S_1,S_2)=\theta^{-|S_1|-|S_2|}\cH(S_1,S_2).
+\]
+By \Cref{prop:leaf}, $\cH_*$ does not decrease when a leaf is added to either argument.
+
+\begin{lemma}\label{lem:gw-harris}
+Let $h\ge1$ and $i_0,\dots,i_h\ge0$, and let $S_0,\dots,S_h$ be independent random forests with distributions $\nu_{i_0},\dots,\nu_{i_h}$. Then
+\[
+\E\prod_{j=1}^h\cH_*(S_{j-1},S_j)\ge\prod_{j=1}^h\E\,\cH_*(S_{j-1},S_j).
+\]
+\end{lemma}
+
+\begin{proof}
+Realize $S_j=S(\xi^{(j)})$ with independent families $\xi^{(j)}$ as above. For $N\ge1$ let $\xi^{(j),N}_x=\min(\xi^{(j)}_x,N)$ if the label $x$ has at most $N$ entries after the first, and $\xi^{(j),N}_x=0$ otherwise, and let $S_j^N=S(\xi^{(j),N})$. The forests $S_j^N$ are finite and depend on finitely many of the variables $\xi^{(j),N}_x$, each taking finitely many values. Since adding leaves does not decrease $\cH_*$, the functions $\cH_*(S_{j-1}^N,S_j^N)$ are nondecreasing in these variables, and \Cref{lem:harris} gives the claim for the forests $S_j^N$. As $N\to\infty$, the families $\xi^{(j),N}$ increase coordinatewise, and $S_j^N=S_j$ as soon as $N$ exceeds the height and the maximal number of children in $S_j$. Hence $\cH_*(S_{j-1}^N,S_j^N)$ increases to $\cH_*(S_{j-1},S_j)$ almost surely, and the claim follows by monotone convergence.
+\end{proof}
+
+\subsection{A symmetric matrix}\label{sec:matrix}
+
+Let
+\[
+t_0=z\theta=\frac{66}{625},\qquad q=\kappa(t_0)=\frac3{25},\qquad v=\frac{269}{100};
+\]
+indeed $\frac3{25}\cdot\frac{22}{25}=\frac{66}{625}$. For a forest $T$ and $i\ge0$ let
+\[
+L_i(T)=\sum_{k(S)=i}t_0^{|S|}f(T,S),\qquad M_v(T)=\sum_{i\ge0}v^iL_i(T)=\sum_St_0^{|S|}v^{k(S)}f(T,S).
+\]
+These numbers are finite: $f(T,S)\le(|S|+1)^{|T|}$ by \Cref{lem:interleave-forests}(c), and by \eqref{eq:forestgf} $\sum_St^{|S|}v^{k(S)}=1/(1-v\kappa(t))$ is finite for some $t>t_0$, because $vq<1$. They are positive, since $f\ge1$. For $i,j\ge0$ let
+\[
+\Gamma_{ij}=\hat q^{-(i+j)/2}\sum_{T,U}z^{|T|+|U|}f(T,U)\,L_i(\bar T)\,L_j(U)\in(0,\infty].
+\]
+
+\begin{lemma}\label{lem:matrix}
+$\Gamma_{ij}=\hat q^{(i+j)/2}\,\E_{\nu_i\otimes\nu_j}\cH_*$ and $\Gamma_{ij}=\Gamma_{ji}$ for all $i,j\ge0$.
+\end{lemma}
+
+\begin{proof}
+By the definitions,
+\[
+\E_{\nu_i\otimes\nu_j}\cH_*=\hat q^{-i-j}\sum_{k(S_1)=i,\,k(S_2)=j}t_0^{|S_1|+|S_2|}\sum_{T,U}z^{|T|+|U|}f(S_1,T)f(T,U)f(U,S_2),
+\]
+since $z\theta^2/\theta=t_0$. By \Cref{lem:interleave-forests}(b), $\sum_{k(S_1)=i}t_0^{|S_1|}f(S_1,T)=\sum_{k(S_1)=i}t_0^{|S_1|}f(\bar T,\bar S_1)=L_i(\bar T)$, and $\sum_{k(S_2)=j}t_0^{|S_2|}f(U,S_2)=L_j(U)$. This proves the first identity, and the symmetry follows from $\cH(S_1,S_2)=\cH(\bar S_2,\bar S_1)$ and the invariance of $\nu_i$ and $\nu_j$ under mirror images.
+\end{proof}
+
+\begin{lemma}\label{lem:num-harris}
+$\hat q<v^{-2}<1/2$.
+\end{lemma}
+
+\begin{proof}
+Since $\kappa$ is increasing and is the inverse of $c\mapsto c(1-c)$ on $[0,1/2]$, the claim is equivalent to $z\theta^2<v^{-2}(1-v^{-2})$ and $v^{-2}<1/2$, that is, to $46464/390625<10000\cdot62361/269^4$ and $10000/72361<1/2$. Both are direct comparisons of rational numbers; the first reads $0.118947\ldots<0.119100\ldots$.
+\end{proof}
+
+\begin{proposition}\label{prop:Zfinite}
+Suppose that $C<32/3$. Then
+\[
+\cZ_v=\sum_{T,U}z^{|T|+|U|}f(T,U)\,M_v(\bar T)\,M_v(U)<\infty .
+\]
+\end{proposition}
+
+\begin{proof}
+Since $zC<1$, we may choose $z_1$ with $z<z_1<1/C$, and $\kappa_1=\sum_nS_nz_1^n$ is finite by \Cref{lem:staircase-weight}. Fix $b\ge0$ and $h\ge1$, and consider sequences of $3h+1$ forests
+\[
+S_0,\,T_1,\,U_1,\,S_1,\,T_2,\,U_2,\,S_2,\,\dots,\,T_h,\,U_h,\,S_h
+\]
+with $S_0=S_h=\varnothing$ and $k(S_j)\le b$ for $0<j<h$. By \Cref{lem:staircase-weight}, the sum over these sequences of $z$ to the total number of vertices times the product of $f$ over consecutive forests is at most $\kappa_1(1-z/z_1)^{-3h-1}$. Summing first over the forests $T_j$ and $U_j$, this sum becomes
+\[
+\sum_{S_1,\dots,S_{h-1}}z^{|S_1|+\dots+|S_{h-1}|}\prod_{j=1}^h\cH(S_{j-1},S_j).
+\]
+Fix the numbers $i_j=k(S_j)\le b$ for $0<j<h$, and put $i_0=i_h=0$. Writing $z^{|S_j|}=(z\theta^2)^{|S_j|}\theta^{-2|S_j|}$ and $\cH(S_{j-1},S_j)=\theta^{|S_{j-1}|+|S_j|}\cH_*(S_{j-1},S_j)$, and noting that every $S_j$ with $0<j<h$ occurs in exactly two factors, we see that the sum over the forests with these numbers of trees equals
+\[
+\Bigl(\prod_{j=1}^{h-1}\hat q^{\,i_j}\Bigr)\,\E\prod_{j=1}^h\cH_*(S_{j-1},S_j),
+\]
+where $S_j$ has the distribution $\nu_{i_j}$, the forests are independent, and $\nu_0$ is concentrated on the empty forest. By \Cref{lem:gw-harris,lem:matrix}, this is at least
+\[
+\Bigl(\prod_{j=1}^{h-1}\hat q^{\,i_j}\Bigr)\prod_{j=1}^h\hat q^{-(i_{j-1}+i_j)/2}\,\Gamma_{i_{j-1}i_j}=\prod_{j=1}^h\Gamma_{i_{j-1}i_j}.
+\]
+Summing over $i_1,\dots,i_{h-1}\in\{0,\dots,b\}$, we obtain
+\begin{equation}\label{eq:matrixpower}
+\bigl(\Gamma_b^h\bigr)_{00}\le\kappa_1(1-z/z_1)^{-3h-1},
+\end{equation}
+where $\Gamma_b=(\Gamma_{ij})_{0\le i,j\le b}$.
+
+All entries of $\Gamma$ are positive, and for $h=3$, \eqref{eq:matrixpower} gives $\Gamma_{0i}\Gamma_{ij}\Gamma_{j0}<\infty$, so all entries are finite. Let $\lambda_b$ be the largest eigenvalue of the real symmetric matrix $\Gamma_b$. It is the maximum of $e^{\mathsf T}\Gamma_be$ over unit vectors $e$, and since the entries of $\Gamma_b$ are positive, the maximum is attained at a nonnegative unit vector $e$, which is an eigenvector for $\lambda_b$. Then $\lambda_b>0$ and $e_0=\lambda_b^{-1}\sum_j\Gamma_{0j}e_j>0$. For even $h$, the spectral decomposition of $\Gamma_b$ gives $(\Gamma_b^h)_{00}\ge\lambda_b^he_0^2$, so by \eqref{eq:matrixpower}
+\[
+\lambda_b\le\bigl(\kappa_1e_0^{-2}(1-z/z_1)^{-3h-1}\bigr)^{1/h}\to(1-z/z_1)^{-3}\qquad(h\to\infty).
+\]
+Let $e'=((v\hat q^{1/2})^i)_{0\le i\le b}$. By \Cref{lem:num-harris}, $v^2\hat q<1$, so
+\[
+\sum_{i,j=0}^bv^{i+j}\sum_{T,U}z^{|T|+|U|}f(T,U)L_i(\bar T)L_j(U)=e'^{\mathsf T}\Gamma_be'\le\lambda_b|e'|^2\le\frac{(1-z/z_1)^{-3}}{1-v^2\hat q}.
+\]
+Letting $b\to\infty$ and using monotone convergence, we obtain $\cZ_v\le(1-z/z_1)^{-3}/(1-v^2\hat q)$.
+\end{proof}
+
+\section{Interleavings with a fixed forest}\label{sec:fixedforest}
+
+In this section $t$ is a formal variable, which marks the vertices of the second forest of an interleaving, and $v$ marks its trees. We consider formal power series in $t$ whose coefficients are polynomials in $v$ with real coefficients.
+
+\subsection{Appending vertices in postorder}\label{sec:append}
+
+For such a series $F$, let $\cR_tF$ be the unique series $G$ with
+\begin{equation}\label{eq:Rop}
+G(v)=F(v)+t\,\frac{v^2G(v)-vG(1)}{v-1}.
+\end{equation}
+Since $(v^2G(v)-vG(1))/(v-1)=\sum_k([v^k]G)(v+v^2+\dots+v^{k+1})$, the coefficients of $G$ are determined one after the other by \eqref{eq:Rop}.
+
+A forest $U'$ \emph{extends} a forest $U$ if the first $|U|$ vertices of $U'$ in the postorder, with the structure induced by $U'$, form the forest $U$. Every initial segment of the postorder of a forest consists of complete subtrees, so it forms a forest.
+
+\begin{lemma}\label{lem:Rop}
+For every forest $U$,
+\[
+\cR_t\bigl(t^{|U|}v^{k(U)}\bigr)=\sum_{U'\text{ extends }U}t^{|U'|}v^{k(U')}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $G$ be the right-hand side. If $U'$ extends $U$ and $U'\ne U$, the last vertex $y$ of $U'$ in the postorder is the root of its last tree. Deleting $y$ gives a forest $U''$ that extends $U$, and $U'$ is determined by $U''$ and the number $j\in\{0,\dots,k(U'')\}$ of children of $y$, which are the roots of the last $j$ trees of $U''$; then $k(U')=k(U'')-j+1$. Hence
+\[
+G=t^{|U|}v^{k(U)}+t\sum_{U''\text{ extends }U}t^{|U''|}\bigl(v+v^2+\dots+v^{k(U'')+1}\bigr),
+\]
+which is \eqref{eq:Rop}.
+\end{proof}
+
+We solve \eqref{eq:Rop} by the kernel method. Let $\kappa=\kappa(t)$ be the formal power series with $\kappa=t/(1-\kappa)$, and let
+\[
+r=\frac1{1-\kappa},\qquad B(v)=\frac1{1-\kappa v}.
+\]
+
+\begin{lemma}\label{lem:kernel}
+For every series $F$ as above,
+\begin{equation}\label{eq:kernel}
+(\cR_tF)(v)=B(v)\Bigl(F(v)+(r-1)\,v\,\frac{F(v)-F(r)}{v-r}\Bigr),
+\end{equation}
+and in particular $(\cR_tF)(1)=rF(r)$.
+\end{lemma}
+
+\begin{proof}
+Since $r-1\in t\,\mathbb R[[t]]$ and $(v^j-r^j)/(v-r)=\sum_{a+b=j-1}v^ar^b$, the right-hand side $\tilde G$ of \eqref{eq:kernel} is a series of the required kind. It suffices to show that $\tilde G$ satisfies \eqref{eq:Rop}, or equivalently, since multiplication by $v-1$ is injective, that $(v-1-tv^2)\tilde G(v)=(v-1)F(v)-tv\tilde G(1)$. Using $t=\kappa(1-\kappa)$, $tr=\kappa$ and $(1-\kappa)r=1$, one checks that
+\[
+v-1-tv^2=(1-\kappa)(v-r)(1-\kappa v).
+\]
+Hence $(v-1-tv^2)\tilde G(v)=(1-\kappa)(v-r)F(v)+\kappa v(F(v)-F(r))=(v-1)F(v)-\kappa vF(r)$. On the other hand, $\tilde G(1)=B(1)F(r)=rF(r)$, so $tv\tilde G(1)=\kappa vF(r)$.
+\end{proof}
+
+\subsection{The recursion}\label{sec:WT}
+
+For a forest $T$ let $W_T(v)$ be the sum of $t^{|U|}v^{k(U)}$ over all forests $U$ and all admissible interleavings $\varepsilon$ for $(T,U)$ which are empty or end with a letter $\bl$. Thus $W_\varnothing=1$. For forests $L$ and $C$, let $L+[C]$ be the forest obtained from $L$ by appending a tree whose root has the subtrees $C$, in this order.
+
+\begin{lemma}\label{lem:WT}
+For all forests $L,C,T$,
+\begin{equation}\label{eq:WT}
+W_{L+[C]}=(\cR_tW_L)\,W_C\qquad\text{and}\qquad\sum_Ut^{|U|}v^{k(U)}f(T,U)=\cR_tW_T .
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+We use \Cref{lem:interleave-forests}(a). An admissible interleaving $\varepsilon$ for $(T,U)$ can be written uniquely as $\varepsilon=\varepsilon'\rd^a$, where $\varepsilon'$ is empty or ends with a letter $\bl$. The red letters of $\varepsilon'$ form an initial segment of the postorder of $U$, hence a forest $U_1$ which $U$ extends, and $\varepsilon'$ is an admissible interleaving for $(T,U_1)$. Conversely, if $\varepsilon'$ is admissible for $(T,U_1)$ and ends with $\bl$ or is empty, and $U$ extends $U_1$, then $\varepsilon'\rd^{|U|-|U_1|}$ is admissible for $(T,U)$: a forbidden quadruple $x,y,x',y'$ needs a blue letter $y'$ after $x'$, so all four letters lie in $\varepsilon'$, and the descendant relation among the vertices of $U_1$ is the same in $U$. By \Cref{lem:Rop}, this proves the second identity.
+
+For the first identity, let $T=L+[C]$ and let $y_0$ be the root of the last tree, so that the preorder of $T$ lists $L$, then $y_0$, then $C$. Let $\varepsilon$ be an interleaving for $(T,U)$ which ends with $\bl$, and write $\varepsilon=\varepsilon_1y_0\varepsilon_2$, where $\varepsilon_1=\varepsilon_1'\rd^a$ with $\varepsilon_1'$ empty or ending with the last vertex of $L$. Then $\varepsilon_2$ contains the vertices of $C$ and is empty or ends with $\bl$. Let $U_1$ be the forest formed by the red letters of $\varepsilon_1$, and $U_1'$ the one formed by those of $\varepsilon_1'$. We claim that $\varepsilon$ is admissible if and only if
+\begin{enumerate}[label=\textup{(\roman*)}]
+\item $\varepsilon_1'$ is admissible for $(L,U_1')$,
+\item no red letter of $\varepsilon_2$ has a descendant among the red letters of $\varepsilon_1$, and
+\item $\varepsilon_2$ is admissible for $(C,U_2)$, where $U_2$ is the forest formed by the red letters of $\varepsilon_2$.
+\end{enumerate}
+In (iii), the red letters of $\varepsilon_2$ form a final segment of the postorder of $U$ which, by (ii), contains all descendants of its vertices, so they form a forest and $U$ is the concatenation of $U_1$ and $U_2$.
+
+Suppose that $\varepsilon$ is admissible. If (ii) failed for a red letter $x'$ of $\varepsilon_2$ with a descendant $x$ in $\varepsilon_1$, then $C$ would not be empty, the last letter $y'$ of $\varepsilon$ would be a vertex of $C$ after $x'$, and $x,y_0,x',y'$ would be a forbidden quadruple. Hence (ii) holds, and (i) and (iii) hold because they concern subwords of $\varepsilon$ and complete subtrees of $U$. Conversely, assume (i)--(iii) and let $x,y,x',y'$ be a forbidden quadruple. If $y\in L$, then $y'\in L$, all four letters lie in $\varepsilon_1'$, and (i) is violated. Otherwise $y\in\{y_0\}\cup C$, so $x'$ is a red letter of $\varepsilon_2$, and by (ii) its descendant $x$ also lies in $\varepsilon_2$; then $y\ne y_0$, all four letters lie in $\varepsilon_2$, and (iii) is violated.
+
+Hence the admissible interleavings for $(L+[C],U)$ ending with $\bl$ correspond bijectively to the triples consisting of an admissible interleaving $\varepsilon_1'$ for $(L,U_1')$ which is empty or ends with $\bl$, a forest $U_1$ extending $U_1'$ with the letters $\rd^{|U_1|-|U_1'|}$, and an admissible interleaving $\varepsilon_2$ for $(C,U_2)$ which is empty or ends with $\bl$. Since $|U|=|U_1|+|U_2|$ and $k(U)=k(U_1)+k(U_2)$, the first identity follows from \Cref{lem:Rop}.
+\end{proof}
+
+In particular, at $t=t_0$ the second identity gives $M_v(T)=(\cR_tW_T)(v)$, where all series have nonnegative coefficients.
+
+\section{A lower bound in terms of right subtrees}\label{sec:rightsubtrees}
+
+\subsection{The parameters}\label{sec:parameters}
+
+For a vertex $x$ of a forest $T$, let $d_x(T)$ be the total number of vertices in the subtrees of the siblings of $x$ to the right of $x$; recall that the roots are siblings of each other. For $0<\lambda<1$ let
+\[
+\Lambda(T)=\sum_{x\in T}\lambda^{d_x(T)} .
+\]
+We fix
+\[
+\eta=\frac1{20},\qquad \rho=\frac4{27},\qquad p=\frac{309}{1000},\qquad \lambda=\frac{h_\rho(p)}{\rho\bigl(1+h_\rho(p)/E\bigr)^2},
+\]
+where $h_\rho(p)=1-\rho(1+p)^2/p$ and $E=1-\rho(1+p)^2$; thus $\lambda=0.784536\ldots$, and the reason for this choice will become clear in \Cref{lem:Dlambda}. In this section we evaluate the series of \Cref{sec:fixedforest} at $t=t_0=66/625$, so that $\kappa=q=3/25$ and $r=25/22$, and we keep $v=269/100$. Then
+\[
+B(v)=\frac{2500}{1693},\qquad B(r)=\frac{22}{19},\qquad a=\frac rv=\frac{1250}{2959},
+\]
+\[
+\beta=\frac{B(r)}{B(v)}=\frac{18623}{23750},\qquad c=\frac{r-1}{1-a}=\frac{807}{3418},
+\]
+and we put $\gamma=\log\bigl(1+c(1-\eta)\bigr)=0.2023\ldots$.
+
+\begin{lemma}\label{lem:num-right}
+The following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $0<\beta<\lambda<1$ and $0<a<43/100$.
+\item $\displaystyle\frac{\beta(r-1)(1-a)a^2}{1+c(1-a^2)}<\eta(1-\lambda)$ and $\displaystyle\frac{\beta(r-1)(2-a)a^3}{1+c(1-a^2)}<\eta(1-\lambda)$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+These are comparisons of rational numbers, which are checked in exact arithmetic by \texttt{verify.py}. Numerically, $\beta=0.784126\ldots$, $\lambda=0.784536\ldots$, the two left-hand sides in (b) are $0.009230\ldots$ and $0.010650\ldots$, and $\eta(1-\lambda)=0.010773\ldots$.
+\end{proof}
+
+\subsection{One step of the recursion}\label{sec:onestep}
+
+For a power series $F(v)=\sum_jf_jv^j$ with $f_j\ge0$, not all zero, which converges at $v=269/100$, let $\cR F$ be defined by the right-hand side of \eqref{eq:kernel} with $\kappa=3/25$. By the second identity in \eqref{eq:WT}, $M_v(T)=(\cR W_T)(v)$, where $W_T$ now denotes the series $W_T$ evaluated at $t=t_0$; indeed, the right-hand side of \eqref{eq:kernel} is a sum of terms with nonnegative coefficients in $t$ and $v$, so it may be evaluated at $t=t_0$ term by term. The value $(\cR F)(r)$ is $B(r)(F(r)+(r-1)rF'(r))$.
+
+\begin{lemma}\label{lem:onestep}
+Let $F$ be as above and $Y=F(r)/F(v)$. Then
+\[
+(\cR F)(v)=B(v)F(v)\bigl(1+c(1-Y)\bigr)\qquad\text{and}\qquad\frac{(\cR F)(r)}{(\cR F)(v)}\le\lambda Y+\eta(1-\lambda).
+\]
+\end{lemma}
+
+\begin{proof}
+Let $J$ be a random variable with $\Pr(J=j)=f_jv^j/F(v)$, so that $Y=\E a^J$. By \eqref{eq:kernel},
+\[
+(\cR F)(v)=B(v)F(v)\Bigl(1+\frac{(r-1)v(1-Y)}{v-r}\Bigr)=B(v)F(v)\bigl(1+c(1-Y)\bigr),
+\]
+since $(r-1)v/(v-r)=(r-1)/(1-a)=c$, and $(\cR F)(r)=B(r)F(v)\E\bigl[a^J(1+J(r-1))\bigr]$. Hence the inequality to be proved is
+\[
+\beta\,\E\bigl[a^J(1+J(r-1))\bigr]\le\phi(Y),\qquad\text{where }\phi(Y)=\bigl(\lambda Y+\eta(1-\lambda)\bigr)\bigl(1+c(1-Y)\bigr).
+\]
+The function $\phi$ is concave, so $\phi(Y)=\phi(\E a^J)\ge\E\phi(a^J)$, and it suffices to prove $\beta a^j(1+j(r-1))\le\phi(a^j)$ for every $j\ge0$, that is,
+\[
+\frac{\beta a^j(1+j(r-1))}{1+c(1-a^j)}\le\lambda a^j+\eta(1-\lambda).
+\]
+For $j=0$ the left-hand side is $\beta$, and for $j=1$ it is $\beta a$, since $1+c(1-a)=r$; in both cases the inequality follows from $\beta<\lambda$. For $j\ge2$, the left-hand side minus $\beta a^j$ equals
+\[
+\frac{\beta(r-1)a^j\bigl(j-1-a-a^2-\dots-a^{j-1}\bigr)}{1+c(1-a^j)}\le\frac{\beta(r-1)(j-1-a)a^j}{1+c(1-a^2)} .
+\]
+The sequence $(j-1-a)a^j$ is decreasing for $j\ge3$, because $(j-a)a\le j-1-a$ for $j\ge3$ and $0<a<43/100$. Hence, by \Cref{lem:num-right}(b) with $j=2$ and with $j=3$, the left-hand side minus $\beta a^j$ is less than $\eta(1-\lambda)$, and the inequality follows from $\beta a^j<\lambda a^j$.
+\end{proof}
+
+\subsection{The lower bound}\label{sec:Mbound}
+
+\begin{proposition}\label{prop:Mbound}
+For every forest $T$,
+\[
+\log M_v(\bar T)\ge|T|\log B(v)+\gamma\bigl(|T|-\Lambda(T)\bigr).
+\]
+\end{proposition}
+
+\begin{proof}
+Let $b_m=\eta+(1-\eta)\lambda^m$ for $m\ge0$. Then $\lambda b_m+\eta(1-\lambda)=b_{m+1}$ and
+\[
+b_{m+m'}-b_mb_{m'}=\eta(1-\eta)(1-\lambda^m)(1-\lambda^{m'})\ge0 .
+\]
+We first show $W_L(r)\le b_{|L|}W_L(v)$ for every forest $L$, by induction on $|L|$. The series $W_L$ has nonnegative coefficients, its constant term is $1$ (from $U=\varnothing$), and it converges at $v$ because $W_L(v)\le M_v(L)$. For $L=\varnothing$ the claim is $1\le b_0=1$. If $|L|\ge1$, write $L=L'+[C]$. By \eqref{eq:WT}, \Cref{lem:onestep} and induction,
+\[
+\frac{W_L(r)}{W_L(v)}=\frac{(\cR W_{L'})(r)}{(\cR W_{L'})(v)}\cdot\frac{W_C(r)}{W_C(v)}\le\bigl(\lambda b_{|L'|}+\eta(1-\lambda)\bigr)b_{|C|}=b_{|L'|+1}b_{|C|}\le b_{|L|}.
+\]
+By \Cref{lem:onestep} and this bound, $(\cR W_L)(v)/W_L(v)\ge B(v)\bigl(1+c(1-\eta)(1-\lambda^{|L|})\bigr)$. Since $\log(1+c(1-\eta)s)\ge\gamma s$ for $0\le s\le1$ by concavity,
+\[
+\log W_{L+[C]}(v)\ge\log W_L(v)+\log W_C(v)+\log B(v)+\gamma\bigl(1-\lambda^{|L|}\bigr).
+\]
+For a vertex $x$ of a forest $T$, let $e_x(T)$ be the total number of vertices in the subtrees of the siblings of $x$ to the left of $x$. In $T=L+[C]$, the root $y_0$ of the last tree has $e_{y_0}(T)=|L|$, while $e_x(T)=e_x(L)$ for the vertices of $L$ and $e_x(T)=e_x(C)$ for the vertices of $C$. By induction on $|T|$ we therefore obtain
+\[
+\log W_T(v)\ge\sum_{x\in T}\Bigl(\log B(v)+\gamma\bigl(1-\lambda^{e_x(T)}\bigr)\Bigr).
+\]
+Since $e_x(\bar T)=d_x(T)$, this gives $\log W_{\bar T}(v)\ge|T|\log B(v)+\gamma(|T|-\Lambda(T))$. Finally, $M_v(\bar T)=(\cR W_{\bar T})(v)\ge W_{\bar T}(v)$, because $\cR_tF-F$ has nonnegative coefficients when $F$ has, by \eqref{eq:Rop}.
+\end{proof}
+
+\section{Dominoes weighted by right subtrees}\label{sec:density}
+
+In this section we compute the average of $\Lambda(T)+\Lambda(\bar U)$ over the pairs $(T,U)$ with an admissible interleaving, at the singularity of their generating function.
+
+\subsection{Functional equations}\label{sec:fe-lambda}
+
+We return to formal power series in $t$, and we replace the variable $v$ of \Cref{sec:fixedforest} by $1+s$. For a constant $\lambda'\in\{1,\lambda\}$ let
+\[
+W^{(\lambda')}(s)=\sum_T(\lambda't)^{|T|}W_T(1+s),\qquad A^{(\lambda')}=\cR_tW^{(\lambda')},\qquad D^{(\lambda')}=A^{(\lambda')}(0),
+\]
+where $\cR_t$ acts on the variable $v=1+s$. We write $W,A,D$ for $\lambda'=1$ and $W_\lambda,A_\lambda,D_\lambda$ for $\lambda'=\lambda$. These are power series in $t$ whose coefficients are polynomials in $s$ with nonnegative coefficients. Let
+\[
+h_t(s)=1-\frac{t(1+s)^2}{s},\qquad b_t(s)=\frac{t(1+s)}{s}.
+\]
+With $v=1+s$, \eqref{eq:Rop} says that $G=\cR_tF$ satisfies $h_t(s)G(s)=F(s)-b_t(s)G(0)$.
+
+\begin{lemma}\label{lem:fe-lambda}
+For $\lambda'\in\{1,\lambda\}$,
+\begin{equation}\label{eq:fe-lambda}
+W^{(\lambda')}=\frac1{1-\lambda'tA^{(\lambda')}},\qquad h_t(s)A^{(\lambda')}(s)=W^{(\lambda')}(s)-b_t(s)D^{(\lambda')}.
+\end{equation}
+Moreover, $D=\sum_{T,U}t^{|T|+|U|}f(T,U)$. Let $w$ be the power series in $t$ with $w=t(1+w)^3$. Then
+\begin{equation}\label{eq:wparam}
+D=(1-w)(1+w)^3,\qquad A(w)=(1+w)^2,\qquad W(w)=1+w,\qquad h_t(w)=tW(w)^2=\frac w{1+w},
+\end{equation}
+where $A(w)$ and $W(w)$ denote the substitution $s=w$.
+\end{lemma}
+
+\begin{proof}
+By \eqref{eq:WT}, $W^{(\lambda')}=1+\sum_{L,C}(\lambda't)^{|L|+1+|C|}(\cR_tW_L)W_C=1+\lambda'tA^{(\lambda')}W^{(\lambda')}$, and the second identity in \eqref{eq:fe-lambda} is \eqref{eq:Rop}. The formula for $D$ is the second identity in \eqref{eq:WT} at $v=1$.
+
+For $\lambda'=1$, multiplying the second identity in \eqref{eq:fe-lambda} by $s$ and using $W=1/(1-tA)$ and $1+tA+t^2A^2/(1-tA)=1/(1-tA)$, one checks that $A(s)$ satisfies \eqref{eq:fe} with $x=y=1$, with $z$ replaced by $t$ and $v$ by $s$. \Cref{lem:param} with $x=y=1$ gives a series $R$ with $R=t(1+R)^3$, hence $R=w$, and $tA(w)=w/(1+w)$ and $(1+w)D=(w/t)(1-w^2)$. Since $w/t=(1+w)^3$, this gives \eqref{eq:wparam}; the last identity follows from $h_t(w)=1-1/(1+w)$.
+\end{proof}
+
+For $0<t\le\rho=4/27$ the series $w$ converges to the unique root $w(t)\in(0,1/2]$ of $t=w/(1+w)^3$, since the right-hand side increases from $0$ to $\rho$ on $[0,1/2]$ and the partial sums of $w$ are obtained by iterating $w\mapsto t(1+w)^3$ from $0$. All series in \eqref{eq:wparam} have nonnegative coefficients, so for $0<t\le\rho$ and $0\le s\le w(t)$ the series $A(s)$, $W(s)$ and $D$ converge, with values at most those at $s=w(t)$, and the same holds for the series with $\lambda'=\lambda$, whose coefficients are smaller. In particular, at $t=\rho$ we have $w=1/2$, $D=27/16$, $A(1/2)=9/4$ and $W(1/2)=3/2$. All identities above hold numerically in this range. In the rest of this section we write $w=w(t)$.
+
+\subsection{Weighting by right subtrees}\label{sec:VN}
+
+For a forest $T$ let $\Lambda^{\mathrm{root}}(T)$ and $\Lambda^{\mathrm{in}}(T)$ be the contributions of the roots and of the other vertices to $\Lambda(T)$, and let
+\[
+V(s)=\sum_Tt^{|T|}\Lambda^{\mathrm{root}}(T)W_T(1+s),\quad N(s)=\sum_Tt^{|T|}\Lambda^{\mathrm{in}}(T)W_T(1+s),\quad \tV=\cR_tV,\quad\tN=\cR_tN,
+\]
+and $\tV_0=\tV(0)$, $\tN_0=\tN(0)$. Let $g(s)=\lambda tW_\lambda(s)$.
+
+\begin{lemma}\label{lem:VN}
+The following identities hold:
+\begin{align}
+V&=W-1+g\tV,\qquad N=tW^2\tN+(W-1)V,\label{eq:VN}\\
+(h_t-g)\tV&=W-1-b_t\tV_0,\qquad (h_t-tW^2)\tN=(W-1)V-b_t\tN_0,\label{eq:VNtilde}
+\end{align}
+and
+\begin{equation}\label{eq:Lambdasum}
+\sum_{T,U}t^{|T|+|U|}f(T,U)\bigl(\Lambda(T)+\Lambda(\bar U)\bigr)=2\bigl(\tV_0+\tN_0\bigr).
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Let $T=L+[C]$ with last root $y_0$. Then $d_{y_0}(T)=0$; for the roots $x$ of $L$ we have $d_x(T)=d_x(L)+1+|C|$; for the other vertices $x$ of $L$, $d_x(T)=d_x(L)$; and the vertices of $C$ are not roots of $T$ and have $d_x(T)=d_x(C)$. Hence
+\[
+\Lambda^{\mathrm{root}}(T)=1+\lambda^{1+|C|}\Lambda^{\mathrm{root}}(L),\qquad\Lambda^{\mathrm{in}}(T)=\Lambda^{\mathrm{in}}(L)+\Lambda(C).
+\]
+Multiplying by $t^{|T|}W_T=t\cdot t^{|L|}(\cR_tW_L)\cdot t^{|C|}W_C$, by \eqref{eq:WT}, summing over $L$ and $C$, and using the linearity of $\cR_t$, we obtain
+\[
+V=tAW+\lambda tW_\lambda\tV=W-1+g\tV,\qquad N=t\tN W+tA(V+N).
+\]
+Since $W(1-tA)=1$ and $tAW=W-1$, the second equation gives $N=tW^2\tN+(W-1)V$. The identities \eqref{eq:VNtilde} follow by applying $h_t\cR_tF=F-b_t(\cR_tF)(0)$ to $F=V$ and $F=N$. Finally, by the second identity in \eqref{eq:WT} at $v=1$, $\tV_0+\tN_0=\sum_Tt^{|T|}\Lambda(T)\sum_Ut^{|U|}f(T,U)$, and by \Cref{lem:interleave-forests}(b) the sum of $t^{|T|+|U|}f(T,U)\Lambda(\bar U)$ is the same.
+\end{proof}
+
+For $0<t<\rho$, all series in \Cref{lem:VN} converge for $0\le s\le w$, because $\Lambda(T)\le|T|$ and the factor $|T|$ can be absorbed by replacing $t$ by a slightly larger value below $\rho$; so the identities hold numerically.
+
+\begin{lemma}\label{lem:evaluate}
+Let $0<t<\rho$ and $s_0=tD_\lambda/(1-tD_\lambda)$. Then $0<s_0\le w$, $h_t(s_0)=g(s_0)$, $h_t(w)>g(w)$, and
+\begin{equation}\label{eq:evaluate}
+\begin{gathered}
+\tV_0=\frac{W(s_0)-1}{b_t(s_0)},\qquad \tV(w)=\frac{w-\tV_0/(1+w)^2}{w/(1+w)-g(w)},\\
+V(w)=w+g(w)\tV(w),\qquad \tN_0=w(1+w)^2V(w).
+\end{gathered}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Since $D_\lambda\le D$ and $tD=w(1-w)$ by \eqref{eq:wparam}, we have $s_0\le w(1-w)/(1-w+w^2)\le w$. By the choice of $s_0$, $b_t(s_0)D_\lambda=1$, so \eqref{eq:fe-lambda} gives $h_t(s_0)A_\lambda(s_0)=W_\lambda(s_0)-1=\lambda tA_\lambda(s_0)W_\lambda(s_0)$, hence $h_t(s_0)=g(s_0)$. At $s=w$ we have $h_t(w)=t(1+w)^2$ and $g(w)\le\lambda tW(w)=\lambda t(1+w)<h_t(w)$. Now \eqref{eq:VNtilde} at $s=s_0$ gives the formula for $\tV_0$, and at $s=w$, where $h_t=tW^2$, $W-1=w$ and $b_t(w)=(1+w)^{-2}$, it gives the formulas for $\tV(w)$ and $\tN_0$. The formula for $V(w)$ is \eqref{eq:VN} at $s=w$.
+\end{proof}
+
+\subsection{The value of $D_\lambda$ at the singularity}\label{sec:Dlambda}
+
+\begin{lemma}\label{lem:Dlambda}
+At $t=\rho$,
+\[
+D_\lambda=\frac{(1-p^2)\bigl(1+h_\rho(p)/E\bigr)}{E}.
+\]
+\end{lemma}
+
+\begin{proof}
+Let $t=\rho$. The series $A_\lambda(s)$ and $W_\lambda(s)$ have nonnegative coefficients and converge at $s=1/2$, so they are continuous on $[0,1/2]$ and differentiable on $(0,1/2)$, and \eqref{eq:fe-lambda} holds there. Let $\psi(s)=h_\rho(s)-\lambda\rho W_\lambda(s)^2$. As $s\to0$, $h_\rho(s)\to-\infty$ while $W_\lambda$ stays bounded, so $\psi(s)<0$ for small $s$. At $s=1/2$, $h_\rho(1/2)=1/3$ and $\lambda\rho W_\lambda(1/2)^2\le\lambda\rho W(1/2)^2=\lambda/3$, so $\psi(1/2)>0$. Hence $\psi$ has a zero $s_*\in(0,1/2)$, and $h_\rho(s_*)=\lambda\rho W_\lambda(s_*)^2>0$.
+
+Differentiating \eqref{eq:fe-lambda} with respect to $s$, and using $W_\lambda'=\lambda\rho W_\lambda^2A_\lambda'$, we obtain $h_\rho'A_\lambda+h_\rho A_\lambda'=\lambda\rho W_\lambda^2A_\lambda'-b_\rho'D_\lambda$. At $s=s_*$ this reduces to $h_\rho'(s_*)A_\lambda(s_*)=-b_\rho'(s_*)D_\lambda$, and since $h_\rho'(s)=\rho(1-s^2)/s^2$ and $b_\rho'(s)=-\rho/s^2$, we get $D_\lambda=(1-s_*^2)A_\lambda(s_*)$. Substituting this into \eqref{eq:fe-lambda} at $s_*$ gives $W_\lambda(s_*)=E_{s_*}A_\lambda(s_*)$, where $E_s=1-\rho(1+s)^2$, and then $W_\lambda=1+\lambda\rho A_\lambda W_\lambda=1+h_\rho A_\lambda/W_\lambda$ at $s_*$ gives $W_\lambda(s_*)=1+h_\rho(s_*)/E_{s_*}$. Therefore
+\[
+\lambda\rho=\frac{h_\rho(s_*)}{W_\lambda(s_*)^2}=\chi(s_*),\qquad\text{where }\chi(s)=\frac{h_\rho(s)}{\bigl(1+h_\rho(s)/E_s\bigr)^2}.
+\]
+On the interval of those $s\in(0,1/2)$ with $h_\rho(s)>0$, a direct computation gives
+\[
+\chi'(s)=\frac{\rho(1+s)E_s}{(E_s+h_\rho(s))^3}\Bigl(\frac{\rho(1-s^2)^2E_s}{s^3}-4h_\rho(s)^2\Bigr).
+\]
+Here $E_s\ge1-\frac94\rho=\frac23$. The first term in the bracket is decreasing in $s$, the second is increasing, and both equal $4/9$ at $s=1/2$. Hence $\chi$ is strictly increasing on this interval, and since $\lambda\rho=\chi(p)$ by the definition of $\lambda$, with $h_\rho(p)>0$, we have $s_*=p$. Thus $D_\lambda=(1-p^2)A_\lambda(p)=(1-p^2)W_\lambda(p)/E_p$, which is the claim, since $E_p=E$.
+\end{proof}
+
+\subsection{The derivative at the singularity}\label{sec:derivative}
+
+For $0<w<1/2$ we regard all quantities as functions of $w$, with $t=w/(1+w)^3$; then $dt/dw=(1-2w)/(1+w)^4$, which tends to $0$ as $w\to1/2$. We write $g(w)$ for $g$ evaluated at $s=w$, and similarly for $\tV(w)$ and $V(w)$.
+
+We define the following numbers. Let $D_\lambda^*$ be the value in \Cref{lem:Dlambda}, $u^*=\lambda\rho$, $s_0^*=\rho D_\lambda^*/(1-\rho D_\lambda^*)$ and $H^*=h_\rho(s_0^*)/\rho$. Let $W^*$ be the larger root of
+\[
+X^2-\Bigl(H^*+\frac{27}{16}\,b_\rho(s_0^*)\Bigr)X+H^*=0,
+\]
+and $\tV_0^*=(W^*-1)/b_\rho(s_0^*)$. Let $c^*=\frac13+\frac49u^*D_\lambda^*$, and let $g^*$ be the smaller root of $X^2-c^*X+\frac13u^*=0$. Finally let
+\begin{align*}
+\dot g^*&=\frac{\frac49u^*-\bigl(\frac49-\frac{16}{27}u^*D_\lambda^*\bigr)g^*}{c^*-2g^*},&
+\tV^*&=\frac{\frac12-\frac49\tV_0^*}{\frac13-g^*},&
+\dot{\tV}{}^*&=\frac{1+\frac{16}{27}\tV_0^*-\bigl(\frac49-\dot g^*\bigr)\tV^*}{\frac13-g^*},\\
+V^*&=\tfrac12+g^*\tV^*,&
+\dot V^*&=1+\dot g^*\tV^*+g^*\dot{\tV}{}^*.
+\end{align*}
+
+\begin{lemma}\label{lem:num-density}
+$0<s_0^*<1/3$, $0.6026<\tV_0^*<0.6027$, $0.14652<g^*<0.14654$, and
+\[
+\frac59V^*+\frac16\dot V^*<\frac{33}{50} .
+\]
+\end{lemma}
+
+\begin{proof}
+The number $\lambda$, and hence $D_\lambda^*$, $s_0^*$ and $H^*$, are rational. Let $P(X)$ be the quadratic polynomial defining $W^*$. A direct computation in rational arithmetic gives $0<s_0^*<1/3$ and $P(1+0.6026\,b_\rho(s_0^*))<0<P(1+0.6027\,b_\rho(s_0^*))$, which shows that the larger root $W^*$ lies between these two arguments. Similarly, with $Q(X)=X^2-c^*X+\frac13u^*$, we have $Q(0.14652)>0>Q(0.14654)$ and $0.14654<c^*/2$, so $g^*$ lies between $0.14652$ and $0.14654$. In the expression for $\dot g^*$, the numerator is decreasing in $g^*$ and the denominator is positive and decreasing in $g^*$; substituting $0.14652$ for $g^*$ in the numerator and $0.14654$ in the denominator gives a positive number less than $0.0145$, which is an upper bound for $\dot g^*$. In the same way, substituting these bounds monotonically gives a lower and an upper bound for $\tV^*$, both positive, and upper bounds for $\dot{\tV}{}^*$, $V^*$ and $\dot V^*$, and the resulting upper bound for $\frac59V^*+\frac16\dot V^*$ is less than $33/50$. These computations are carried out in exact rational arithmetic by \texttt{verify.py}. Numerically, $\tV_0^*=0.602649\ldots$, $g^*=0.146526\ldots$ and $\frac59V^*+\frac16\dot V^*=0.656130\ldots$.
+\end{proof}
+
+\begin{proposition}\label{prop:density}
+With $n=|T|+|U|$,
+\[
+\lim_{t\uparrow\rho}\frac{\sum_{T,U}nt^nf(T,U)\bigl(\Lambda(T)+\Lambda(\bar U)\bigr)}{\sum_{T,U}n^2t^nf(T,U)}=\frac59V^*+\frac16\dot V^*<\frac{33}{50},
+\]
+and the denominator tends to infinity as $t\uparrow\rho$.
+\end{proposition}
+
+\begin{proof}
+Write $\partial=t\,d/dt$. By \Cref{lem:fe-lambda}, $\sum_{T,U}n^2t^nf(T,U)=\partial^2D$, and $\partial D=2w(1+w)^3$ by \eqref{eq:wparam}. By \eqref{eq:Lambdasum}, the numerator is $2\,\partial(\tV_0+\tN_0)$. Since $\partial=t\,(dw/dt)\,d/dw$, the quotient equals
+\[
+\frac{d(\tV_0+\tN_0)/dw}{d(w(1+w)^3)/dw}=\frac{d(\tV_0+\tN_0)/dw}{(1+w)^2(1+4w)},
+\]
+and the denominator of this quotient tends to $27/4$. Moreover $\partial^2D=t\,(dw/dt)\cdot2(1+w)^2(1+4w)\to\infty$, since $dw/dt\to\infty$.
+
+The series $D_\lambda$ has nonnegative coefficients bounded by those of $D$, so it is continuous on $[0,\rho]$, with $D_\lambda\to D_\lambda^*$ by \Cref{lem:Dlambda}, and $0\le dD_\lambda/dt\le dD/dt=2(1+w)^6$ for $t<\rho$. Hence $dD_\lambda/dw\to0$, and also $ds_0/dw\to0$ and $s_0\to s_0^*$. Furthermore $dD/dw=(1+w)^2(2-4w)\to0$.
+
+By \eqref{eq:fe-lambda} with $\lambda'=1$ at $s=s_0$, and $A=(W-1)/(tW)$, the number $W(s_0)$ is a root of $X^2-(h_t(s_0)/t+b_t(s_0)D)X+h_t(s_0)/t$. The coefficients of this polynomial are differentiable functions of $w$ whose derivatives tend to $0$, and they converge to those of $P$. The series $W(s)$ in $t$ and $s$ has nonnegative coefficients and converges at $(t,s)=(\rho,1/2)$, so $W(s_0)$ is continuous up to $w=1/2$. Its limit is a root of $P$, and it is the larger root $W^*$, because $W(s_0)\ge1/(1-t(1+2t))$ (the terms with $T=U=\varnothing$, with $T=\varnothing$ and $|U|=1$, and with $|T|=1$ and $U=\varnothing$ give $A\ge1+2t$), while $1/(1-\rho(1+2\rho))=729/589$ and $H^*\le\frac{27}4-\frac{16}3=\frac{17}{12}<(729/589)^2$ because $s_0^*\le1/3$; the product of the two roots of $P$ is $H^*$, so the smaller root is at most $(H^*)^{1/2}$. In particular the roots of $P$ are distinct, and by the implicit function theorem $dW(s_0)/dw\to0$. Hence $\tV_0\to\tV_0^*$ and $d\tV_0/dw\to0$, by \eqref{eq:evaluate}.
+
+By \eqref{eq:fe-lambda} with $\lambda'=\lambda$ at $s=w$, the number $g(w)$ is a root of $X^2-(h+\lambda tbD_\lambda)X+\lambda th$, with $h=h_t(w)=w/(1+w)$ and $b=b_t(w)=(1+w)^{-2}$, and it is the smaller root since $g(w)^2=\lambda^2t^2W_\lambda(w)^2<\lambda th$, because $\lambda<1$, $W_\lambda(w)\le W(w)$ and $h=tW(w)^2$. As $w\to1/2$, we have $h\to1/3$, $b\to4/9$, $dh/dw\to4/9$, $db/dw\to-16/27$, and $\lambda t\to u^*$ with $d(\lambda t)/dw\to0$, so $g(w)\to g^*$ and, by implicit differentiation, $dg/dw\to\dot g^*$. By \eqref{eq:evaluate}, $\tV(w)\to\tV^*$, $d\tV/dw\to\dot{\tV}{}^*$, $V(w)\to V^*$ and $dV/dw\to\dot V^*$. Finally, $\tN_0=w(1+w)^2V(w)$ gives
+\[
+\frac{d\tN_0}{dw}=(1+w)(1+3w)V(w)+w(1+w)^2\frac{dV}{dw}\to\frac{15}4V^*+\frac98\dot V^* .
+\]
+Hence the quotient tends to $\frac4{27}\bigl(\frac{15}4V^*+\frac98\dot V^*\bigr)=\frac59V^*+\frac16\dot V^*$, which is less than $33/50$ by \Cref{lem:num-density}.
+\end{proof}
+
+\section{Proof of \Cref{thm:lower}}\label{sec:lowerproof}
+
+\begin{lemma}\label{lem:num-final}
+$\bigl(zB(v)/\rho\bigr)^{50}\bigl(1+c(1-\eta)\bigr)^{17}>1$.
+\end{lemma}
+
+\begin{proof}
+Here $zB(v)/\rho=50625/54176$ and $1+c(1-\eta)=83693/68360$, and the inequality is checked in exact arithmetic by \texttt{verify.py}; the left-hand side is $1.0519\ldots$.
+\end{proof}
+
+\lowerThm*
+
+\begin{proof}
+Suppose that $C<32/3$, that is, $zC<1$. Let $\alpha=\log(zB(v)/\rho)+\gamma$. By \Cref{lem:num-final}, $50\log(zB(v)/\rho)+17\gamma>0$, that is, $\alpha>\frac{33}{50}\gamma$. By \Cref{prop:Zfinite}, $\cZ_v<\infty$, and by \Cref{prop:Mbound}, applied to $T$ and to $\bar U$,
+\[
+M_v(\bar T)M_v(U)\ge B(v)^{|T|+|U|}\exp\Bigl(\gamma\bigl(|T|+|U|-\Lambda(T)-\Lambda(\bar U)\bigr)\Bigr).
+\]
+Since $zB(v)e^\gamma=\rho e^\alpha$, it follows that, with $n=|T|+|U|$ and $\Lambda_{T,U}=\Lambda(T)+\Lambda(\bar U)$,
+\[
+\sum_{T,U}\rho^nf(T,U)\exp\bigl(\alpha n-\gamma\Lambda_{T,U}\bigr)\le\cZ_v<\infty .
+\]
+Choose $\alpha'$ with $\frac{33}{50}\gamma<\alpha'<\alpha$, and let $c'=\sup_{n\ge0}ne^{-(\alpha-\alpha')n}$. For $0<t<\rho$, using $y\le e^y$ for $y=\alpha'n-\gamma\Lambda_{T,U}$, we obtain
+\[
+\sum_{T,U}nt^nf(T,U)\bigl(\alpha'n-\gamma\Lambda_{T,U}\bigr)\le\sum_{T,U}n\rho^nf(T,U)e^{\alpha'n-\gamma\Lambda_{T,U}}\le c'\cZ_v .
+\]
+The left-hand side equals
+\[
+\Bigl(\sum_{T,U}n^2t^nf(T,U)\Bigr)\Bigl(\alpha'-\gamma\,\frac{\sum_{T,U}nt^nf(T,U)\Lambda_{T,U}}{\sum_{T,U}n^2t^nf(T,U)}\Bigr).
+\]
+As $t\uparrow\rho$, by \Cref{prop:density} the first factor tends to infinity and the second factor tends to a limit which is at least $\alpha'-\frac{33}{50}\gamma>0$. This contradicts the bound $c'\cZ_v$, so $C\ge32/3$.
+\end{proof}
+
+\subsection*{Use of AI-assisted tools}
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
+
+\begingroup
+\small
+\bibliographystyle{alpha}
+\bibliography{stanley-wilf-1324-bounds}
+\endgroup
+
+\end{document}
