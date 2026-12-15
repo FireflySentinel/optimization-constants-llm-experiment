@@ -10,6 +10,7 @@ Proofs and checkers for bounds on mathematical constants, one folder each.
 | Beardwood–Halton–Hammersley constant (12a) | 0.66575 < β₂ < 0.83422 | [proof](bhh-tsp-constant/PROOF.md) |
 | Lebesgue universal covering constant (13b) | C₁₃b < 0.84408618768656634 | [proof](lebesgue-universal-cover/PROOF.md) |
 | Diagonal Ramsey numbers (17a) | lim sup R(k,k)^(1/k) < 3.4271; R(k,k) − (√2/e)·k·2^(k/2) → ∞ | [paper](diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25218092) |
+| Tight knot constant (22a) | C₂₂a < 8.568893 | [proof](tight-knot-constant/PROOF.md) |
 | Stanley–Wilf limit of 1324 (30a) | C₃₀ < 12.994 | [paper](stanley-wilf-1324/paper/stanley-wilf-1324-12994.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217451) |
 | Square-lattice self-avoiding walk connective constant (38a) | μ > 2.632845 | [proof](saw-connective-constant/PROOF.md) |
 | Landau's constant (57b) | L ≥ 2581/5000 = 0.5162 | [proof](landau-constant/PROOF.md) |
