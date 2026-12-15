@@ -14,4 +14,5 @@ Proofs and checkers for bounds on mathematical constants, one folder each.
 | Brun's constant (81a) | B > 1.84180169665638 | [proof](brun-constant/PROOF.md) |
 | Schur–Siegel–Smyth trace constant (86a) | C₈₆ ≥ 1.80222466706 | [certificate](c86-lower/README.md) |
 | Martinet constant for totally real fields (87a) | C₈₇ ≤ 833.2436468120313 | [proof](c87-upper/README.md) |
+| No-three-in-line problem (98a) | C₉₈ > 1.5680058536 | [proof](no-three-in-line/PROOF.md) |
 | Kissing numbers | K₁₁ ≤ 865, K₁₂ ≤ 1347, K₁₈ ≤ 16368, K₁₉ ≤ 24366, K₂₃ ≤ 122084, K₄₂ ≤ 106531936; K₃₄ ≥ 401628, K₃₅ ≥ 446844, K₁₂₈ ≥ 9038737368832 | [paper](kissing-numbers/paper/kissing-numbers.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217533) |
