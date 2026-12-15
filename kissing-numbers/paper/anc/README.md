@@ -1,9 +1,19 @@
 # Ancillary programs
 
-Programs for the paper *New bounds for the kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128*. Each one stops with an error if any check fails.
+These programs accompany *New bounds for the kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128*. Run the commands in the directory containing all eight source files. Use Python 3.10 or later. Each program raises an error if a check fails.
 
-- `verify_upper.py` and `gram_bound.cpp`: Proposition 4.2 and the final comparison in the proof of Theorem 1.1 (dimensions 18, 19, 23 and 42), as described in Section 11.1. Run `python3 -B verify_upper.py`. This requires Python 3.10 or later, `curl`, and a C++20 compiler with signed `__int128`. The script downloads the four coefficient files of Kremer's repository calistra-labs/calistra-math-proofs from commit 81edfc84dfdf82e794148a087cc53072f03b4689, compiles `gram_bound.cpp`, and prints for each dimension the bound and the two numbers of Table 3; on a laptop this takes about one and a half minutes.
-- `verify_pair.py`: Proposition 6.1 (dimension 11), as described in Section 11.2. Run `python3 -B verify_pair.py`, optionally followed by the path of a local copy of `kissing_d11.cl2c`; otherwise the file is downloaded with `curl`.
-- `verify_shared.py`, using `verify_four.py` and `verify_poles.py`: Proposition 7.1 (dimension 12), as described in Section 11.2. Run `uv run --no-project --with python-flint python -B verify_shared.py`, optionally followed by the path of a local copy of `kissing_d12.cl2c`; otherwise the needed byte ranges are downloaded with `curl`. The scripts `verify_four.py` and `verify_poles.py` can also be run on their own; they check the weaker bounds K₁₂ ≤ 1351 and K₁₂ ≤ 1349 obtained from parts of the argument of Section 7.
-- `verify_tail.py`: the properties (D1), (D2) and (8.1) and the counts of admissible supports in the proofs of Propositions 9.1 and 9.2 (dimensions 34 and 35), as described in Section 11.3. Run `uv run --no-project --with numpy python -B verify_tail.py`, optionally followed by the path of a local copy of the archive `kissing-bounds-2026-12-12.zip` of Carder (Zenodo record 25144660).
-- `verify_128.py`: the finite facts used in Section 10 and the count in the proof of Proposition 10.1 (dimension 128), as described in Section 11.3. Run `python3 -B verify_128.py`.
+## The constructions
+
+- **Theorem 1.1 (dimensions 34 and 35).** Run `uv run --no-project --with numpy python -B verify_tail.py`. This checks Lemma 3.3 and counts the supports in Table 1. The program accepts the path to Carder's `kissing-bounds-2026-12-12.zip` as an optional argument. Otherwise it downloads the archive from [Zenodo record 25144660](https://zenodo.org/records/25144660) with `curl`. For dimension 35 the line with 266620 sparse vectors gives the construction in the paper.
+- **Theorem 1.2 (dimension 128).** Run `python3 -B verify_128.py`. It checks the binary identities of Section 2, the column ranks in Proposition 4.2, the exponent and orbit computations in Lemmas 4.3 and 4.4, and the layer sizes and total in Table 3.
+
+## Four-point bounds
+
+The two programs for Theorem 1.3 use the certificates in [Kremer's release](https://github.com/calistra-labs/calistra-math-proofs/releases/tag/kissing-wave5-l2sos-v1). Each accepts a local certificate path as an optional argument. Otherwise it uses `curl` to read the required data. The matrix positivity and global error bounds used in Lemma 6.1 are those of the cited verification. In Table 5 the last column subtracts the integer 10⁶N from the scaled upper bound printed by each program.
+
+- **Dimension 11.** Run `python3 -B verify_pair.py` with `kissing_d11.cl2c`. This checks the polynomial comparison in Lemma 6.2 and the first row of Table 5.
+- **Dimension 12.** Run `uv run --no-project --with python-flint python -B verify_shared.py` with `kissing_d12.cl2c`. This checks the determinant in Lemma 6.3 and the second row of Table 5. The program imports the routines for reading matrices and changing polynomial bases from `verify_four.py` and `verify_poles.py`.
+
+## Three-point bounds
+
+For Theorem 1.4 (dimensions 18, 19, 23 and 42), run `python3 -B verify_upper.py` with `curl` and a C++20 compiler supporting signed `__int128`. The program downloads the four [coefficient files](https://github.com/calistra-labs/calistra-math-proofs/tree/81edfc84dfdf82e794148a087cc53072f03b4689/kissing-upper-bounds), compiles `gram_bound.cpp`, and verifies Lemma 7.3 and the final comparisons. To obtain the two columns in Table 7, subtract 10⁶N from both printed integers using the corresponding N in Table 6.

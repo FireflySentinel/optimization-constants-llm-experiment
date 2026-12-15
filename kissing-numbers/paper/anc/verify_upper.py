@@ -1,4 +1,4 @@
-"""Verify the three-point upper bounds for K_18, K_19, K_23, K_42 (Sections 3, 4 and 11 of the paper).
+"""Verify the three-point upper bounds for K_18, K_19, K_23, K_42 (Section 7 of the paper).
 
 Requires Python 3.10+, curl, and a C++20 compiler with signed __int128.
 The only external inputs are the pinned, public coefficient files.

@@ -1,4 +1,4 @@
-"""Exact checks for the fixed data of the 128-dimensional construction (Section 10 of the paper).
+"""Exact checks for the fixed data of the 128-dimensional construction (Sections 2 and 4 of the paper).
 Run with python3 -B verify_128.py."""
 
 from itertools import combinations, permutations
