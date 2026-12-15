@@ -9,6 +9,7 @@ Proofs and checkers for bounds on mathematical constants, one folder each.
 | Behrend constant for three-term progression-free sets (4c) | C₄c < 2.505333822 | [proof](behrend-constant/PROOF.md) |
 | Real Grothendieck constant (10a) | 1.77325029862512 < K_G^ℝ < 1.77966856 | [upper](real-grothendieck-constant/PROOF.md) · [lower](real-grothendieck-constant/PROOF_lower.md) |
 | Beardwood–Halton–Hammersley constant (12a) | 0.66575 < β₂ < 0.83422 | [proof](bhh-tsp-constant/PROOF.md) |
+| Moser's convex worm cover constant (13a) | C₁₃a < 0.257574723012772 | [proof](moser-worm-cover/PROOF.md) |
 | Lebesgue universal covering constant (13b) | C₁₃b < 0.84408618768656634 | [proof](lebesgue-universal-cover/PROOF.md) |
 | Diagonal Ramsey numbers (17a) | lim sup R(k,k)^(1/k) < 3.4271; R(k,k) − (√2/e)·k·2^(k/2) → ∞ | [paper](diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25218092) |
 | Tight knot constant (22a) | C₂₂a < 8.568893 | [proof](tight-knot-constant/PROOF.md) |
