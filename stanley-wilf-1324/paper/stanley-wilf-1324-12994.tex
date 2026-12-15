@@ -7,11 +7,13 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm}
 \usepackage{mathtools}
+\usepackage{cite}
+\usepackage{url}
 \usepackage{booktabs}
 \usepackage{listings}
-\usepackage{cite}
-\usepackage[hidelinks]{hyperref}
-
+\usepackage[nameinlink,noabbrev]{cleveref}
+\usepackage{enumitem}
+\usepackage{thm-restate}
 \newtheorem{theorem}{Theorem}[section]
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
@@ -20,8 +22,18 @@
 \newtheorem{definition}[theorem]{Definition}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
+
 \theoremstyle{plain}
 
+\Crefname{theorem}{Theorem}{Theorems}
+\Crefname{lemma}{Lemma}{Lemmas}
+\Crefname{proposition}{Proposition}{Propositions}
+\Crefname{corollary}{Corollary}{Corollaries}
+\Crefname{definition}{Definition}{Definitions}
+\Crefname{remark}{Remark}{Remarks}
+\Crefname{section}{Section}{Sections}
+\Crefname{appendix}{Appendix}{Appendices}
+\Crefname{table}{Table}{Tables}
 
 \numberwithin{equation}{section}
 
@@ -41,8 +53,7 @@ University of Chicago,
 Chicago, IL, USA.
 Email: \texttt{phoenix1203@uchicago.edu}.}
 }
-\date{14 December 2026}
-
+\date{}
 \begin{document}
 \maketitle
 
@@ -56,31 +67,58 @@ A permutation $\pi$ of $[n]=\{1,\dots,n\}$ \emph{contains} the pattern $1324$ if
 \[
 C=\lim_{n\to\infty}S_n^{1/n}
 \]
-exists, and it is the constant $C_{30}$ of the table of optimization constants~\cite{OptTable}. Its exact value is unknown. Brignall~\cite{Bri} proved $C\le 13.167248$, and the smallest upper bound recorded in~\cite{OptTable} before this work was $13.080539616$.
+exists, and it is the constant $C_{30}$ of the table of optimization constants~\cite{Tao26}. Its exact value is unknown. Brignall~\cite{Bri26} proved $C\le 13.167248$, and the smallest upper bound recorded in~\cite{Tao26} before this work was $13.080539616$. We prove:
 
 \begin{theorem}\label{thm:main}
+The Stanley--Wilf limit of $1324$ satisfies
 \[
-C\le\left[\left(\frac{59514}{10000}\right)^{10}\left(\frac{59341}{25000}\right)^{12}\right]^{1/11}<\frac{6497}{500}=12.994 .
+C\le\left[\left(\frac{59514}{10000}\right)^{10}\left(\frac{59341}{25000}\right)^{12}\right]^{1/11}=12.9939949508\ldots .
 \]
+In particular, $C<12.994$.
 \end{theorem}
 
-The middle term equals $12.9939949508\ldots$.
+We now describe the proof. It regards the position order and the value order of a $1324$-avoider as two projections of the same pair of one-coloured permutations. A greedy colouring splits every $1324$-avoider into a $213$-avoiding blue part $\sigma$ and a $132$-avoiding red part $\tau$, and the colours read in position order give an admissible interleaving for $(\sigma,\tau)$, while the colours read in value order give one for $(\sigma^{-1},\tau^{-1})$. Hence $S_n\le\sum FG$, where $F$ and $G$ are the numbers of admissible interleavings in the two projections. We apply Hölder's inequality to the product $FG$. The two first moments keep all constraints of the domino, and both are Brignall's weighted domino count~\cite{Bri26}, whose growth rate is known exactly. The remaining factor is a weighted sixth moment of the number $s(u,v)$ of admissible shuffles of a pair of binary words; the high moment allows a few pairs of words to have many shuffles. We bound this sixth moment first by fixing the blue word and taking an $\ell^6$ norm over the red word, and then by a potential on the blue word. The potential is given by two polynomials of degree $11$ and two binary sextic forms, and all the required inequalities reduce to the positivity of finitely many rational coefficients.
 
-The proof regards the position order and the value order of a $1324$-avoider as two projections of the same pair of one-coloured permutations. In Section~\ref{sec:projections} a greedy colouring splits every $1324$-avoider into a $213$-avoiding blue part $\sigma$ and a $132$-avoiding red part $\tau$, and we show that the colours read in position order give an admissible interleaving for $(\sigma,\tau)$, while the colours read in value order give one for $(\sigma^{-1},\tau^{-1})$. Hence $S_n\le\sum FG$, where $F$ and $G$ are the numbers of admissible interleavings in the two projections. In Section~\ref{sec:holder} we apply Hölder's inequality to the product $FG$. The two first moments keep all constraints of the domino, and both are Brignall's weighted domino count~\cite{Bri}, whose growth rate is known exactly. The remaining factor is a weighted sixth moment of the number $s(u,v)$ of admissible shuffles of a pair of binary words; the high moment allows a few pairs of words to have many shuffles. In Sections~\ref{sec:fixed} and~\ref{sec:blue} we bound this sixth moment, first by fixing the blue word and taking an $\ell^6$ norm over the red word, then by a potential on the blue word. The potential is given by two polynomials of degree $11$ and two binary sextic forms, listed in Section~\ref{sec:certificate}, and all the required inequalities reduce to the positivity of finitely many rational coefficients, which the program in Appendix~\ref{app:program} checks.
+The paper is organized as follows. \Cref{sec:prelim} contains the notation for dominoes and the theorem of Brignall on the weighted domino count which we use. In \Cref{sec:projections} we define the colouring and show that the two projections give admissible interleavings (\Cref{lem:projections}). In \Cref{sec:holder} we apply Hölder's inequality (\Cref{prop:holder}), identify the first moments with Brignall's count, and deduce \Cref{thm:main} from a bound on the sixth moment (\Cref{prop:Tn}). \Cref{prop:Tn} is proved in \Cref{sec:fixed,sec:blue,sec:certificate}: \Cref{sec:fixed} treats a fixed blue word, \Cref{sec:blue} constructs the potential on the blue words from two functions and two sextic forms, and \Cref{sec:certificate} gives these explicitly. The inequalities of \Cref{sec:certificate} are checked in exact rational arithmetic by the program in \Cref{app:program}.
 
-\paragraph{Conventions.} The points of a permutation $\pi$ are the pairs $(i,\pi(i))$ in the plane. A point $q$ lies \emph{northeast} of a point $p$ if $q$ is to the right of and above $p$, and \emph{southwest} of $p$ if $p$ is northeast of $q$. A set of points contains a pattern if the permutation obtained by standardizing it does. Words are read from left to right; for a word $u=u_1\cdots u_a$ and $0\le k\le a$ we write $u_{>k}=u_{k+1}\cdots u_a$, so $u_{>0}=u$ and $u_{>a}$ is the empty word $\varnothing$.
+\section{Preliminaries}\label{sec:prelim}
+
+The points of a permutation $\pi$ are the pairs $(i,\pi(i))$ in the plane. A point $q$ lies \emph{northeast} of a point $p$ if $q$ is to the right of and above $p$, and \emph{southwest} of $p$ if $p$ is northeast of $q$. A set of points contains a pattern if the permutation obtained by standardizing it does. Words are read from left to right; for a word $u=u_1\cdots u_a$ and $0\le k\le a$ we write $u_{>k}=u_{k+1}\cdots u_a$, so $u_{>0}=u$ and $u_{>a}$ is the empty word $\varnothing$.
+
+\subsection{Dominoes}\label{sec:dominoes}
+
+Let $a,b\ge0$, $\sigma\in\Av_a(213)$ and $\tau\in\Av_b(132)$. An \emph{interleaving} for $(\sigma,\tau)$ is a word $\varepsilon\in\{\bl,\rd\}^{a+b}$ with $a$ letters $\bl$. It defines a permutation $\pi_\varepsilon$ of $[a+b]$: the positions of the letters $\bl$ carry the values $b+1,\dots,a+b$ in the relative order $\sigma$, and the positions of the letters $\rd$ carry the values $1,\dots,b$ in the relative order $\tau$. We call the points of $\pi_\varepsilon$ in $\bl$-positions blue and the others red. The interleaving is \emph{admissible} if $\pi_\varepsilon$ avoids $1324$, and we let $F(\sigma,\tau)$ be the number of admissible interleavings for $(\sigma,\tau)$.
+
+The coloured permutation $\pi_\varepsilon$, for $\varepsilon$ admissible, is a \emph{domino}: a $1324$-avoiding permutation divided by a horizontal line into an upper cell, which avoids $213$, and a lower cell, which avoids $132$. Every domino with $n$ points arises from exactly one triple $(\sigma,\tau,\varepsilon)$ with $a+b=n$.
+
+Throughout, sums over $(\sigma,\tau)$ run over all $a,b\ge0$ with $a+b=n$ and all $\sigma\in\Av_a(213)$, $\tau\in\Av_b(132)$; one of the two colours may be empty.
+
+\subsection{Brignall's weighted domino count}\label{sec:brignall}
+
+We use the weighted domino count of Brignall~\cite{Bri26}. In~\cite[Sections~2.2 and~2.3]{Bri26}, for a domino $\delta$ the words $u(\delta)$ and $\ell(\delta)$ are obtained by reading the upper and the lower cell from bottom to top. A blue point is \emph{internal} (letter $B$) if it is not a right-to-left maximum of the blue points, and a red point is internal (letter $R$) if it is not a left-to-right minimum of the red points; $i(\delta)$ is the number of internal points and $r(\delta)$ is the number of maximal runs of internal letters in $u(\delta)$ plus the number in $\ell(\delta)$. Finally $d_n(x,y)=\sum_{\delta}x^{i(\delta)}y^{r(\delta)}$, the sum over all dominoes with $n$ points.
+
+\begin{theorem}[Brignall~{\cite[Theorem~3.4 and its proof]{Bri26}}]\label{thm:brignall}
+For $x,y>0$ the cubic
+\[
+\Theta(u)=4x(x^2-9xy+27y^2)u^3+12x(6y-x)u^2+3(4x-3y)u-4
+\]
+has exactly one positive root $u_*$, and $\limsup_{n\to\infty}d_n(x,y)^{1/n}=2+1/u_*$.
+\end{theorem}
+
+In~\cite{Bri26} the growth rate is given as $1/\rho$, where $\rho$ is the unique zero in $(0,\tfrac12)$ of a cubic $\Phi(z;x,y)$, and the proof shows that $(1+2u)^3\,\Phi\bigl(u/(1+2u);x,y\bigr)=\Theta(u)$ has exactly one positive root; thus $\rho=u_*/(1+2u_*)$ and $1/\rho=2+1/u_*$.
 
 \section{Two projections}\label{sec:projections}
 
-\subsection{A greedy colouring}
+\subsection{A greedy colouring}\label{sec:colouring}
 
 Let $\pi\in\Av_n(1324)$. Colour the points of $\pi$ from left to right as follows: the current point is coloured blue if it lies above some point already coloured blue, or if colouring it red would create an occurrence of $132$ among the red points; otherwise it is coloured red.
 
 \begin{lemma}\label{lem:colouring}
-\begin{enumerate}
-\item[(a)] The red points avoid $132$.
-\item[(b)] No red point lies northeast of a blue point.
-\item[(c)] The blue points avoid $213$.
+The colouring has the following properties.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item The red points avoid $132$.
+\item No red point lies northeast of a blue point.
+\item The blue points avoid $213$.
 \end{enumerate}
 \end{lemma}
 
@@ -90,39 +128,34 @@ Let $\pi\in\Av_n(1324)$. Colour the points of $\pi$ from left to right as follow
 (c) Suppose that three blue points $b,c,d$, in this order from left to right, have values $c<b<d$. No point to the left of $b$ has value smaller than $c$, since it would form a $1324$ with $b,c,d$. Let $e$ be the leftmost blue point with value at most $c$. Then $e$ lies to the right of $b$, and $e$ is $c$ or lies to the left of $c$. No blue point to the left of $e$ has a smaller value, so $e$ was coloured blue because colouring it red would have created a red $132$: there are red points $f,g$ to the left of $e$, in this order, with $f<e<g$. Since $f<c$, the point $f$ lies to the right of $b$, and hence so does $g$. As $g$ is red and to the right of the blue point $b$, (b) gives $g<b$. Now $f,g,e,d$ occur in this order from left to right and $f<e<g<b<d$, so they form a $1324$, a contradiction.
 \end{proof}
 
-\subsection{Dominoes and the two projections}
+\subsection{The two projections}\label{sec:twoproj}
 
-Let $a,b\ge0$, $\sigma\in\Av_a(213)$ and $\tau\in\Av_b(132)$. An \emph{interleaving} for $(\sigma,\tau)$ is a word $\varepsilon\in\{\bl,\rd\}^{a+b}$ with $a$ letters $\bl$. It defines a permutation $\pi_\varepsilon$ of $[a+b]$: the positions of the letters $\bl$ carry the values $b+1,\dots,a+b$ in the relative order $\sigma$, and the positions of the letters $\rd$ carry the values $1,\dots,b$ in the relative order $\tau$. We call the points of $\pi_\varepsilon$ in $\bl$-positions blue and the others red. The interleaving is \emph{admissible} if $\pi_\varepsilon$ avoids $1324$, and we let $F(\sigma,\tau)$ be the number of admissible interleavings for $(\sigma,\tau)$.
-
-The coloured permutation $\pi_\varepsilon$, for $\varepsilon$ admissible, is a \emph{domino}: a $1324$-avoiding permutation divided by a horizontal line into an upper cell, which avoids $213$, and a lower cell, which avoids $132$. Every domino with $n$ points arises from exactly one triple $(\sigma,\tau,\varepsilon)$ with $a+b=n$.
-
-Throughout, sums over $(\sigma,\tau)$ run over all $a,b\ge0$ with $a+b=n$ and all $\sigma\in\Av_a(213)$, $\tau\in\Av_b(132)$; one of the two colours may be empty.
-
-For $\pi\in\Av_n(1324)$ coloured as in Lemma~\ref{lem:colouring}, let $\sigma$ and $\tau$ be the standardizations of the blue and of the red points, let $\epos(\pi)$ be the word of colours read in increasing order of position, and let $\eval(\pi)$ be the word of colours read in increasing order of value.
+For $\pi\in\Av_n(1324)$ coloured as in \Cref{lem:colouring}, let $\sigma$ and $\tau$ be the standardizations of the blue and of the red points, let $\epos(\pi)$ be the word of colours read in increasing order of position, and let $\eval(\pi)$ be the word of colours read in increasing order of value.
 
 \begin{lemma}\label{lem:projections}
 The word $\epos(\pi)$ is an admissible interleaving for $(\sigma,\tau)$, and $\eval(\pi)$ is an admissible interleaving for $(\sigma^{-1},\tau^{-1})$.
 \end{lemma}
 
 \begin{proof}
-The permutation $\pi'=\pi_{\epos(\pi)}$ is obtained from $\pi$ by moving all blue points above all red points, keeping all positions and the relative order of the values within each colour. Suppose that $\pi'$ contains $1324$ at the points $p_1,p_2,p_3,p_4$, from left to right, so that $\pi'(p_1)<\pi'(p_3)<\pi'(p_2)<\pi'(p_4)$. Since every blue point of $\pi'$ lies above every red point, the blue points among $p_1,\dots,p_4$ are the highest ones. If at most one of them is blue, then $p_1,p_2,p_3$ are red and form a $132$; if at least three are blue, then $p_2,p_3,p_4$ are blue and form a $213$. Both contradict Lemma~\ref{lem:colouring}, because the relative order within each colour is the same in $\pi$ and $\pi'$. Hence $p_2,p_4$ are blue and $p_1,p_3$ are red. In $\pi$, the red point $p_3$ lies to the right of the blue point $p_2$, so $\pi(p_3)<\pi(p_2)$ by Lemma~\ref{lem:colouring}(b). Together with $\pi(p_1)<\pi(p_3)$ and $\pi(p_2)<\pi(p_4)$, which hold within the colours, this shows that $p_1,p_2,p_3,p_4$ form a $1324$ in $\pi$, a contradiction.
+The permutation $\pi'=\pi_{\epos(\pi)}$ is obtained from $\pi$ by moving all blue points above all red points, keeping all positions and the relative order of the values within each colour. Suppose that $\pi'$ contains $1324$ at the points $p_1,p_2,p_3,p_4$, from left to right, so that $\pi'(p_1)<\pi'(p_3)<\pi'(p_2)<\pi'(p_4)$. Since every blue point of $\pi'$ lies above every red point, the blue points among $p_1,\dots,p_4$ are the highest ones. If at most one of them is blue, then $p_1,p_2,p_3$ are red and form a $132$; if at least three are blue, then $p_2,p_3,p_4$ are blue and form a $213$. Both contradict \Cref{lem:colouring}, because the relative order within each colour is the same in $\pi$ and $\pi'$. Hence $p_2,p_4$ are blue and $p_1,p_3$ are red. In $\pi$, the red point $p_3$ lies to the right of the blue point $p_2$, so $\pi(p_3)<\pi(p_2)$ by \Cref{lem:colouring}(b). Together with $\pi(p_1)<\pi(p_3)$ and $\pi(p_2)<\pi(p_4)$, which hold within the colours, this shows that $p_1,p_2,p_3,p_4$ form a $1324$ in $\pi$, a contradiction.
 
-For the second statement, consider $\pi^{-1}$, whose points are the reflections $(\pi(i),i)$ of the points of $\pi$ in the main diagonal, and give each reflected point the colour of the original point. The reflection maps northeast to northeast, and each of the patterns $132$, $213$ and $1324$ is its own inverse. Hence $\pi^{-1}$ avoids $1324$ and its colouring has the properties (a)--(c) of Lemma~\ref{lem:colouring}, which are the only properties used above. Its blue and red points standardize to $\sigma^{-1}$ and $\tau^{-1}$, and its colours read in position order form the word $\eval(\pi)$. The argument of the first paragraph therefore shows that $\eval(\pi)$ is admissible for $(\sigma^{-1},\tau^{-1})$.
+For the second statement, consider $\pi^{-1}$, whose points are the reflections $(\pi(i),i)$ of the points of $\pi$ in the main diagonal, and give each reflected point the colour of the original point. The reflection maps northeast to northeast, and each of the patterns $132$, $213$ and $1324$ is its own inverse. Hence $\pi^{-1}$ avoids $1324$ and its colouring has the properties (a)--(c) of \Cref{lem:colouring}, which are the only properties used above. Its blue and red points standardize to $\sigma^{-1}$ and $\tau^{-1}$, and its colours read in position order form the word $\eval(\pi)$. The argument of the first paragraph therefore shows that $\eval(\pi)$ is admissible for $(\sigma^{-1},\tau^{-1})$.
 \end{proof}
 
-Write $G(\sigma,\tau)=F(\sigma^{-1},\tau^{-1})$.
+Let $G(\sigma,\tau)=F(\sigma^{-1},\tau^{-1})$ be the number of admissible interleavings for $(\sigma^{-1},\tau^{-1})$.
 
 \begin{corollary}\label{cor:product}
+For every $n\ge1$,
 \[
 S_n\le\sum_{\sigma,\tau}F(\sigma,\tau)\,G(\sigma,\tau).
 \]
 \end{corollary}
 
 \begin{proof}
-The map $\pi\mapsto(\sigma,\tau,\epos(\pi),\eval(\pi))$ is injective, because $\epos(\pi)$ gives the set of positions of the blue points, $\eval(\pi)$ gives the set of their values, and together with $\sigma$ and $\tau$ this determines $\pi$. By Lemma~\ref{lem:projections}, for fixed $(\sigma,\tau)$ the image lies in a set of size $F(\sigma,\tau)G(\sigma,\tau)$.
+The map $\pi\mapsto(\sigma,\tau,\epos(\pi),\eval(\pi))$ is injective, because $\epos(\pi)$ gives the set of positions of the blue points, $\eval(\pi)$ gives the set of their values, and together with $\sigma$ and $\tau$ this determines $\pi$. By \Cref{lem:projections}, for fixed $(\sigma,\tau)$ the image lies in a set of size $F(\sigma,\tau)G(\sigma,\tau)$.
 \end{proof}
 
-\subsection{Labels and words}
+\subsection{Labels and words}\label{sec:labels}
 
 Label a blue point $1$ if some blue point lies northeast of it, and $0$ otherwise. Label a red point $1$ if some red point lies southwest of it, and $0$ otherwise. The labels of the blue points depend only on $\sigma$, and those of the red points only on $\tau$. Let $X=X(\sigma,\tau)$ be the ordered pair of binary words obtained by reading the labels of the blue points and of the red points, each in increasing order of position, and let $Y=Y(\sigma,\tau)$ be the pair obtained by reading them in increasing order of value. For a pair $Z=(u,v)$ of binary words, let $i(Z)$ be the total number of letters $1$ in $u$ and $v$, and let $r(Z)$ be the number of maximal runs of $1$s in $u$ plus the number in $v$. Clearly $i(X)=i(Y)$, and we write $i=i(\sigma,\tau)$ for this number. Reflection in the main diagonal maps northeast to northeast and southwest to southwest and exchanges positions with values, so
 \begin{equation}\label{eq:XYswap}
@@ -173,16 +206,16 @@ Fix $(\sigma,\tau)$ and write $F,G,X,Y,i$ for the corresponding quantities. Sinc
 \bigl(Fx^iy^{r(Y)}\bigr)^{5/11}\bigl(Gx^iy^{r(X)}\bigr)^{5/11}\bigl(W(X)W(Y)\bigr)^{1/11}
 =(FG)^{5/11}\bigl(s(X)s(Y)\bigr)^{6/11}\ge FG
 \]
-by Lemma~\ref{lem:shuffle}. Summing over $(\sigma,\tau)$ and applying Corollary~\ref{cor:product} and Hölder's inequality with the exponents $11/5$, $11/5$ and $11$ gives
+by \Cref{lem:shuffle}. Summing over $(\sigma,\tau)$ and applying \Cref{cor:product} and Hölder's inequality with the exponents $11/5$, $11/5$ and $11$ gives
 \[
 S_n\le D_n^{5/11}D_n^{5/11}\Bigl(\sum_{\sigma,\tau}W(X)W(Y)\Bigr)^{1/11}.
 \]
-By Lemma~\ref{lem:injective}, distinct $(\sigma,\tau)$ give distinct pairs $(X,Y)$, and each of $X$ and $Y$ is a pair of binary words of total length $n$. Hence the last sum is at most $T_n^2$.
+By \Cref{lem:injective}, distinct $(\sigma,\tau)$ give distinct pairs $(X,Y)$, and each of $X$ and $Y$ is a pair of binary words of total length $n$. Hence the last sum is at most $T_n^2$.
 \end{proof}
 
-\subsection{The first moment}
+\subsection{The first moment}\label{sec:first}
 
-We use the weighted domino count of Brignall~\cite{Bri}. In~\cite[Sections 2.2 and 2.3]{Bri}, for a domino $\delta$ the words $u(\delta)$ and $\ell(\delta)$ are obtained by reading the upper and the lower cell from bottom to top. A blue point is \emph{internal} (letter $B$) if it is not a right-to-left maximum of the blue points, and a red point is internal (letter $R$) if it is not a left-to-right minimum of the red points; $i(\delta)$ is the number of internal points and $r(\delta)$ is the number of maximal runs of internal letters in $u(\delta)$ plus the number in $\ell(\delta)$. Finally $d_n(x,y)=\sum_{\delta}x^{i(\delta)}y^{r(\delta)}$, the sum over all dominoes with $n$ points.
+We now identify $D_n$ with the weighted domino count $d_n(x,y)$ of \Cref{sec:brignall}.
 
 \begin{lemma}\label{lem:dn}
 $D_n=d_n(x,y)$.
@@ -191,16 +224,6 @@ $D_n=d_n(x,y)$.
 \begin{proof}
 A blue point is not a right-to-left maximum of the blue points exactly when some blue point lies northeast of it, and a red point is not a left-to-right minimum of the red points exactly when some red point lies southwest of it. So for the domino $\delta=\pi_\varepsilon$ the pair $(u(\delta),\ell(\delta))$ is $Y(\sigma,\tau)$ with the internal letters written as $1$, and $i(\delta)=i(\sigma,\tau)$, $r(\delta)=r(Y(\sigma,\tau))$. Since the dominoes with $n$ points correspond bijectively to the triples $(\sigma,\tau,\varepsilon)$ with $\varepsilon$ admissible and $a+b=n$, the claim follows from \eqref{eq:Dn}.
 \end{proof}
-
-\begin{theorem}[{Brignall~\cite[Theorem 3.4 and its proof]{Bri}}]\label{thm:brignall}
-For $x,y>0$ the cubic
-\[
-\Theta(u)=4x(x^2-9xy+27y^2)u^3+12x(6y-x)u^2+3(4x-3y)u-4
-\]
-has exactly one positive root $u_*$, and $\limsup_{n\to\infty}d_n(x,y)^{1/n}=2+1/u_*$.
-\end{theorem}
-
-In~\cite{Bri} the growth rate is given as $1/\rho$, where $\rho$ is the unique zero in $(0,\tfrac12)$ of a cubic $\Phi(z;x,y)$, and the proof shows that $(1+2u)^3\,\Phi\bigl(u/(1+2u);x,y\bigr)=\Theta(u)$ has exactly one positive root; thus $\rho=u_*/(1+2u_*)$ and $1/\rho=2+1/u_*$.
 
 \begin{corollary}\label{cor:Dn}
 Let $M=59514/10000$. Then $\limsup_{n\to\infty}D_n^{1/n}<M$.
@@ -211,14 +234,29 @@ Since $\Theta(0)=-4$, the leading coefficient of $\Theta$ is positive and $u_*$ 
 \[
 \Theta\Bigl(\frac1{M-2}\Bigr)=-\frac{157917116}{23135785773279}<0,
 \]
-which is also checked in Appendix~\ref{app:program}. Hence $1/(M-2)<u_*$, that is, $2+1/u_*<M$, and the claim follows from Lemma~\ref{lem:dn} and Theorem~\ref{thm:brignall}.
+which is also checked in \Cref{app:program}. Hence $1/(M-2)<u_*$, that is, $2+1/u_*<M$, and the claim follows from \Cref{lem:dn} and \Cref{thm:brignall}.
+Numerically, $u_*=0.2530750651\ldots$ and $2+1/u_*=5.9513967902\ldots$ at $(x,y)=(4/5,8/9)$.
 \end{proof}
 
-Numerically $u_*=0.2530750651\ldots$ and $2+1/u_*=5.9513967902\ldots$ at $(x,y)=(4/5,8/9)$. In the rest of the paper we prove the following bound for the sixth moment.
+\subsection{Proof of \Cref{thm:main}}\label{sec:mainproof}
+
+In \Cref{sec:fixed,sec:blue,sec:certificate} we prove the following bound for the sixth moment.
 
 \begin{proposition}\label{prop:Tn}
 Let $K=59341/25000$. Then $\limsup_{n\to\infty}T_n^{1/n}\le K^6$.
 \end{proposition}
+
+\begin{proof}[Proof of \Cref{thm:main}]
+By \Cref{prop:holder}, $S_n^{1/n}\le\bigl(D_n^{1/n}\bigr)^{10/11}\bigl(T_n^{1/n}\bigr)^{2/11}$, so \Cref{cor:Dn} and \Cref{prop:Tn} give
+\[
+\limsup_{n\to\infty}S_n^{1/n}\le M^{10/11}K^{12/11}<\frac{6497}{500}
+\]
+by \Cref{lem:certificate}(f). Finally, placing a $1324$-avoider of length $m$ to the left of and above a $1324$-avoider of length $n$ gives a $1324$-avoider of length $m+n$: an occurrence of $1324$ meeting both parts would have its first point in the left part and its last point in the right part, so its first entry would exceed its last, whereas in $1324$ the first entry is the smaller. Hence $S_{m+n}\ge S_mS_n$, so $\log S_n$ is superadditive and, by Fekete's lemma, $\lim_{n\to\infty}S_n^{1/n}$ exists and equals $\limsup_{n\to\infty}S_n^{1/n}$.
+\end{proof}
+
+\begin{remark}
+With the exact value $2+1/u_*$ in place of $M$, the bound $(2+1/u_*)^{10/11}K^{12/11}$ equals $12.9939885\ldots$.
+\end{remark}
 
 \section{The sixth moment for a fixed blue word}\label{sec:fixed}
 
@@ -317,7 +355,7 @@ so \eqref{eq:invariant} holds for $u$. As $A(u)\ge A(v)\ge\dots\ge A(\varnothing
 \bigl(KV_j(u)\bigr)^6=p_j^6A(u)^6\ge A(u)^6+w_j\bigl(rA(u)\bigr)^6=A(u)^6+w_j\bigl(B(u)+V_1(u)\bigr)^6 .
 \]
 
-By Lemma~\ref{lem:potential}, $N_0(u,b)\le K^{b+1}V_0(u)$ for all $u$ and $b$, and therefore
+By \Cref{lem:potential}, $N_0(u,b)\le K^{b+1}V_0(u)$ for all $u$ and $b$, and therefore
 \begin{equation}\label{eq:Tsplit}
 T_n=\sum_{a+b=n}\ \sum_{|u|=a}\omega(u)N_0(u,b)^6\le\sum_{a+b=n}K^{6(b+1)}\sum_{|u|=a}\omega(u)V_0(u)^6 .
 \end{equation}
@@ -355,7 +393,7 @@ For $z\ge0$ let
 \[
 L(z)=10^9(1+z)^{11},\qquad R(z)=10^7(42+100z)(1+z)^{10}.
 \]
-Then $R(z)/L(z)=(21/50+z)/(1+z)$ increases from $21/50$ to $1$ as $z$ goes from $0$ to $\infty$. Let $P_0,P_1$ be the polynomials of degree $11$ whose coefficients, in increasing order of degree, are given in Table~\ref{tab:cert}, and let $h_{j,i}$ be as given there. Define $p_j$ on $I$ by
+Then $R(z)/L(z)=(21/50+z)/(1+z)$ increases from $21/50$ to $1$ as $z$ goes from $0$ to $\infty$. Let $P_0,P_1$ be the polynomials of degree $11$ whose coefficients, in increasing order of degree, are given in \Cref{tab:cert}, and let $h_{j,i}$ be as given there. Define $p_j$ on $I$ by
 \[
 p_j\Bigl(\frac{R(z)}{L(z)}\Bigr)=\frac{P_j(z)}{L(z)}\quad(z\ge0),\qquad p_j(1)=\lim_{z\to\infty}\frac{P_j(z)}{L(z)} ,
 \]
@@ -372,55 +410,41 @@ which are polynomials in $z$ of degree at most $66$.
 
 \begin{table}[ht]
 \centering
-\small
-\begin{tabular}{rrr}
+\begin{tabular}{@{}rrrrr@{}}
 \toprule
-degree & $P_0$ & $P_1$\\
+$i$ & \multicolumn{1}{c}{$P_0$} & \multicolumn{1}{c}{$P_1$} & \multicolumn{1}{c}{$h_{0,i}$} & \multicolumn{1}{c}{$h_{1,i}$}\\
 \midrule
-0 & 1004969951 & 1002773605\\
-1 & 11095318091 & 11053316583\\
-2 & 55816953797 & 55458427515\\
-3 & 169097470777 & 167314543313\\
-4 & 343506826694 & 337665351890\\
-5 & 491690298302 & 479215589382\\
-6 & 508044661786 & 488927495478\\
-7 & 377056791490 & 358977002626\\
-8 & 196737066763 & 185446942265\\
-9 & 68580152295 & 64126343971\\
-10 & 14356551537 & 13337280735\\
-11 & 1366088469 & 1262624669\\
+0 & 1004969951 & 1002773605 & 999975640 & 728444651\\
+1 & 11095318091 & 11053316583 & 1465971472 & 1167037446\\
+2 & 55816953797 & 55458427515 & 2336696032 & 1861731016\\
+3 & 169097470777 & 167314543313 & 3823189408 & 3236104768\\
+4 & 343506826694 & 337665351890 & 4283204224 & 3116497280\\
+5 & 491690298302 & 479215589382 & 5402197504 & 4718533120\\
+6 & 508044661786 & 488927495478 & 4704849920 & 4363542528\\
+7 & 377056791490 & 358977002626 &  & \\
+8 & 196737066763 & 185446942265 &  & \\
+9 & 68580152295 & 64126343971 &  & \\
+10 & 14356551537 & 13337280735 &  & \\
+11 & 1366088469 & 1262624669 &  & \\
 \bottomrule
 \end{tabular}
-\qquad
-\begin{tabular}{rrr}
-\toprule
-$i$ & $h_{0,i}$ & $h_{1,i}$\\
-\midrule
-0 & 999975640 & 728444651\\
-1 & 1465971472 & 1167037446\\
-2 & 2336696032 & 1861731016\\
-3 & 3823189408 & 3236104768\\
-4 & 4283204224 & 3116497280\\
-5 & 5402197504 & 4718533120\\
-6 & 4704849920 & 4363542528\\
-\bottomrule
-\end{tabular}
-\caption{The coefficients of $P_0$, $P_1$ and of the forms $H_0$, $H_1$.}\label{tab:cert}
+\caption{The coefficients of $z^i$ in the polynomials $P_0$ and $P_1$, and the coefficients $h_{0,i}$ and $h_{1,i}$ of the forms $H_0$ and $H_1$.}\label{tab:cert}
 \end{table}
 
 \begin{lemma}\label{lem:certificate}
-\begin{enumerate}
-\item[(a)] All coefficients of $P_0$, $P_1$ and $\cA$ are positive, and all $h_{j,i}$ are positive.
-\item[(b)] The constant term of $\cB$ is negative, and the coefficient of $z^{11}$ in $\cB$ exceeds that in $\cA$.
-\item[(c)] For $j=0,1$, all $67$ coefficients of $U_j$ and of $V_j^*$, from degree $0$ to degree $66$, are positive.
-\item[(d)] $K^6>1+w_0>1+w_1$.
-\item[(e)] $\Theta(1/(M-2))<0$ at $(x,y)=(4/5,8/9)$.
-\item[(f)] $M^{10}K^{12}<(6497/500)^{11}$.
+The following hold.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item All coefficients of $P_0$, $P_1$ and $\cA$ are positive, and all $h_{j,i}$ are positive.
+\item The constant term of $\cB$ is negative, and the coefficient of $z^{11}$ in $\cB$ exceeds that in $\cA$.
+\item For $j=0,1$, all $67$ coefficients of $U_j$ and of $V_j^*$, from degree $0$ to degree $66$, are positive.
+\item $K^6>1+w_0>1+w_1$.
+\item $\Theta(1/(M-2))<0$ at $(x,y)=(4/5,8/9)$.
+\item $M^{10}K^{12}<(6497/500)^{11}$.
 \end{enumerate}
 \end{lemma}
 
 \begin{proof}
-These are finitely many comparisons of rational numbers, carried out by the program in Appendix~\ref{app:program} in exact arithmetic. For (d), $w_0=184528125/33554432$, $w_1=3125/1024$ and $K^6=178.85\ldots$.
+These are finitely many comparisons of rational numbers, carried out by the program in \Cref{app:program} in exact arithmetic. For (d), $w_0=184528125/33554432$, $w_1=3125/1024$ and $K^6=178.85\ldots$.
 \end{proof}
 
 \begin{corollary}\label{cor:certificate}
@@ -435,27 +459,71 @@ By (a), $p_j>0$ and $K-p_0=\cA/L>0$ for $r<1$, and $K-p_0(1)$ is the leading coe
 at $r=R/L$. By (c) both are positive for $z\ge0$, that is, for $r\in[21/50,1)$, and by continuity they are nonnegative at $r=1$. This proves the remaining inequalities in \eqref{eq:c1} and \eqref{eq:c3}.
 \end{proof}
 
-Proposition~\ref{prop:Tn} follows from Proposition~\ref{prop:blue} and Corollary~\ref{cor:certificate}.
-
-\begin{proof}[Proof of Theorem~\ref{thm:main}]
-By Proposition~\ref{prop:holder}, $S_n^{1/n}\le\bigl(D_n^{1/n}\bigr)^{10/11}\bigl(T_n^{1/n}\bigr)^{2/11}$, so Corollary~\ref{cor:Dn} and Proposition~\ref{prop:Tn} give
-\[
-\limsup_{n\to\infty}S_n^{1/n}\le M^{10/11}K^{12/11}<\frac{6497}{500}
-\]
-by Lemma~\ref{lem:certificate}(f). Finally, placing a $1324$-avoider of length $m$ to the left of and above a $1324$-avoider of length $n$ gives a $1324$-avoider of length $m+n$: an occurrence of $1324$ meeting both parts would have its first point in the left part and its last point in the right part, so its first entry would exceed its last, whereas in $1324$ the first entry is the smaller. Hence $S_{m+n}\ge S_mS_n$, so $\log S_n$ is superadditive and, by Fekete's lemma, $\lim_{n\to\infty}S_n^{1/n}$ exists and equals $\limsup_{n\to\infty}S_n^{1/n}$.
+\begin{proof}[Proof of \Cref{prop:Tn}]
+By \Cref{cor:certificate}, the functions $p_0,p_1$ and the forms $H_0,H_1$ satisfy \eqref{eq:c1}--\eqref{eq:c3}, so the claim follows from \Cref{prop:blue}.
 \end{proof}
-
-With the exact value $2+1/u_*$ in place of $M$, the bound $(2+1/u_*)^{10/11}K^{12/11}$ equals $12.9939885\ldots$.
 
 \appendix
 
 \section{Verification program}\label{app:program}
 
-The following Python~3 program, also distributed as the file \texttt{verify.py}, uses only integers and rational numbers. It checks every statement of Lemma~\ref{lem:certificate} and prints \texttt{OK}. The lists \texttt{h} and \texttt{P} are the coefficients of Table~\ref{tab:cert}, the lists \texttt{L}, \texttt{R}, \texttt{A}, \texttt{B}, \texttt{U}, \texttt{V} are the coefficient lists of $L$, $R$, $\cA$, $\cB$, $U_j$ and $V_j^*$ in increasing order of degree, and the last two assertions are Lemma~\ref{lem:certificate}(e) and (f).
+The following Python~3 program, also distributed as the file \texttt{verify.py}, uses only integers and rational numbers. It checks every statement of \Cref{lem:certificate} and prints \texttt{OK}. The lists \texttt{h} and \texttt{P} are the coefficients of \Cref{tab:cert}, the lists \texttt{L}, \texttt{R}, \texttt{A}, \texttt{B}, \texttt{U}, \texttt{V} are the coefficient lists of $L$, $R$, $\cA$, $\cB$, $U_j$ and $V_j^*$ in increasing order of degree, and the last two assertions are \Cref{lem:certificate}(e) and~(f).
 
-\lstinputlisting[firstline=10]{verify.py}
+\begin{lstlisting}
+from fractions import Fraction as Q
+x,y,K,M = Q(4,5),Q(8,9),Q(59341,25000),Q(59514,10000)
+w = [(x*y)**-5,x**-5]
+h = [[999975640,1465971472,2336696032,3823189408,4283204224,5402197504,4704849920],
+     [728444651,1167037446,1861731016,3236104768,3116497280,4718533120,4363542528]]
+P = [[1004969951,11095318091,55816953797,169097470777,343506826694,491690298302,
+      508044661786,377056791490,196737066763,68580152295,14356551537,1366088469],
+     [1002773605,11053316583,55458427515,167314543313,337665351890,479215589382,
+      488927495478,358977002626,185446942265,64126343971,13337280735,1262624669]]
 
-\bibliographystyle{plain}
+def scale(c,f):
+    return [c*t for t in f]
+
+def add(*fs):
+    assert len(set(map(len,fs))) == 1
+    return list(map(sum,zip(*fs)))
+
+def mul(f,g):
+    v = [0]*(len(f)+len(g)-1)
+    for i,c in enumerate(f):
+        for j,d in enumerate(g):
+            v[i+j] += c*d
+    return v
+
+def pw(f,n):
+    v = [1]
+    for i in range(n):
+        v = mul(f,v)
+    return v
+
+def H(s,A,B):
+    return add(*(scale(c,mul(pw(A,6-i),pw(B,i))) for i,c in enumerate(h[s])))
+
+L = scale(10**9,pw([1,1],11))
+R = mul([420000000,10**9],pw([1,1],10))
+A = add(scale(K,L),scale(-1,P[0]))
+B = add(scale(K,R),scale(-1,P[1]))
+assert min(A)>0 and B[0]<0 and B[-1]>A[-1]
+for s in (0,1):
+    assert min(h[s])>0 and min(P[s])>0 and K**6>1+w[s]
+    U = add(pw(P[s],6),scale(-1,pw(L,6)),scale(-w[s],pw(R,6)))
+    V = add(H(s,A,B),scale(-1,H(0,L,R)),scale(-w[s],H(1,L,scale(1/K,B))))
+    assert len(U)==len(V)==67 and min(U)>0 and min(V)>0
+
+u = 1/(M-2)
+assert 4*x*(x*x-9*x*y+27*y*y)*u**3+12*x*(6*y-x)*u**2+3*(4*x-3*y)*u < 4
+assert M**10*K**12 < Q(6497,500)**11
+print("OK")
+\end{lstlisting}
+
+\begingroup
+\small
+\bibliographystyle{alpha}
 \bibliography{stanley-wilf-1324-12994}
+\endgroup
 
 \end{document}

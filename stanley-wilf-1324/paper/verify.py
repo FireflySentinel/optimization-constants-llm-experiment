@@ -1,7 +1,7 @@
 """Exact verification for the upper bound 12.994 on the Stanley-Wilf limit of 1324.
 
 Checks, in integer and rational arithmetic only, the coefficient conditions of
-Lemma 6.1 of the accompanying paper: the signs of the coefficients of the
+Lemma 7.1 of the accompanying paper: the signs of the coefficients of the
 polynomials A = K L - P_0 and B = K R - P_1, the positivity of all 67
 coefficients of U_j and V_j (j = 0, 1), the inequality K^6 > 1 + w_j, the sign
 of Brignall's cubic at u = 1/(M - 2), and M^10 K^12 < (6497/500)^11.
