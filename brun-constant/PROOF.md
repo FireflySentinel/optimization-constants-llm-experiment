@@ -3,11 +3,14 @@
 14 December 2026
 
 **Theorem.** Let
+
 $$
 B(Y)=\sum_{\substack{p\le Y\\p,\ p+2\in\mathbb P}}
 \left(\frac1p+\frac1{p+2}\right),\qquad B=\lim_{Y\to\infty}B(Y).
 $$
+
 Here $\mathbb P$ is the set of primes, and $(3,5),(5,7)$ are each counted once. Then
+
 $$
 \boxed{B\ \ge B(10^{19})>1.84180169665638.}
 $$
@@ -32,6 +35,7 @@ The main bound uses $B(10^{17})\approx1.8347006694414$ from [Sorenson and Webste
 ## 2　Restriction on positions within a block
 
 Let $\mathcal L$ be the set of the 14 primes from 5 to 53, and let
+
 $$
 P=\prod_{\ell\in\mathcal L}(\ell-2),\qquad
 Q=6\prod_{\ell\in\mathcal L}\ell,\qquad E=3^{14},\qquad
@@ -39,13 +43,16 @@ W(n)=Q\max(n-E,0)^2.
 $$
 
 In all blocks used, $x-1,x+1$ are primes greater than 53, so $x$ is even and $x\not\equiv\pm1\pmod 3$; hence $6\mid x$. Likewise $x\not\equiv \pm1\pmod\ell$ for every $\ell\in\mathcal L$. Any closed interval of length $t$ contains at most $(P/Q)t+E$ such centres. Indeed, expand
+
 $$
 \mathbf{1}_{6\mid x}\prod_{\ell\in\mathcal L}
 (1-\mathbf{1}_{x\equiv1\bmod\ell}-\mathbf{1}_{x\equiv-1\bmod\ell}).
 $$
+
 By the Chinese remainder theorem, each term is a single residue class with a sign. The number of elements of a class modulo $d$ in the interval differs from $t/d$ by at most 1. Combining the main terms gives $(P/Q)t$, with an error of at most $3^{14}$.
 
 Fix an end $e\in\{a,b\}$ of the block, and let $d_i$ be the distances of the centres in the block to that end. The centres at distance at most $t$ lie in a one-sided interval of length $t$, so
+
 $$
 \sum_i d_i=\int_0^\infty\#\{i:d_i>t\}\,dt
 \ \ge\int_0^\infty\max(n-E-Pt/Q,0)\,dt
@@ -57,24 +64,32 @@ $$
 For each pair $(A,C)$ in the table of Section 4, $C$ is a block boundary in $[A,10A)$. To bound $B(10A)-B(C)$, let $S=M(10A)-M(A)$. Add $2x/T^2$ to every pair of the whole segment, and subtract $S/T^2$ once at the end. This uses the pair count of each block and the first moment of the whole segment at the same time, and does not require $M(C)$ even when $C>A$.
 
 Take $T=C+9A/2$, so that $[C,T]$ has the same length as the rest of the segment; the argument holds for every positive $T$. For a block with $a\ge C$, let $r=\max(a,\min(b,T))$. Each pair contributes $2x/(x^2-1)>2/x$, and
+
 $$
 \frac2x+\frac{2x}{T^2}
 =\frac2r+\frac{2r}{T^2}
 +2(T^{-2}-r^{-2})(x-r)+\frac{2(x-r)^2}{xr^2}.
 $$
+
 If $r=T$, the linear term vanishes. Otherwise $r$ is an end of the block, and the linear term equals $2|T^{-2}-r^{-2}|\,|x-r|$. By (1), a lower bound for the weighted block is
+
 $$
 H(a,b,n)=\frac{2nPr(T^2+r^2)+W(n)|T^2-r^2|}{Pr^2T^2}
 \qquad(a\ge C). \tag{2}
 $$
+
 For a block with $a<C$ we count only $2x/T^2$, and (1) at the left end gives
+
 $$
 H(a,b,n)=\frac{2nPa+W(n)}{PT^2}\qquad(a<C). \tag{3}
 $$
+
 Hence, for each nonempty summation segment used,
+
 $$
 B(10A)-B(C)>\sum_{[a,b)\subset[A,10A)} H(a,b,n)-\frac{S}{T^2}. \tag{4}
 $$
+
 In particular, the blocks before the cutoff enter only through the first-moment constraint, so their reciprocals are not counted twice.
 
 ## 4　Integer sums and conclusion
@@ -89,12 +104,14 @@ Take $K=10^{25}$ and put $J(A,C)=\sum\lfloor KH(a,b,n)\rfloor+\lfloor-KS/T^2\rfl
 | $10^{18}$ | $4\cdot10^{18}$ | 3600004 | 12912121537932179078733 |
 
 The first two rows give
+
 $$
 \begin{aligned}
 B(10^{19}) &>1.834700669441+\frac{71010272153875508813856}{10^{25}}\\
 &=1.8418016966563875508813856.
 \end{aligned}
 $$
+
 All terms are nonnegative, so $B\ge B(10^{19})$, which proves the theorem.
 
 Alternatively, one can round the last row $1.83180806343237901198$ of [Nicely's table](https://web.archive.org/web/20191115020737/https://faculty.lynchburg.edu/~nicely/twins/t2_0001.htm) down to $1.831808063432$ and add the third row and the first two rows; or take $1.840503$ from [Platt and Trudgian, Section 4.1, Lemma 6](https://research-information.bris.ac.uk/ws/files/161379859/Platt_Trudgian_Brun12.pdf) and add only the fourth row. Neither computation uses the reciprocal sum of Sorenson and Webster.
