@@ -12,6 +12,7 @@ Proofs and checkers for bounds on mathematical constants, one folder each.
 | Diagonal Ramsey numbers (17a) | lim sup R(k,k)^(1/k) < 3.44156; R(k,k) − (√2/e)·k·2^(k/2) → ∞ | [paper](diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217461) |
 | Stanley–Wilf limit of 1324 (30a) | C₃₀ < 12.994 | [paper](stanley-wilf-1324/paper/stanley-wilf-1324-12994.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217451) |
 | Metric TSP subtour-LP gap (75a) | C₇₅ ≤ 3/2 − 4.90·10⁻¹⁸ | [proof](tsp-subtour-lp-gap/PROOF.md) |
+| Conway thrackle constant (78a) | C₇₈ ≤ 28/23 | [proof](conway-thrackle/PROOF.md) |
 | Brun's constant (81a) | 1.84180169665638 < B < 2.076423 | [lower](brun-constant/PROOF.md) · [upper](brun-constant/PROOF_upper.md) |
 | Schur–Siegel–Smyth trace constant (86a) | C₈₆ ≥ 1.80222466706 | [certificate](c86-lower/README.md) |
 | Martinet constant for totally real fields (87a) | C₈₇ ≤ 833.2436468120313 | [proof](c87-upper/README.md) |
