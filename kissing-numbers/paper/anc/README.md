@@ -1,0 +1,9 @@
+# Ancillary programs
+
+Programs for the paper *New bounds for the kissing numbers in dimensions 11, 12, 18, 19, 23, 34, 35, 42 and 128*. Each one stops with an error if any check fails.
+
+- `verify_upper.py` and `gram_bound.cpp`: Theorem 4.2 (dimensions 18, 19, 23 and 42), as described in Section 4.3. Run `python3 -B verify_upper.py`. This requires Python 3.10 or later, `curl`, and a C++20 compiler with signed `__int128`. The script downloads the four coefficient files of Kremer's repository calistra-labs/calistra-math-proofs from commit 81edfc84dfdf82e794148a087cc53072f03b4689, compiles `gram_bound.cpp`, and prints for each dimension the bound and the two numbers of Table 2; on a laptop this takes about one and a half minutes.
+- `verify_pair.py`: Theorem 6.1 (dimension 11). Run `python3 -B verify_pair.py`, optionally followed by the path of a local copy of `kissing_d11.cl2c`; otherwise the file is downloaded with `curl`.
+- `verify_shared.py`, using `verify_four.py` and `verify_poles.py`: Theorem 7.1 (dimension 12). Run `uv run --no-project --with python-flint python -B verify_shared.py`, optionally followed by the path of a local copy of `kissing_d12.cl2c`; otherwise the needed byte ranges are downloaded with `curl`. The scripts `verify_four.py` and `verify_poles.py` can also be run on their own; they check the weaker bounds K₁₂ ≤ 1351 and K₁₂ ≤ 1349 obtained from parts of the argument of Section 7.
+- `verify_tail.py`: the properties (D1), (D2) and (8.1) and the counts of admissible supports in Theorems 9.1 and 9.2 (dimensions 34 and 35). Run `uv run --no-project --with numpy python -B verify_tail.py`, optionally followed by the path of a local copy of the archive `kissing-bounds-2026-12-12.zip` of Carder (Zenodo record 25144660).
+- `verify_128.py`: the finite facts used in Section 10 and the count in Theorem 10.1 (dimension 128). Run `python3 -B verify_128.py`.

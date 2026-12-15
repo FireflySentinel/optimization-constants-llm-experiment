@@ -48,8 +48,8 @@ The kissing number Kₙ is the largest number of non-overlapping unit spheres in
 
 In dimensions 18, 19, 23 and 42 the proof keeps Kremer's three-point kernel coefficients, fixes the size N of a putative configuration, evaluates the scalar part of the kernel exactly at N, and counts explicit positive lower bounds for the two-point and three-point polynomials with the multiplicities N−1 and (N−1)(N−2); in dimension 42 it also counts monochromatic triangles in a two-colouring of the pairs and bounds the zeroth-order part of the kernel by convexity. In dimensions 11 and 12 it starts from Kremer's four-point sum-of-squares certificates and keeps terms that the cardinality bound discards: in dimension 11 the two-point sum-of-squares term, bounded below with the addition formula, and in dimension 12 the trivial block of the ordinary kernel and four degree-zero blocks of the two-pole kernel, which depend on the other points only through moments shared by the four blocks. In dimensions 34 and 35 new families of dense vectors, built from shifted length-24 codes made of the same eight-bit words as the Cheng–Sloane [32,17,8] code, are added to a selection of the sparse vectors of Carder's configurations. In dimension 128 the 32-coordinate layer of the Edel–Rains–Sloane construction is replaced by three families in which support and signs are chosen together.
 
-- Paper: [kissing-numbers/paper/kissing-numbers-v2.pdf](kissing-numbers/paper/kissing-numbers-v2.pdf) (LaTeX source alongside; the programs in `kissing-numbers/paper/anc/` prove all inequalities and code properties in exact arithmetic).
-- Zenodo: [doi:10.5281/zenodo.25202749](https://doi.org/10.5281/zenodo.25202749)
+- Paper: [kissing-numbers/paper/kissing-numbers.pdf](kissing-numbers/paper/kissing-numbers.pdf) (LaTeX source alongside; the programs in `kissing-numbers/paper/anc/` prove all inequalities and code properties in exact arithmetic, and `anc/README.md` describes how to run them).
+- Zenodo: [doi:10.5281/zenodo.25217089](https://doi.org/10.5281/zenodo.25217089) (version 3; version 2 is [doi:10.5281/zenodo.25202749](https://doi.org/10.5281/zenodo.25202749))
 
 ## Diagonal Ramsey numbers
 
