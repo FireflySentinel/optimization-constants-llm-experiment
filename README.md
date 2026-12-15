@@ -60,7 +60,7 @@ Upper bound. The growth constant C₁₇ = lim R(k,k)^(1/k), with upper bounds r
 Lower bound. Spencer (1975) applied the Lovász local lemma to obtain R(k,k) ≥ (1+o(1))·(√2/e)·k·2^(k/2), and his argument gives R(k,k) > (√2/e)·2^(k/2)·(k − (3/2) ln k + O(1)). We prove that for every fixed ε > 0 and all sufficiently large k, R(k,k) > (√2/e)·2^(k/2)·(k + ½ ln k + ½ ln(2π) − 3 − ε); in particular R(k,k) − (√2/e)·k·2^(k/2) → ∞. The proof adapts the random recolouring method of Kozik and Shabanov to the hypergraph of k-cliques, which is far from simple.
 
 - Paper: [diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf](diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf) (LaTeX source alongside). The exact checker `verify_upper_bound.py` (Python standard library; `python3 -I -B verify_upper_bound.py`) is in the same directory.
-- Zenodo: [doi:10.5281/zenodo.25215303](https://doi.org/10.5281/zenodo.25215303) (version 2; version 1, with the lower bound only, is [doi:10.5281/zenodo.25196117](https://doi.org/10.5281/zenodo.25196117))
+- Zenodo: [doi:10.5281/zenodo.25217076](https://doi.org/10.5281/zenodo.25217076) (version 3; version 1, with the lower bound only, is [doi:10.5281/zenodo.25196117](https://doi.org/10.5281/zenodo.25196117))
 
 ## Metric TSP subtour-LP integrality gap
 
