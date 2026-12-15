@@ -15,6 +15,7 @@ Proofs and checkers for bounds on mathematical constants, one folder each.
 | Stanley–Wilf limit of 1324 (30a) | 32/3 ≤ C₃₀ < 12.994 | [paper](stanley-wilf-1324/paper/stanley-wilf-1324-bounds.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25218745) |
 | Binary Chvátal–Sankoff constant (31a) | γ₂ < 0.82196291938286845 | [proof](chvatal-sankoff-constant/PROOF.md) |
 | Square-lattice self-avoiding walk connective constant (38a) | μ > 2.632845 | [proof](saw-connective-constant/PROOF.md) |
+| Bloch's constant (57a) | B < 0.47185675 | [proof](bloch-constant/PROOF.md) |
 | Landau's constant (57b) | L ≥ 2581/5000 = 0.5162 | [proof](landau-constant/PROOF.md) |
 | Fourier Entropy-Influence constant (71a) | C₇₁ ≥ C_mon > 6.52185116767 | [proof](fourier-entropy-influence/PROOF.md) |
 | Metric TSP subtour-LP gap (75a) | C₇₅ ≤ 3/2 − 4.90·10⁻¹⁸ | [proof](tsp-subtour-lp-gap/PROOF.md) |
