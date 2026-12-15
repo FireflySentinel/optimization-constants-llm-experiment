@@ -31,19 +31,19 @@ $$
 
 Both sums in (1) are over the edges incident to $x$ only. Truncating the $z$ of the two chosen edges at $\tau_x$ leaves two numbers whose sum is still at least $A(x)$, which gives (1). There is also a layered representation. If $n_x(t)$ counts all neighbours $y$ with $z_{xy}<t$, and $n_x^H(t)$ counts only those joined to $x$ by the tour, then
 
-$$
+```math
  2D_x(H)=\int_0^\infty\big(\min\{2,n_x(t)\}-n_x^H(t)\big)\,dt .
-$$
+```
 
 This identity follows by writing the cost of each of the two edges as an integral over layers. The same tour is used at all thresholds.
 
 Let $L(X)$ denote the length of the shortest closed tour on a finite set $X$, taken to be zero for a single point and for the empty set, and twice the distance for two points. Put $B(X)=0$ when $|X|<5$, and otherwise
 
-$$
+```math
  B(X)=2\sum_{x\in X}\phi_x-\sum_{\{x,y\}\subset X}w_{xy}
    +\min_{H'}\sum_{\{x,y\}\subset X,\ xy\notin H'}w_{xy}
    +\tfrac12\sum_{x\in X}A(x),
-$$
+```
 
 where $H'$ ranges over the Hamiltonian cycles on $X$. Since every point has degree two and $|x-y|=\phi_x+\phi_y-w_{xy}+z_{xy}$, every tour $H$ on $|X|\ge5$ points satisfies
 
@@ -71,10 +71,10 @@ The absolute value of a planar region denotes its area. Call $G$ closed if $o+rC
 
 We only use closed groups with $r\le r_0=0.49$. Let $n_i$ be the second largest distance from $p_i$ to the other three points. Define
 
-$$
+```math
  \delta_G=\min\{1/5,\ 2-\max_i n_i\},\qquad
  \delta=\delta_G\mathbf1_{\{r\le r_1\}},\qquad r_1=0.317 .
-$$
+```
 
 We first give a uniform estimate for the second smallest cost at each point:
 
@@ -84,10 +84,10 @@ $$
 
 Indeed, $d_3(x_i)=r m_i$. For the at least two points $p_j$ with $|p_i-p_j|\le n_i$,
 
-$$
+```math
  \phi_{x_i}+z_{x_ix_j}=\max\{\phi_{x_i},|x_i-x_j|-\phi_{x_j}\}
  \le\max\{2\kappa r-a/2,\lambda r n_i+a/2\}
-$$
+```
 
 because $m_j\ge |p_i-p_j|$. (4) follows from $(4\kappa-2+\lambda\delta)r\le a$. When $r\le r_1$ we use $(4\cdot0.54001-2+0.46001/5)r_1<0.07999$, and otherwise $(4\cdot0.54001-2)r_0<0.07999$.
 
@@ -112,10 +112,10 @@ where $e$ is a uniformly distributed direction. If $\rho\ge b_v(e)$, put $q=v+2+
 
 When $G\subset X$ and $|X|\ge6$, every tour uses at least two distinct neighbours outside the group. Otherwise, after deleting the only outside neighbour, the remaining path could not connect $G$ to the other outside points. Let $N_v$ be the number of points of the whole of $\Pi\setminus G$ in $o+rU_v$. Choose two tour edges leading to two distinct outside points. Then for every $v\ge0$, at least $(2-N_v)_+$ of the chosen edges have $z-\tau$ at least $\lambda r(v+\delta)$ at their endpoint in the group. On the initial range $0\le t<\lambda r\delta$ take $v=0$, and beyond it take $t=\lambda r(v+\delta)$. Integrating (1) over the threshold $t$ gives
 
-$$
+```math
  \sum_{x\in G}D_x(H)\ \ge\ \lambda r\left[
   \int_0^\infty(1-N_v/2)_+\,dv+\delta(1-N_0/2)_+\right]. \tag{6}
-$$
+```
 
 (6) only takes the half share at the endpoint in the group. Even if an edge joins two closed groups, counting it once at each end is consistent with (1).
 
@@ -127,11 +127,11 @@ Fix one labelled point at the origin and let the other three points range over s
 
 We use $k=2,3$ to distinguish the two classes. Take a point that determines the disc as the fixed label. Given the points determining the disc, the remaining points may lie anywhere in the disc, so they are independent and uniformly distributed in it. The densities of the measure of the two classes in the radius $r$ are
 
-$$
+```math
  V'_2(r)=6\cdot8\pi r\,(\pi r^2)^2,\qquad
  V'_3(r)=4\cdot12\pi^2 r^3\,(\pi r^2).
  \tag{7}
-$$
+```
 
 In the first, there are six choices of the antipodal pair; one point of the pair is fixed, and the other is at distance $2r$. In the second, there are four choices of the three boundary points. Below we derive the factor given by a single boundary triple and describe its angular distribution.
 
@@ -183,27 +183,27 @@ $$
 
 Every shape has $S\le P+4$. For a quadrilateral, $S$ is $P$ plus the two diagonals. For a triangle, the sum of the distances from the fourth point to the three vertices is a convex function, so on the triangle it is at most its maximum at the vertices. Substituting into (11), together with $\mathbb E_e h^2\le1+\kappa^2$, gives
 
-$$
+```math
  u_0\le4+\frac{4(2\sqrt2\,\lambda+4\kappa)}{\lambda\pi}
  +\frac{1+\kappa^2}{\lambda^2}+\frac\kappa\lambda<21 . \tag{12}
-$$
+```
 
 The mean distance $M$ from a fixed boundary point of the unit disc to a uniform point of the disc, and the mean distance $N$ between two independent uniform points of the disc, are
 
-$$
+```math
  M=\frac1{3\pi}\int_{-\pi/2}^{\pi/2}(2\cos\theta)^3\,d\theta=\frac{32}{9\pi},
  \qquad
  N=\frac2\pi\int_0^2 t^2\left(2\arccos(t/2)-t\sqrt{1-t^2/4}\right)\,dt=\frac{128}{45\pi}.
-$$
+```
 
 The first uses the boundary point as the pole. The second integrates over the difference vector of the two points; the bracket is the area of the intersection of two unit discs, and integration by parts with $t=2\sin\theta$ gives the value.
 
 When antipodal points $A,B$ determine the disc, let $U,V$ be the other two points and write $\delta_U=|A-U|+|U-B|-2$, and $\delta_V$ likewise. If $U,V$ lie on opposite sides of the diameter, then $P\ge4+\delta_U+\delta_V$. If they lie on the same side, then $P\ge4+(\delta_U+\delta_V)/2$. The two cases are equally likely, and the sides are independent of $(\delta_U,\delta_V)$. Hence $\mathbb E_2 P\ge4+\tfrac32(2M-2)$ and $\mathbb E_2 S=2+4M+N$. When three points determine the disc, $P\ge P_3$, and given the three boundary points the conditional mean of $S$ is $P_3+3M$. So, putting
 
-$$
+```math
  P_2^*=1+3M,\quad S_2^*=2+4M+N,\qquad
  P_3^*=K,\quad S_3^*=K+3M,
-$$
+```
 
 we have $\mathbb E_kP\ge P_k^*$ and $\mathbb E_k S=S_k^*$. Substituting these into (11) and noting $1-3\kappa<0$ gives
 
@@ -229,21 +229,21 @@ When $k=2$, the segments $AB$ and $UV$ have no common endpoint, so the event req
 
 When $k=3$, the probability that one of the three segments joining a boundary point to the point inside the disc is a long edge is at most $8t^{3/2}/\pi$. If none is, at least two boundary chords must be long edges. Put $\theta=2\arccos(1-t/2)<\pi/3$; then at least two of the $t_i$ are less than $\theta$. By (8) and the three choices of labels, the probability of this is at most
 
-$$
+```math
  \frac1\pi\int_0^\theta\int_0^\theta
   (\sin x+\sin y+\sin(x+y))\,dx\,dy
  =\frac2\pi(1-\cos\theta)(\theta+\sin\theta)
  \le \frac{16}{\pi}t^{3/2}.
-$$
+```
 
 The last step uses $\sin(\theta/2)\le\sqrt t$ and $\theta+\sin\theta=4\int_0^{\theta/2}\cos^2s\,ds\le4\sin(\theta/2)$. The two classes have equal weight, so
 
-$$
+```math
  \mathbb E_G\delta_G
  =\int_0^{1/5}\mathbb P_G(\max_i n_i\le2-t)\,dt
- \ge\int_0^{1/5}\left(1-\frac{52}{3\pi}t^{3/2}\right)dt >
- 0.16 . \tag{14}
-$$
+ \ge\int_0^{1/5}\left(1-\frac{52}{3\pi}t^{3/2}\right)dt
+ >0.16 . \tag{14}
+```
 
 ## 4　Integrating the exit cost
 
@@ -270,10 +270,10 @@ Sum (6) over the closed groups contained in $Q_s$. The expected sum over unorder
 
 By Fatou's lemma and the density $V'(r)/4!=4\pi^3r^5$ from (7), together with (2), (3) and the [Poisson form in §2 of reference 1](https://github.com/ozgunbaris/bhh-tsp-bounds/blob/0790699/paper/bhh_bounds.tex#L401-L424), $\lim_{s\to\infty}\mathbb E L(X)/s^2=\beta_2$, we obtain
 
-$$
+```math
  \beta_2\ \ge\ B_5+4\pi^3\lambda\int_0^{r_0}r^6
  \mathbb E_G\left[\int_0^\infty f_{\pi r^2}(u_v)\,dv+\delta f_{\pi r^2}(u_0)\right]dr .
-$$
+```
 
 Write $J_R(q)=4\pi^3\lambda\int_0^R r^6 f_{\pi r^2}(q^2)\,dr$. By (15),
 
@@ -321,12 +321,12 @@ $$
 
 From (13) and $\lambda>0.45999$ we get $I_2>0.00012884$ and $I_3>0.00010007$. Also $21\pi r_1^2>6.6$, so
 
-$$
+```math
  0.16J_{r_1}(\sqrt{21})>
  \frac{0.16\cdot15\lambda}{4\cdot21^{7/2}}
- \left[0.92+0.81\cdot\frac74\left(1-\frac{C_0}{21}\right)\right] >
- 0.00001157 .
-$$
+ \left[0.92+0.81\cdot\frac74\left(1-\frac{C_0}{21}\right)\right]
+ >0.00001157 .
+```
 
 These elementary numerical bounds can be checked term by term using $3.14159<\pi<3.14160$, $\sqrt2<1.4143$, $\sqrt{1/5}<0.448$, $\sqrt{21}<4.583$ and the parameter ranges of Section 1. Combining (3) and (16),
 
@@ -405,9 +405,9 @@ The feasible set of parameters is the intersection, within the rectangle, of the
 
 **Meeting $a=r$.** The feasible values of $b$ form an interval. If it contains zero, the probability is $e^{-V(r,0)}$. If it lies on the positive half-line, its left end $b$ is determined by a point with $z>b$ and $d=F_{r,b}(z)$. For fixed $z$, the change-of-variables factor is $|\partial d/\partial b|=(z-b)/r$. The negative half-line is symmetric. The probability of this class is
 
-$$
+```math
  e^{-V(r,0)}+\int_0^1\frac{(W-b)^2}{r}e^{-V(r,b)}\,db . \tag{19}
-$$
+```
 
 **To the left or to the right of $a=r$.** We only count the following configurations, which suffice to determine the extreme point. If a single point has $z=b$ and $d=a/2$, and these parameters are feasible, they form the unique rightmost point of the feasible set. The change-of-variables factor is $1/2$; we take $1<a<r$.
 
@@ -421,21 +421,21 @@ Their average with weights $v,u$ is $((1-uv)/2,0)$. For any feasible displacemen
 
 Therefore, in each class, for fixed $z_1,z_2$, the map $(a,b)\mapsto(d_1,d_2)$ is injective under the stated signs, with Jacobian of absolute value $(u+v)|1-uv|/2$. The two points are inserted with $z_1<z_2$, so there is no division by two. Almost surely no further point lies on the designated boundary at the same time, so these events do not overlap. Let $L=(W+b)/a$ and $R=(W-b)/a$; here $LR>1$. Changing $z_1,z_2$ to $u,v$, the two coefficients are
 
-$$
+```math
 \begin{aligned}
  C_+(a,b)&=a^2\int_0^L\int_0^R \frac{u+v}2(1-uv)_+\,dv\,du
  =\frac{aW}2-\frac{a^3W}{6(W^2-b^2)},\\
  C_-(a,b)&=a^2\int_0^L\int_0^R \frac{u+v}2(uv-1)_+\,dv\,du
  =\frac{W(W^2-b^2-a^2)^3}{6a^3(W^2-b^2)} .
 \end{aligned}
-$$
+```
 
 The first uses $\int_0^L\int_0^R u(1-uv)_+\,dv\,du=L/2-1/(6R)$ and its symmetric counterpart. The second follows by subtracting two integrals. So in addition to (19) we may count
 
-$$
+```math
  \int_1^r\int_{-1}^1 (1/2+C_+)e^{-V(a,b)}\,db\,da
  +\int_r^2\int_{-1}^1 C_- e^{-V(a,b)}\,db\,da . \tag{20}
-$$
+```
 
 ### 7.2　Rational lower bounds
 
@@ -449,7 +449,7 @@ $$
 
 and $0<W^2/(3r)-r<0.03$, for $a\le r$ we can use the upper bound $W[b^2+(r-a)^2+0.03(r-a)]$, and for $a\ge r$ the upper bound $(W/r)[b^2+(a-r)^2]$. We further estimate $C_+$ using $W^2-b^2\ge5$, and $C_-$ using $W^2-b^2\le W^2$ and $a^{-3}\ge(4-3a/h)/h^3$ with $h=8/5$, the latter inequality being a tangent line of a convex function. After the common factor is removed, the three integrals are at least the following three numbers:
 
-$$
+```math
 \begin{aligned}
  D_0={}&1+\int_0^1\frac{(W-b)^2}r T_7(Wb^2/r)\,db>2.962,\\
  D_+={}&2\int_1^r\left(\tfrac12+\tfrac{aW}2-\tfrac{a^3W}{30}\right)
@@ -459,7 +459,7 @@ $$
  \frac{(W^2-b^2-a^2)^3(4-3a/h)}{3Wh^3}
  T_3(W(a-r)^2/r)T_7(Wb^2/r)\,db\,da>0.314 .
 \end{aligned}
-$$
+```
 
 These are integrals of polynomials: after expansion, replace $a^i b^j$ on $[l,u]\times[0,1]$ by $(u^{i+1}-l^{i+1})/((i+1)(j+1))$ to check them. Hence $p>0.000976(2.962+0.705+0.314)>0.00388$.
 
@@ -467,24 +467,24 @@ These are integrals of polynomials: after expansion, replace $a^i b^j$ on $[l,u]
 
 Let $p_t$ be the probability that one side is feasible when the condition is imposed only on the points with $0<d<t$. For $t\ge6.5$, $p_t=p$. For $t\ge1/2$, a necessary condition is that there is $|b|\le1$ such that all these points satisfy $d\ge\max\{1/2,|z-b|\}$. For fixed $b$ the excluded area is
 
-$$
+```math
  \int_{-W}^W\min(t,\max(1/2,|z-b|))\,dz .
-$$
+```
 
 The integrand is a nondecreasing function of $|z-b|$. An integral of it over an interval of length $2W$ is smallest when the interval is centred at $b$, so here the area is smallest at $b=0$. Its minimum is $V_t=2Wt-t^2+1/4$ for $1/2\le t\le W$, and $V_t=W^2+1/4$ for $t\ge W$. Count the interval of $b$ given by the necessary condition in the same way as (19). If $b=0$ does not work, take the endpoint of this interval nearest to zero. On the positive side it must be determined by a point with $z=b+d$; the negative side is symmetric. Therefore
 
-$$
+```math
  p_t\le e^{-V_t}\left(1+2\int_0^1(\min(t,W-b)-1/2)_+\,db\right).
-$$
+```
 
 For $t\ge W$ this gives $p_t\le3.9e^{-6.2525}<0.0076$, which proves (18). If $t=1/2+y\le W$, then $V_t\ge W+(W-1/2)y$, and the bracket is at most $1+2y$. So
 
-$$
+```math
  \int_{1/2}^{22}p_t\,dt
  \le e^{-W}\left(\frac1{W-1/2}+\frac2{(W-1/2)^2}\right)
  +(6.5-W)0.0076+(22-6.5)p
  <0.122+16p . \tag{21}
-$$
+```
 
 ## 8　Choosing the cuts along the three strips in turn
 
@@ -509,12 +509,12 @@ Then $\xi-y\ge m(z)$ and $t=x-\xi\ge m(z)\ge1/2$. Given the inserted point $(\xi
 
 Integrating over the possible inserted points gives
 
-$$
+```math
  \mathbb P(x\text{ overlaps})\le
  p^2 K_0\int_{1/2}^{22}p_t\,dt,\qquad
  K_0=\int_{-W}^W e^{-2Wm(z)}\,dz
  \le 2e^{-W}\left(1+\frac{\sqrt\pi}{2\sqrt W}\right)+\frac{e^{-2W}}W<0.275 . \tag{22}
-$$
+```
 
 ### 8.2　The selection rule and independence
 

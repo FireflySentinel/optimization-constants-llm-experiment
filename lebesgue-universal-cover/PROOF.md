@@ -147,22 +147,22 @@ $$
 
 where
 
-$$
+```math
 \begin{aligned}
 m_0&=SU\cdot n_0-N(b_0)\cdot n_1-\tfrac12
 -\lambda(1+A_0\cdot R)-\mu(1+H_0\cdot M(d_0))>0.00001871,\\
 m_1&=-\lambda A_0\cdot(U-R)>0.0001349,\\
 m_2&=(Sn_0+\sin\delta\,G_b-\mu(H_0)_2G_c)\cdot(R-U)>0.0002300 .
 \end{aligned}
-$$
+```
 
 These are inequalities between fixed algebraic numbers; see `verify_dual`. Hence $g_K(\delta)>0$. The same argument applied to $SK$, with $x$ and $y$ exchanged, gives $g_K(-\delta)>0$, contradicting (2). The two contact points may coincide, and they may be endpoints of the chord.
 
 The same estimate applies to points beyond the chord along rays from the origin. Write
 
-$$
+```math
 g_x=-\lambda A_0,\qquad g_y=Sn_0+\sin\delta\,G_b-\mu(H_0)_2G_c.
-$$
+```
 
 The affine lower bound above is $m_0+g_x\cdot(x-R)+g_y\cdot(y-U)$, and it holds for all $x\in K$ and $y\in SK$. Since $g_x\cdot R>0.345575332618$ and $g_y\cdot U>1.992247515312$, and $m_1,m_2>0$, every point of the chord has positive inner product with $g_x$ and with $g_y$. Multiplying the two points of the chord by any factors at least $1$ therefore does not decrease the lower bound.
 
@@ -185,7 +185,7 @@ $$
 
 Define
 
-$$
+```math
 \begin{aligned}
 Z&=(1/2,-a),\qquad H=Z-u,\qquad Z_b=N(-a)+v,\\
 R_0&=f/(2\cos\sigma),\qquad
@@ -193,18 +193,18 @@ s_0=\sqrt{1-(1/2-(R_0)_1)^2}-(R_0)_2,\qquad Z_s=(1/2,-s_0),\\
 m&=1/2-e_0\cdot Z,\qquad U_e=Z+m e_0-\sqrt{1-m^2}\,Je_0,\\
 T_e&=\mathcal T(Z_s,Z_b),\qquad I_e=Z_b-q,\qquad I_c=M(a)+p,\qquad G=L(D(a)).
 \end{aligned}
-$$
+```
 
 From $\tan(\psi/2)=2a$ we get $p\cdot Z=1/2$. Since $Z_b=R_\ell Z=-N(a)$, also $(-q)\cdot N(a)=q\cdot Z_b=1/2$. Moreover $M(a)=-Z$, and $|G-M(a)|=1$ by (3).
 
 **Upper part.** Let
 
-$$
+```math
 \begin{aligned}
 P_r&=N(a)+v,\qquad P_l=G+w,\qquad I=X(a,a),\qquad Q=L(a),\\
 h&=R-Q,\qquad T=Q+\frac{h-\sqrt{|h|^2-1}\,Jh}{|h|^2}.
 \end{aligned}
-$$
+```
 
 Here $|h|>1$, $|T-Q|=1$ and $R-T=\sqrt{|h|^2-1}\,J(T-Q)$. Where the square roots are defined, put
 
@@ -282,13 +282,13 @@ Let $\Pi$ be the union of the four pieces from $I$ to $V$. Along $\Pi$ both coor
 
 Along $\Pi$ from $I$ to $V$, $\beta$ decreases strictly and $\chi$ does not decrease. Specifically,
 
-$$
+```math
 \begin{array}{c|ccccc}
 z&I&T&R&U&V\\ \hline
 \beta(z)&a&\beta(T)&b_0&-b_0&-\beta(T)\\
 \chi(z)&a&a&c_0&d_0&D(a).
 \end{array} \tag{6}
-$$
+```
 
 We check this piece by piece.
 
@@ -441,9 +441,9 @@ $$
 
 we compute the sum $P_c$ of the contributions of the six arcs; the bound on the remainder uses that all coefficients are at most $1$. By Green's formula, the last curve contributes
 
-$$
+```math
 P_g=\frac12\int_{-1}^1\det(\Gamma(s),\Gamma'(s))\,ds-\frac12\det(U,V).
-$$
+```
 
 In the program, the two endpoints of an interval `I` are integers in units of $10^{-55}$. Products and quotients are rounded outward, and square roots are enclosed outward with the integer square root. All constants are built from integers, rationals and square roots; the two rotations use $(\cos\theta,\sin\theta)=((1-t^2)/(1+t^2),2t/(1+t^2))$ for $\tan(\theta/2)=t$.
 

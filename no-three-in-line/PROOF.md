@@ -16,10 +16,10 @@ In particular $F(n)\ge\lceil1.5680058536n\rceil$ for every sufficiently large in
 
 Work on the shifted grid $\{0,\ldots,n-1\}^2$. We use [Prellberg, A discrete wavefront construction for the no-three-in-line problem, Theorem 2](https://arxiv.org/pdf/2612.12629v1#page=2). Assign to each point $i$ a nonnegative mass $m_i$, discard the points of mass zero, and fix a total order $\prec$ in advance. Write
 
-$$
+```math
 A_\ell=\sum_{i\in\ell}m_i,\qquad
 R_p=\sum_{\substack{i\prec j\prec p\\i,j,p\text{ collinear}}}m_im_j.
-$$
+```
 
 If $\max m_i=O(1/n)$, and there is a fixed $0<\varepsilon<1/4$ such that for all sufficiently large $n$ every line has $A_\ell\le 2-\varepsilon$ and every retained point has $R_p\le(1-2\varepsilon)\log n$, the theorem gives a random set with no three collinear points whose expected size is $\sum_i m_i-o(n)$. Below we verify both uniform estimates.
 
@@ -54,27 +54,27 @@ On $[0,1]$ we have $0<a\le12/5$ and $0<b<4/5$. The latter also follows from the 
 
 Points on $\partial P$ have height zero. Every mass is less than $8/n$. When a piecewise polynomial on a fixed polygon is summed over any one of the sublattices modulo 2, the corresponding integral has coefficient $n^2/4$, with error $O(n)$. This is because only $O(n)$ small cells of side $2/n$ meet the boundaries of the pieces, and the others are handled by bounded derivatives. The average height in the rectangle is
 
-$$
+```math
 \frac14\int_0^1(a+3b)\,dt=\frac{87}{100}.
-$$
+```
 
 Therefore
 
-$$
+```math
 \sum_i m_i= n\left[
 \lambda\left(\frac{1445069063}{921600000}-\frac{28A}{U}\right)
 +\frac{87A}{100}\right]+O(1)
 =n\,\frac{2312118711540664051}{1474560000000000000}+O(1).
 \tag{1}
-$$
+```
 
 ## 3　From lattice lines to the logarithmic main term
 
 Represent undirected line directions by the four charts $e=(1,m),(1,-m),(m,1),(-m,1)$, $0<m<1$. On a chart, integrate along $p+se$, where $ds$ is the displacement in the principal coordinate. If $Y(\theta)$ is the chord integral measured in actual arc length and $y(m)$ is the chord integral on the chart, then $Y^2d\theta=y^2dm$, because the arc-length factor is $\sqrt{1+m^2}$ and the absolute value of the angle differential is $dm/(1+m^2)$. Write
 
-$$
+```math
 \mathcal N(Y)=\frac3{\pi^2}\int_0^\pi Y(\theta)^2\,d\theta.
-$$
+```
 
 Let $\gamma$ be the integer coordinates of the receiving point $p$ modulo 2. For each residue class $\sigma$, let $h_{\sigma,p}(z)$ be the height at position $z$ on that class multiplied by the indicator that the visiting step and time of that position are lexicographically no later than those of $p$; it is zero outside the domain. For nonzero $\delta\in(\mathbb Z/2\mathbb Z)^2$, define $Y_\delta$, in each real direction, as the arc-length integral of $(h_{\gamma,p}+h_{\gamma+\delta,p})/2$ along the line through $p$. This definition counts all ties within the same step in the upper bound. On a lattice line whose primitive direction is $\delta$ modulo 2, exactly these two classes alternate. We shall use
 
@@ -89,12 +89,12 @@ To prove this, write $m=r/q$ in any one chart, with $0<r<q$ and $(r,q)=1$. The p
 
 On each chart the supremum and the total variation of $g=y_\delta^2$ are uniformly bounded. For fixed $s\in[-1,1]$ the point $p+se(m)$ runs over a segment, the pieces and the precedence conditions cut out only a bounded number of intervals, and before integration the function is a uniformly bounded polynomial of degree at most two on each of them. Integrate the bound on the variation over $s$ and use $\operatorname{Var}(y_\delta^2)\le2\|y_\delta\|_\infty\operatorname{Var}(y_\delta)$. For a fixed nonzero class $(\alpha,\beta)\bmod2$,
 
-$$
+```math
 \sum_{q\le n}\frac1{q^2}
  \sum_{\substack{0<r<q,\ (r,q)=1\\(r,q)\equiv(\alpha,\beta)\bmod2}}
  g(r/q)
 =\frac{2}{\pi^2}\log n\int_0^1g(m)\,dm+O(1).
-$$
+```
 
 Indeed, without the coprimality condition, the inner sum for fixed $q\equiv\beta\pmod2$ is $(q/2)\int g+O(1)$, and restricting the parity of $q$ gives the main coefficient $1/4$. When the coprimality condition is restored by Möbius inversion, only odd common factors $d$ occur, which leave the class unchanged, and the coefficient is multiplied by $\sum_{d\ {\rm odd}}\mu(d)/d^2=8/\pi^2$. Since $\sum(1+\log d)/d^2$ converges, the error remains $O(1)$. Changing the chart only permutes the three nonzero classes. Counting the factor $1/2$ for pairs and combining the four charts gives (2). Every lattice point is tried at most once in one total order, so no independence assumption is needed between the random events of different half-boards.
 
@@ -104,18 +104,18 @@ Indeed, without the coprimality condition, the inner sum for fixed $q\equiv\beta
 
 The axis lines through $P$ lie in the strip with index 90, whose height integers sum to $14513974$. The two kinds of diagonals through $P$ satisfy $-1\le Y-X\le1$ and $181\le X+Y\le182$ respectively, and the largest sum of height integers over the corresponding integer intercepts is $9470731$. Both sums divided by $kU$ are less than $8/5$. The projection of the rectangle onto each principal coordinate has width $20/(Dk)$. Hence, by the same Riemann-sum estimate as in Section 3, every line satisfies
 
-$$
+```math
 A_\ell\le\max\left\{\lambda\frac{2398399}{1200000},
 \lambda\frac85+\frac{12}{5}\frac{20}{Dk}\right\}+O(1/n)<2
-$$
+```
 
 with a fixed positive margin.
 
 **Outside the rectangle.** These receiving points see only a subset of the early points of the original $\tau$ order. Write $Y_p^0$ for the arc-length integral along a line of $\rho\,\mathbf1_{\tau\le\tau(p)}$ for the original table. By the continuous enclosure lemma of the appendix and the integer table below, every $p$ satisfies
 
-$$
+```math
 \int_0^\pi (Y_p^0)^2\,d\theta\le \max_{(N,V)}\frac{V}{N\,10^{12}}.
-$$
+```
 
 Here $N$ is the number of slope intervals on each chart, and $V$ is the largest integer upper bound over the triangles accepted at that level. The full replay of the six levels for the fixed table gives the following.
 
@@ -154,10 +154,10 @@ For $p\in P$, write $Z$ for the arc-length integral of $\lambda\rho\,\mathbf1_{[
 
 The full computation behind this table is as follows. Exchanging the original coordinates changes the sign of $v$, so only $0\le v\le4$ is needed. Each row is further split into two small rectangles by $v\in[0,2]$ and $v\in[2,4]$. For each of the four direction charts, exchange the coordinates or reflect the second coordinate to bring the slope to $m\in(0,1)$, and transform the height table in the same way. Below, coordinates are scaled by $Dk$, and the receiving point is $(X,Y)$. At each cell corner $(x,y)$ define a coefficient $C_{xy}$ by accumulating the height integers of the adjacent cells, with a plus sign at the lower-right and upper-left corners of a cell and a minus sign at its lower-left and upper-right corners. The principal-coordinate chord integral is
 
-$$
+```math
 \frac{1}{DkU\,m}\sum_{x,y}C_{xy}\big(m(x-X)+Y-y\big)_+.
 \tag{4}
-$$
+```
 
 For one cell, these four terms come from subtracting the horizontal lengths of the parts of a line, rising with the abscissa, that lie above the bottom and above the top of the cell.
 
@@ -190,22 +190,22 @@ Then $\mathcal N(Z)\le B(t)<1$, $6A/\pi^2<L^2$, and $d(t)>0$.
 
 Inside the rectangle, take the long side as the axis, and let $H,W$ be the length and the width, so that $HW=A$. For given $p$ and direction, write $E(f)$ for the arc-length integral of a height $f$ inside the rectangle on the side where $t$ decreases, and $F(f)$ for the integral on the side where $t$ increases. The only direction parallel to the isochrones is a diagonal direction, which is already accounted for in the bounded error of (2). Below, $t$ always denotes its value at the receiving point. Let $f_-(x)=f(t-x)$, $g_+(y)=g(t+y)$, and define
 
-$$
+```math
 S(f_-,t)=\int_0^t f_-(x)\frac1x\int_0^x f_-(z)\,dz\,dx,\qquad
 J(f_-,g_+)=\int_0^t\int_0^{1-t}
   \frac{f_-(x)g_+(y)}{\max(x,y)}\,dy\,dx .
-$$
+```
 
 For nonnegative bounded functions,
 
-$$
+```math
 \begin{aligned}
 \int_0^\pi E(f)^2\,d\theta &= 2A\,S(f_-,t),\\
 \int_0^\pi F(g)^2\,d\theta &= 2A\,S(g_+,1-t),\\
 \int_0^\pi E(f)F(g)\,d\theta &\le A\,J(f_-,g_+).
 \end{aligned}
 \tag{6}
-$$
+```
 
 To prove these, let $w_1,w_2$ be the distances from the receiving point to the two long sides, so $w_1+w_2=W$. Integrate in the signed slope $s$ relative to the long axis. The arc-length element of each half-chord is $H\sqrt{1+s^2}$ times the element of normalized axial displacement, and the angle element is $ds/(1+s^2)$. For two axial displacements $x,z$ on the same side, the allowed slopes form a set of total length $W/(H\max(x,z))$; splitting $x,z$ into two halves according to which is larger gives the first two formulas. For axial displacements $x,y$ on opposite sides, the allowed slopes form a set of total length
 
@@ -227,12 +227,12 @@ $$
 
 All three direction classes contain the same outside chord $Z$. In the first pass the coefficient in (2) is $\mathcal N(Z+X_0)$; in the second pass it is
 
-$$
+```math
 \mathcal N(Z)+2\langle Z,\overline X\rangle+
 \frac{\mathcal N(X_1)+2\mathcal N(X_2)}3,
 \qquad \langle f,g\rangle=\frac3{\pi^2}\int_0^\pi fg\,d\theta .
 \tag{8}
-$$
+```
 
 In (8) the linear term uses the mean of the three chords, while the square terms keep their separate values.
 
@@ -267,9 +267,9 @@ $$
 
 We describe in detail how the program $\mathrm{waves}$ verifies (9), so that it can be recomputed directly from the formulas. If $f(x)=\sum_i f_ix^i$, then
 
-$$
+```math
 S(f,T)=\sum_{i,j}\frac{f_if_j\,T^{i+j+1}}{(j+1)(i+j+1)}.
-$$
+```
 
 In $J$, write the longer of the two intervals as $[0,M]$ with its function $f$, and the shorter as $[0,m]$ with its function $g$, where $M=\max(t,1-t)$ and $m=\min(t,1-t)$; exchanging the integration variables does not change the value. After both polynomials are expanded, the monomial $x^iy^j$ contributes
 
@@ -331,10 +331,10 @@ clang++ -std=c++20 -O3 -ftrapv -pthread fast.cpp -o fast
 
 **Lemma.** Use the integer table and program parameters of Section 8. Let $V$ be the fractional upper bound over the triangles finally accepted at a level and $N$ the number of slope pieces at that level, and suppose that no unprocessed triangle remains at the end. Then every $p$ in the unit square satisfies
 
-$$
+```math
 \int_0^\pi (Y_p^0)^2\,d\theta\le\max_{\rm levels}\frac{V}{N\,10^{12}} .
 \tag{11}
-$$
+```
 
 Line numbers below refer to the pinned version of [fast.cpp](https://github.com/Alswek123/no-three-in-line-ordered-sweeps/blob/6f3ba42d80ff699ed89c235f805bc44698fad0d1/fast.cpp) of Section 8. This lemma proves directly the inequality guaranteed by its integer operations.
 

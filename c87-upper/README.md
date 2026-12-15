@@ -75,11 +75,11 @@ Let $M'/K$ be the extension with group $\Gamma$. The quadratic field $B=K(\sqrt{
 
 The octic field discriminant and the quadratic relative discriminant norm give
 
-$$
+```math
  D_K=2^{12}3^4 5^6\,11\,19^5 41^2\,89
  =21124352352273984000000,\qquad
  D_B=D_K^2\cdot 121.
-$$
+```
 
 Thus $\operatorname{rd}(B)^8=11D_K$. An unramified extension of $B$ has relative discriminant equal to the unit ideal, so its root discriminant stays exactly $D_B^{1/16}$ throughout the tower.
 
