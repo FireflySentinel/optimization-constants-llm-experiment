@@ -51,35 +51,35 @@ Email: \texttt{phoenix1203@uchicago.edu}.}
 \maketitle
 
 \begin{abstract}
-We prove two bounds for the diagonal Ramsey numbers $R(k,k)$. First, $R(k,k)\le3.44156^k$ for all sufficiently large $k$, improving the bound $3.4451^k$ of Chen, Fan and Wang. In their score recursion the masses of all blue neighbourhoods are measured by one and the same row distribution. When the score is large this distribution has small atoms, and sampling from it shows that some vertex has a blue neighbourhood of large mass. Interpolating with score bounds already established turns this local gain into a new score bound on the whole parameter range, and a fixed recursion of $141$ interpolation steps, checked in exact rational arithmetic, gives the constant. Second, for every $\eps>0$ and all sufficiently large $k$ we prove $R(k,k)>\frac{\sqrt2}{e}2^{k/2}\bigl(k+\frac12\ln k+\frac12\ln(2\pi)-3-\eps\bigr)$, whereas Spencer's application of the Lov\'asz local lemma gives the second-order term $-\frac32\ln k+O(1)$ in place of $\frac12\ln k$. The proof adapts the random recolouring and tracing-tree method of Kozik and Shabanov to the hypergraph of $k$-cliques of $K_N$, which is far from simple. Pairs of potentially monochromatic cliques that share several edges, and short cycles of such cliques, are excluded in advance, and every remaining failure of the recolouring leaves a linear witness tree whose probability and number can be computed exactly.
+The diagonal Ramsey number $R(k,k)$ is the least $n$ such that every red/blue colouring of the edges of $K_n$ contains a monochromatic $K_k$. Chen, Fan and Wang recently proved that $R(k,k)\le3.4451^k$ for all sufficiently large $k$. We improve this to $R(k,k)\le3.44156^k$. In their score recursion, the masses of all blue neighbourhoods are measured by one and the same row distribution. When the score is large, this distribution has small atoms, and sampling from it shows that some vertex has a blue neighbourhood of large mass. Interpolating with score bounds already established turns this into a new score bound on the whole parameter range, and a recursion of $141$ interpolation steps, checked in exact rational arithmetic, gives the constant. We also improve the second-order term of Spencer's lower bound: for every $\eps>0$ and all sufficiently large $k$, $R(k,k)>\frac{\sqrt2}{e}2^{k/2}\bigl(k+\frac12\ln k+\frac12\ln(2\pi)-3-\eps\bigr)$, whereas Spencer's application of the Lov\'asz local lemma gives the second-order term $-\frac32\ln k+O(1)$ in place of $\frac12\ln k$. For this we adapt the random recolouring method of Kozik and Shabanov to the hypergraph of $k$-cliques of $K_N$, which is far from simple, by excluding in advance pairs of potentially monochromatic cliques that share several edges and short cycles of such cliques.
 \end{abstract}
 
 \section{Introduction}
 
-For integers $k,\ell\ge1$, the Ramsey number $R(k,\ell)$ is the least integer $n$ such that every red/blue colouring of the edges of the complete graph $K_n$ contains a red copy of $K_k$ or a blue copy of $K_\ell$. The diagonal Ramsey number $R(k,k)$ is thus the least $n$ such that every red/blue colouring of the edges of $K_n$ contains a monochromatic copy of $K_k$. In this paper we improve the exponential upper bound for $R(k,k)$ and the second-order term of its lower bound.
+For integers $k,\ell\ge1$, the Ramsey number $R(k,\ell)$ is the least integer $n$ such that every red/blue colouring of the edges of the complete graph $K_n$ contains a red copy of $K_k$ or a blue copy of $K_\ell$. The growth of the diagonal Ramsey numbers $R(k,k)$ is one of the central questions of extremal and probabilistic combinatorics. Erd\H{o}s and Szekeres~\cite{ES35} proved $R(k,\ell)\le\binom{k+\ell-2}{k-1}$, so that $R(k,k)\le4^{k+o(k)}$, and Erd\H{o}s~\cite{Erd47} showed by a uniformly random colouring that $R(k,k)>(1+o(1))\frac{1}{e\sqrt2}\,k\,2^{k/2}$. Thus $\sqrt2\le\liminf_{k\to\infty}R(k,k)^{1/k}\le\limsup_{k\to\infty}R(k,k)^{1/k}\le4$. In this paper we improve the exponential upper bound for $R(k,k)$ and the second-order term of its lower bound.
 
-Erd\H{o}s and Szekeres~\cite{ES35} proved $R(k,\ell)\le\binom{k+\ell-2}{k-1}$, so that $R(k,k)\le4^{k+o(k)}$. Campos, Griffiths, Morris and Sahasrabudhe~\cite{CGMS26} gave the first exponential improvement of this bound, and Gupta, Ndiaye, Norin and Wei~\cite{GNNW26} obtained $R(k,k)\le(4e^{-0.14/e})^{k+o(k)}=(3.7992\ldots)^{k+o(k)}$. Chen, Fan and Wang~\cite{CFW26} proved $R(k,k)\le\lceil c\,e^{1.236948k}\rceil$ for an absolute constant $c$, and hence $R(k,k)\le3.4451^k$ for all sufficiently large $k$. We prove the following bound.
+For the upper bound, Campos, Griffiths, Morris and Sahasrabudhe~\cite{CGMS26} gave the first exponential improvement of the Erd\H{o}s--Szekeres bound, and Gupta, Ndiaye, Norin and Wei~\cite{GNNW26} optimized their argument and obtained $R(k,k)\le(4e^{-0.14/e})^{k+o(k)}$, where $4e^{-0.14/e}=3.7992\ldots$. Chen, Fan and Wang~\cite{CFW26} proved $R(k,k)\le\lceil c\,e^{1.236948k}\rceil$ for an absolute constant $c$, and hence $R(k,k)\le3.4451^k$ for all sufficiently large $k$. We prove the following bound.
 
-\begin{theorem}\label{thm:upper}
+\begin{restatable}{theorem}{upperThm}\label{thm:upper}
 Let $c_*=424847900977699/343750000000000=1.2359211664\ldots$. Then
 \[
 \limsup_{k\to\infty}R(k,k)^{1/k}\le e^{c_*}=3.44154729\ldots .
 \]
 In particular, $R(k,k)\le3.44156^k$ for all sufficiently large $k$.
-\end{theorem}
+\end{restatable}
 
-For the lower bound, Erd\H{o}s~\cite{Erd47} showed by a uniformly random colouring that $R(k,k)>(1+o(1))\frac{1}{e\sqrt2}\,k\,2^{k/2}$. Spencer~\cite{Spe75} applied the local lemma of Erd\H{o}s and Lov\'asz~\cite{EL75} to the events that individual $k$-sets are monochromatic and doubled this bound:
+For the lower bound, Spencer~\cite{Spe75} applied the local lemma of Erd\H{o}s and Lov\'asz~\cite{EL75} to the events that individual $k$-sets are monochromatic and doubled the bound of Erd\H{o}s:
 \begin{equation}\label{eq:spencer}
 R(k,k)\ \ge\ (1+o(1))\,L_k,\qquad L_k:=\frac{\sqrt2}{e}\,k\,2^{k/2}.
 \end{equation}
-The constant $\sqrt2/e$ has not been improved since. We improve the second-order term.
+The constant $\sqrt2/e$ has not been improved since. To compare the second-order terms of lower bounds of this form, write $N=\lfloor\frac{\sqrt2}{e}2^{k/2}(k+b)\rfloor$ with $b=b(k)$. Spencer's argument shows that $K_N$ has a colouring without a monochromatic $K_k$ for $b=-\frac32\ln k+O(1)$, and the local version of the hypergraph two-colouring theorem of Radhakrishnan and Srinivasan~\cite{RS00}, applied to the hypergraph of $k$-cliques, gives the same for $b=-\frac12\ln k-\frac12\ln\ln k+O(1)$; see \Cref{rem:compare}. We prove that a positive second-order term $b=\frac12\ln k+O(1)$ is possible.
 
-\begin{theorem}\label{thm:lower}
+\begin{restatable}{theorem}{lowerThm}\label{thm:lower}
 For every fixed $\eps>0$ and all sufficiently large $k$,
-\begin{equation}\label{eq:main}
+\[
 R(k,k)\ >\ \frac{\sqrt2}{e}\,2^{k/2}\Bigl(k+\frac12\ln k+\frac12\ln(2\pi)-3-\eps\Bigr).
-\end{equation}
-\end{theorem}
+\]
+\end{restatable}
 
 Since $\eps>0$ is arbitrary, \Cref{thm:lower} gives the following.
 
@@ -90,23 +90,66 @@ Since $\eps>0$ is arbitrary, \Cref{thm:lower} gives the following.
 In particular $R(k,k)-L_k\ge(1-o(1))\,\frac{1}{\sqrt2\,e}\,2^{k/2}\ln k\to\infty$.
 \end{corollary}
 
-To compare \Cref{thm:lower} with earlier arguments, write $N=\lfloor\frac{\sqrt2}{e}2^{k/2}(k+b)\rfloor$ with $b=b(k)$. Spencer's argument works for $b=-\frac32\ln k+O(1)$. The local version of the hypergraph two-colouring theorem of Radhakrishnan and Srinivasan~\cite{RS00}, applied to the hypergraph of $k$-cliques, works for $b=-\frac12\ln k-\frac12\ln\ln k+O(1)$. \Cref{thm:lower} reaches $b=\frac12\ln k+\frac12\ln(2\pi)-3-\eps$; see \Cref{rem:compare}. The base $\sqrt2$ of the exponential and the constant $\sqrt2/e$ are unchanged.
+We now describe the proofs. The proof of \Cref{thm:upper} uses the score of Chen, Fan and Wang~\cite{CFW26}. For disjoint vertex sets $X$ and $Y$ it is built from the bilinear form $\sum_{i\in X,\,y\in Y}f_ig_y(h_{iy}-d)$, where $h_{iy}$ indicates that the edge $iy$ is red and $d$ is slightly below a density threshold $p$; the form is maximized over nonnegative row and column weights normalized in two $\ell^q$-norms, raised to a large power and multiplied by a negative power of $|Y|$. Choosing a vertex $v\in X$ and passing to its red or its blue neighbourhood loses a controlled factor of the score, and induction on the clique orders bounds the score, and hence the number of vertices, by a linear function of the orders. Besides the score, the only input from~\cite{CFW26} is the off-diagonal bound $\log R(k,\ell)\le ak+B\ell+O(1)$, where $a=1.062857803645$ and $B=0.323622466355$ (\Cref{lem:cfw}).
 
-We now describe the proofs. The proof of \Cref{thm:upper} uses the score of Chen, Fan and Wang~\cite{CFW26}. For disjoint vertex sets $X$ and $Y$ it is built from the bilinear form $\sum_{i\in X,\,y\in Y}f_ig_y(h_{iy}-d)$, where $h_{iy}$ indicates that the edge $iy$ is red and $d$ is slightly below a density threshold $p$; the form is maximized over nonnegative row and column weights normalized in two $\ell^q$-norms, raised to a large power and multiplied by a negative power of $|Y|$. Choosing a vertex $v\in X$ and passing to its red or its blue neighbourhood loses a controlled factor of the score, and induction on the clique orders bounds the score, and hence the number of vertices, by a linear function of the orders. Besides the score, the only input from~\cite{CFW26} is the off-diagonal bound $\log R(k,\ell)\le ak+B\ell+O(1)$ for $k\le\ell$, where $a=1.062857803645$ and $B=0.323622466355$ (\Cref{lem:cfw}).
+Our improvement comes from the observation that the masses of all blue neighbourhoods used in the local step are computed from one and the same probability distribution on the rows. Once the score is large enough, this distribution has small atoms. If every blue neighbourhood had small mass, sampling from the distribution would produce an induced subgraph whose red density is too high. Therefore, in a certain range of values of the score, only vertices whose blue neighbourhood has sufficiently large mass need to be treated, and for those the scalar inequality behind the local step only has to hold on a shorter interval. Taking convex combinations of the boundary of this range with score bounds already established turns the local improvement into a new score bound on the whole parameter range (\Cref{lem:ub-interp}). The argument applies again at every step of the induction. A fixed sequence of $141$ such interpolation steps, checked in exact rational arithmetic, gives the constant in \Cref{thm:upper}.
 
-The point of the proof is that the masses of all blue neighbourhoods used in the local recursion are computed from one and the same row probability distribution. Once the score is large enough, this distribution has small atoms. If every blue neighbourhood had small mass, sampling from the distribution would produce an induced subgraph whose red density is too high. Therefore, in a certain range of values of the score, only vertices whose blue neighbourhood has sufficiently large mass need to be treated, and for those the scalar inequality behind the local step only has to hold on a shorter interval. Taking convex combinations of the boundary of this range with score bounds already established turns the local improvement into a new score bound on the whole parameter range (\Cref{lem:ub-interp}). The argument can be used again after every choice of a red or a blue vertex. A fixed sequence of $141$ such interpolation steps, checked in exact rational arithmetic, gives the constant in \Cref{thm:upper}.
-
-In the proof of \Cref{thm:lower} we view the edges of $K_N$ as variables and the edge sets of $k$-subsets as hyperedges of size $m=\binom k2$, each variable lying in $d=\binom{N-2}{k-2}$ of them. At the value of $N$ in \eqref{eq:main}, $\nu=d\,2^{-m}$ tends to $e^{-\eps}/(2e)$ (\Cref{lem:nu}), and the proof only needs $2e\nu$ to stay below a constant smaller than $1$. The edge degree of the clique hypergraph is $(1+o(1))md$, so this is the regime of edge degree $c\,m\,2^{m-1}$ in which Kozik and Shabanov~\cite{KS16} proved $2$-colourability of \emph{simple} hypergraphs, that is, hypergraphs in which two edges share at most one vertex. We use the single-recolouring procedure and the tracing-tree analysis of~\cite[Sections~3--5]{KS16}. Every variable receives an independent random initial colour and an independent random weight; variables of small weight are free; while some clique is monochromatic, its free variable of smallest weight that has not yet been recoloured is recoloured.
+In the proof of \Cref{thm:lower} we view the edges of $K_N$ as variables and the edge sets of $k$-subsets as hyperedges of size $m=\binom k2$, each variable lying in $d=\binom{N-2}{k-2}$ of them. At the value of $N$ given by \Cref{thm:lower}, $\nu=d\,2^{-m}$ tends to $e^{-\eps}/(2e)$ (\Cref{lem:nu}), and the proof only needs $2e\nu$ to stay below a constant smaller than $1$. The edge degree of the clique hypergraph is $(1+o(1))md$, so this is the regime of edge degree $c\,m\,2^{m-1}$ in which Kozik and Shabanov~\cite{KS16} proved $2$-colourability of \emph{simple} hypergraphs, that is, hypergraphs in which two edges share at most one vertex. We use the single-recolouring procedure and the tracing-tree analysis of~\cite[Sections~3--5]{KS16}. Every variable receives an independent random initial colour and an independent random weight; variables of small weight are free; while some clique is monochromatic, its free variable of smallest weight that has not yet been recoloured is recoloured.
 
 The clique hypergraph is far from simple: two $k$-cliques may share up to $\binom{k-1}{2}$ edges, so the theorem of~\cite{KS16} for simple hypergraphs does not apply. In the initial data we first identify the cliques that can become monochromatic after recolouring (\emph{dangerous} cliques), and we forbid two dangerous cliques sharing two or more variables, as well as short cycles of dangerous cliques meeting in single variables. For the former we account for the colour constraints saved on the shared variables (\Cref{lem:S}); for the latter we account for the cost of prescribing two distinct variables in the clique that closes the cycle (\Cref{lem:lambda}). After these exclusions, every failure of the recolouring leaves a linear witness tree whose probability can be computed exactly (\Cref{lem:Wprob}) and whose number is bounded by counting labelled trees and dividing by $s!$ (\Cref{lem:count}). The local lemma then closes the argument as long as $2e\nu<1$.
 
-The paper is organized as follows. Sections~\ref{sec:ub-input}--\ref{sec:ub-recursion} prove \Cref{thm:upper}. \Cref{sec:ub-input} introduces exponent bounds and the input from~\cite{CFW26}, \Cref{sec:ub-weights} sets up the score and its common row weights, \Cref{sec:ub-local} proves the local step under a lower bound on the blue mass, \Cref{sec:ub-interp} proves the interpolation lemma, \Cref{sec:ub-graph} gives the two graph bounds used in it, and \Cref{sec:ub-recursion} carries out the rational recursion. Sections~\ref{sec:prelim}--\ref{sec:proof} prove \Cref{thm:lower}. \Cref{sec:prelim} collects the counting estimates and the form of the local lemma that we use, \Cref{sec:recolour} describes the recolouring procedure, the excluded configurations and the tracing tree, \Cref{sec:trees} reduces a failure of the procedure to witness-tree events and estimates their probabilities, and \Cref{sec:proof} completes the proof. The two proofs are independent, and each uses its own notation.
+The paper is organized as follows. \Cref{sec:prelim} contains the terminology and the two results from the literature which we use: the off-diagonal bound of Chen, Fan and Wang, and the local lemma. \Cref{sec:upper} is devoted to the proof of \Cref{thm:upper}. In \Cref{sec:ub-weights} we introduce the score and its maximizing weights, in \Cref{sec:ub-local} we show that a vertex can be removed at a controlled cost of the score if its blue neighbourhood has large mass, in \Cref{sec:ub-interp} we prove the interpolation lemma, in \Cref{sec:ub-graph} we give the two exponent bounds used in it, and in \Cref{sec:ub-recursion} we carry out the rational recursion and prove \Cref{thm:upper}. \Cref{sec:lower} is devoted to the proof of \Cref{thm:lower}. After the counting estimates of \Cref{sec:counting}, we describe the recolouring procedure in \Cref{sec:recolour} and the tracing tree in \Cref{sec:tracing}, reduce a failure of the procedure to witness trees in \Cref{sec:trees}, and complete the proof in \Cref{sec:proof}. The two proofs are independent, and each of \Cref{sec:upper,sec:lower} uses its own notation.
 
-\section{Exponent bounds and the input}\label{sec:ub-input}
+\section{Preliminaries}\label{sec:prelim}
 
-In Sections~\ref{sec:ub-input}--\ref{sec:ub-recursion} all logarithms are natural. A vertex set of a red/blue coloured complete graph \emph{contains} a red $K_k$ if some $k$ of its vertices span only red edges, and similarly for blue. The red density of a set of at least two vertices is the proportion of red edges among its unordered pairs, and the red density between disjoint nonempty sets $X$ and $Y$ is the proportion of red edges among the $|X||Y|$ edges $xy$ with $x\in X$ and $y\in Y$. For a vertex $v$ we write $N_R(v)$ and $N_B(v)$ for its red and blue neighbourhoods.
+All logarithms are natural. Let the pairs of a finite vertex set $V$ be coloured red and blue. A set $U\subseteq V$ \emph{contains} a red $K_k$ if some $k$ of its vertices span only red edges, and similarly for blue. The \emph{red density} of a set of at least two vertices is the proportion of red edges among its unordered pairs, and the red density between disjoint nonempty sets $X$ and $Y$ is the proportion of red edges among the $|X||Y|$ edges $xy$ with $x\in X$ and $y\in Y$. For a vertex $v$ we write $N_R(v)$ and $N_B(v)$ for its red and blue neighbourhoods.
 
-We write $N$ for a common upper bound on all clique orders under consideration. Asymptotic notation refers to $N\to\infty$, and every error term $o(N)$ or $o(1)$ is uniform in all other parameters and in the colouring.
+\subsection{An off-diagonal bound}\label{sec:cfw}
+
+We use one off-diagonal estimate of Chen, Fan and Wang~\cite{CFW26}. Set
+\begin{equation}\label{eq:aB}
+a:=1.062857803645,\qquad B:=1.38648027-a=0.323622466355 .
+\end{equation}
+
+\begin{lemma}\label{lem:cfw}
+There is an absolute constant $C_0$ such that, for all $k,\ell\ge1$, every red/blue colouring of a complete graph without a red $K_k$ and without a blue $K_\ell$ has at most $C_0\,e^{ak+B\ell}$ vertices. In particular, $\log R(k,\ell)\le ak+B\ell+O(1)$.
+\end{lemma}
+
+\begin{proof}
+Let first $k\le\ell$. For $u\ge1$ let $\Gamma(u)$ be the Ramsey exponent of~\cite{CFW26}, denoted there by $G$: the certified exponent $G_2$ of \cite[Claim~2.8(iii)]{CFW26} for $1\le u\le5$, and the tail bounds of \cite[Appendix~A.4]{CFW26} for $u>5$. By \cite[Claim~2.13(i)]{CFW26}, whose proof applies to every colouring, a colouring without red $K_k$ and without blue $K_\ell$ has at most $O(e^{k\Gamma(\ell/k)})$ vertices, with an absolute implied constant; for $\ell/k>5$ this uses the extension given in \cite[Appendix~A.4]{CFW26}. By \cite[Lemma~2]{CFW26}, the envelope of $\Gamma$ at $1$ is $K_a(1)=a+\sup_{u\ge1}(\Gamma(u)-a)/u$, and \cite[Claim~2.8(v)]{CFW26} gives $K_a(1)\le1.38648027$. Taking $u=\ell/k$, that is, taking the remaining red order equal to $k$ and both initial orders equal to $\ell$ in the definition of the envelope, we get
+\[
+k\Gamma(\ell/k)+a(\ell-k)\le\ell K_a(1),\qquad\text{hence}\qquad k\Gamma(\ell/k)\le ak+B\ell .
+\]
+If $k>\ell$, we exchange the colours and use $a\ell+Bk\le ak+B\ell$, which holds since $a>B$.
+\end{proof}
+
+\subsection{The local lemma}\label{sec:lll}
+
+We use the general form of the local lemma of Erd\H{o}s and Lov\'asz, and a consequence of it for events determined by independent random variables.
+
+\begin{lemma}[Local lemma~\cite{EL75,Spe77}]\label{lem:LLL}
+Let $A_1,\dots,A_n$ be events and let $G$ be a graph on $\{1,\dots,n\}$ such that each $A_i$ is mutually independent of the family $\{A_j:\ j\ne i,\ ij\notin E(G)\}$. If there are reals $x_1,\dots,x_n\in[0,1)$ with $\Prob(A_i)\le x_i\prod_{j:\,ij\in E(G)}(1-x_j)$ for every $i$, then $\Prob\bigl(\bigcap_i\overline{A_i}\bigr)\ge\prod_i(1-x_i)>0$.
+\end{lemma}
+
+\begin{corollary}\label{cor:LLL}
+Let $(Y_v)_{v\in\mathcal V}$ be independent random variables indexed by a finite set $\mathcal V$, and let $\A$ be a finite family of events, each $A\in\A$ being determined by $(Y_v)_{v\in V(A)}$ for a nonempty set $V(A)\subseteq\mathcal V$. If $z>1$ and
+\begin{equation}\label{eq:LLLcond}
+\max_{v\in\mathcal V}\ \sum_{A\in\A:\ v\in V(A)}\Prob(A)\,z^{|V(A)|}\ \le\ 1-z^{-1},
+\end{equation}
+then with positive probability none of the events in $\A$ occurs.
+\end{corollary}
+
+\begin{proof}
+For $A\in\A$ put $y_A:=\Prob(A)\,z^{|V(A)|}$; by \eqref{eq:LLLcond}, $y_A\le1-z^{-1}<1$. Let $G$ be the graph on $\A$ in which $A\sim B$ if $A\ne B$ and $V(A)\cap V(B)\ne\emptyset$. As the $Y_v$ are independent, each $A$ is mutually independent of the events not adjacent to it. For each $v\in\mathcal V$, using $\prod_i(1-y_i)\ge1-\sum_iy_i$ for $y_i\in[0,1]$,
+\[
+\prod_{B:\ v\in V(B)}(1-y_B)\ \ge\ 1-\sum_{B:\ v\in V(B)}y_B\ \ge\ z^{-1}.
+\]
+Every neighbour $B$ of $A$ satisfies $v\in V(B)$ for some $v\in V(A)$. Taking the product of the last inequality over $v\in V(A)$ and discarding factors, all of which lie in $(0,1]$, yields $\prod_{B\sim A}(1-y_B)\ge z^{-|V(A)|}$. Hence $\Prob(A)=y_A\,z^{-|V(A)|}\le y_A\prod_{B\sim A}(1-y_B)$, and \Cref{lem:LLL} applies with $x_A=y_A$.
+\end{proof}
+
+\section{The upper bound}\label{sec:upper}
+
+In this section we prove \Cref{thm:upper}. We write $N$ for a common upper bound on all clique orders under consideration. Asymptotic notation refers to $N\to\infty$, and every error term $o(N)$ or $o(1)$ is uniform in all other parameters and in the colouring. The proof bounds the following exponents by induction on the clique orders.
 
 \begin{definition}\label{def:exponent}
 A function $G(k,\ell)$ is a \emph{Ramsey exponent bound} if, for all $1\le k,\ell\le N$, every red/blue colouring of a complete graph on a nonempty vertex set $V$ that contains no red $K_k$ and no blue $K_\ell$ satisfies
@@ -116,30 +159,16 @@ A function $G(k,\ell)$ is a \emph{Ramsey exponent bound} if, for all $1\le k,\el
 If this is only required for colourings of red density at least $p$, we call $G$ an \emph{exponent bound at density $p$}. (For $|V|=1$ the density is undefined, and this case is treated separately.)
 \end{definition}
 
-We use one off-diagonal estimate of Chen, Fan and Wang~\cite{CFW26}. Set
-\begin{equation}\label{eq:aB}
-a:=1.062857803645,\qquad B:=1.38648027-a=0.323622466355 .
-\end{equation}
+By \Cref{lem:cfw}, the function $ak+B\ell$ is a Ramsey exponent bound.
 
-\begin{lemma}\label{lem:cfw}
-The function $ak+B\ell$ is a Ramsey exponent bound.
-\end{lemma}
+\subsection{The score}\label{sec:ub-weights}
 
-\begin{proof}
-Let $k\le\ell$. For $u\ge1$ let $G(u)$ be the Ramsey exponent of~\cite{CFW26}: the certified exponent $G_2$ of \cite[Claim~2.8(iii)]{CFW26} for $1\le u\le5$, and the tail bounds of \cite[Appendix~A.4]{CFW26} for $u>5$. By \cite[Claim~2.13(i)]{CFW26}, whose proof applies to every colouring, a colouring without red $K_k$ and without blue $K_\ell$ has at most $O(e^{kG(\ell/k)})$ vertices, with an absolute implied constant; for $\ell/k>5$ this uses the extension given in \cite[Appendix~A.4]{CFW26}. By \cite[Lemma~2]{CFW26}, the envelope of $G$ at $1$ is $K_a(1)=a+\sup_{u\ge1}(G(u)-a)/u$, and \cite[Claim~2.8(v)]{CFW26} gives $K_a(1)\le1.38648027$. Taking $u=\ell/k$, that is, taking the remaining red order equal to $k$ and both initial orders equal to $\ell$ in the definition of the envelope, we get
-\[
-kG(\ell/k)+a(\ell-k)\le\ell K_a(1),\qquad\text{hence}\qquad kG(\ell/k)\le ak+B\ell .
-\]
-If $k>\ell$, we exchange the colours and use $a\ell+Bk\le ak+B\ell$, which holds since $a>B$.
-\end{proof}
-
-\section{The score and its common weights}\label{sec:ub-weights}
-
-Let $X$ and $Y$ be disjoint nonempty vertex sets. We say that $(X,Y)$ \emph{avoids the targets} $(k,\ell,t)$ if $X\cup Y$ contains no red $K_k$, $Y$ contains no blue $K_\ell$, and $X$ contains no blue $K_t$. Fix $0<p<1$ and $w>0$. For all $1\le k,\ell,t\le N$ we use the same parameters
+We recall the score of Chen, Fan and Wang~\cite[Section~2]{CFW26} and derive the properties of its maximizing weights that we need.
+Let $X$ and $Y$ be disjoint nonempty vertex sets. For integers $k,\ell,t\ge1$ we say that $(X,Y)$ is \emph{$(k,\ell,t)$-free} if $X\cup Y$ contains no red $K_k$, $Y$ contains no blue $K_\ell$, and $X$ contains no blue $K_t$. Fix $0<p<1$ and $w>0$. For all $1\le k,\ell,t\le N$ we use the same parameters
 \begin{equation}\label{eq:ub-params}
 \tau=N^{1/2},\quad \beta=1-N^{-1/8},\quad d=p-N^{-1/8},\quad \rho=\frac{\tau}{\tau-w},\quad \sigma=\frac{\beta\tau}{\beta\tau-1},
 \end{equation}
-and we only consider sufficiently large $N$. For $i\in X$ and $y\in Y$ let $h_{iy}=1$ if the edge $iy$ is red and $h_{iy}=0$ if it is blue. Following \cite[Section~2]{CFW26}, define
+and we only consider sufficiently large $N$. For $i\in X$ and $y\in Y$ let $h_{iy}=1$ if the edge $iy$ is red and $h_{iy}=0$ if it is blue. Define
 \[
 K(X,Y)=\max_{\substack{f,g\ge0\\ \sum_if_i^{\rho}=\sum_yg_y^{\sigma}=1}}\ \sum_{i\in X,\,y\in Y}f_ig_y(h_{iy}-d),
 \qquad
@@ -184,14 +213,15 @@ which is the claim.
 \]
 The row sum $\alpha_i$ is positive, which gives $\sum_{y\in V_i}g_y>d\sum_yg_y$, and the left-hand side is at most $M^{\eta}\nu(V_i)^{1-\eta}$. Since $\eta/(1-\beta)=o(1)$, the claim follows.
 \end{proof}
+\subsection{Choosing a vertex whose blue neighbourhood has large mass}\label{sec:ub-local}
 
-\section{Choosing a vertex when the blue mass is bounded below}\label{sec:ub-local}
+The induction step removes one vertex $v\in X$ and passes to its red or to its blue neighbourhood. We show that this loses only a controlled factor of the score as long as the blue neighbourhood of $v$ has sufficiently large mass with respect to the row weights.
 
 For $0<p<1$ and $0<r<1$ define
 \[
 D_p(r)=\bigl(p+(1-p)r\bigr)\log\frac{p+(1-p)r}{p}+(1-p)(1-r)\log(1-r).
 \]
-For fixed $r$ this is decreasing in $p$, since its derivative in $p$ is $(1-r)\log\bigl(1+r/((1-r)p)\bigr)-r/p<0$. Given $w>0$, $0<r<1$, and red and blue logarithmic losses $A$ and $C$, put
+For fixed $r$ this is decreasing in $p$, since its derivative in $p$ is $(1-r)\log\bigl(1+r/((1-r)p)\bigr)-r/p<0$. Given $w>0$, $0<r<1$, and real numbers $A$ and $C$, put
 \begin{equation}\label{eq:E}
 E(q)=r(1-q)\bigl(\log(1/p)-A-w\log(1-q)\bigr)+q\bigl(D_p(r)-C-w\log q\bigr),
 \end{equation}
@@ -205,11 +235,11 @@ Let $0\le x<1$, and suppose that $E(q)\le0$ for $x\le q\le1$. Fix $\kappa>0$, $\
 \end{lemma}
 
 \begin{proof}
-Write $u=\alpha(U)$ and $m=\nu(V)$. By \Cref{lem:ub-weights}, $u=1-q+O(\delta)$ and $m\ge p-o(1)$. Suppose that neither inequality in \eqref{eq:ub-step} holds. For the red choice, restrict $f$ to $U$ and $g$ to $V$, renormalize, and use $(|V|/M)^{1-1/\beta}\ge1$; this gives
+Write $u=\alpha(U)$ and $m=\nu(V)$. By \Cref{lem:ub-weights}, $u=1-q+O(\delta)$ and $m\ge p-o(1)$. Suppose that neither inequality in \eqref{eq:ub-step} holds. For the pair $(U,V)$, restrict $f$ to $U$ and $g$ to $V$, renormalize, and use $(|V|/M)^{1-1/\beta}\ge1$; this gives
 \[
 \frac{W(U,V)}{m}\le e^{-(A+\epsilon)/\tau}\,u^{1-w/\tau}\,m^{-1/(\beta\tau)} .
 \]
-For the blue choice, restrict $f$ to $P$, multiply $g_y$ by $L_y=1-r+r\mathbf 1_V(y)/m$, and renormalize both. This gives
+For the pair $(P,Y)$, restrict $f$ to $P$, multiply $g_y$ by $L_y=1-r+r\mathbf 1_V(y)/m$, and renormalize both. This gives
 \[
 (1-r)q+r\,\frac{W(P,V)}{m}\le e^{-(C+\epsilon)/\tau}\,q^{1-w/\tau}\,\|Lg\|_{\sigma},\qquad \|Lg\|_\sigma=\Bigl(\sum_y(L_yg_y)^\sigma\Bigr)^{1/\sigma}.
 \]
@@ -217,14 +247,14 @@ Both inequalities also hold when the corresponding row set is empty. Since $\mat
 \[
 \log\|Lg\|_{\sigma}=\sigma^{-1}\log\mathbb E_\nu L^{\sigma}=\tau^{-1}D_m(r)+o(1/\tau);
 \]
-here $L$ is bounded below by a positive constant and bounded above, uniformly. Multiply the red inequality by $r$ and add the blue one. By $W(X,V)=m$ and \Cref{lem:ub-weights}\ref{w:i}, the left-hand side equals $q+ru+O(\delta)$. Expanding the right-hand side in powers of $1/\tau$, its constant term is $q+ru$; the expansion is uniform in $u,q\in[0,1]$, since $z^{1/2}(\log z)^2$ is bounded on $(0,1]$. Cancelling the constant terms, multiplying by $\tau$ (note that $\delta\tau\to0$), and using $D_m(r)\le D_p(r)+o(1)$, we obtain
+here $L$ is bounded below by a positive constant and bounded above, uniformly. Multiply the first of these inequalities by $r$ and add the second. By $W(X,V)=m$ and \Cref{lem:ub-weights}\ref{w:i}, the left-hand side equals $q+ru+O(\delta)$. Expanding the right-hand side in powers of $1/\tau$, its constant term is $q+ru$; the expansion is uniform in $u,q\in[0,1]$, since $z^{1/2}(\log z)^2$ is bounded on $(0,1]$. Cancelling the constant terms, multiplying by $\tau$ (note that $\delta\tau\to0$), and using $D_m(r)\le D_p(r)+o(1)$, we obtain
 \[
 0\le E(q)-\epsilon\bigl(r(1-q)+q\bigr)+o(1).
 \]
 By continuity $E(q)\le o(1)$, while the bracket is at least $r$. This is a contradiction for large $N$.
 \end{proof}
 
-Condition \eqref{eq:E} can be checked through two scalar inequalities.
+The hypothesis of \Cref{lem:ub-local} on $E$ can be checked through two scalar inequalities.
 
 \begin{lemma}\label{lem:ub-scalar}
 Let $0<s<1$, $0<r<1$, $w>0$ and $z\in\mathbb R$, and suppose that
@@ -237,14 +267,15 @@ If $z=w(1-s)(1-r)/r$, then $E\le0$ on $[0,1]$. If $rz\le w(1-s)(1-r)$, then $E\l
 \begin{proof}
 Let $\tilde E$ be obtained from \eqref{eq:E} by replacing $A$ and $C$ with the right-hand sides of \eqref{eq:ub-scalar}. The coefficients of $A$ and $C$ in \eqref{eq:E} are nonpositive, so $E\le\tilde E$. A direct computation gives $\tilde E(s)=0$, $\tilde E'(s)=rz/(1-s)-w(1-r)$, and $\tilde E''(q)=-rw/(1-q)-w/q<0$ on $(0,1)$. If $z=w(1-s)(1-r)/r$, then $\tilde E'(s)=0$ and, by concavity, $\tilde E\le0$ on $[0,1]$. If $rz\le w(1-s)(1-r)$, then $\tilde E'(s)\le0$ and $\tilde E\le0$ on $[s,1]$.
 \end{proof}
+\subsection{Score bounds and interpolation}\label{sec:ub-interp}
 
-\section{Score bounds and interpolation}\label{sec:ub-interp}
-
-Fix $p$ and $w$. A linear function $T(k,\ell,t)=Ak+b\ell+Ct$ is a \emph{score bound} if every pair $(X,Y)$ that avoids the targets $(k,\ell,t)$, $1\le k,\ell,t\le N$, satisfies $\log\Phi(X,Y)\le T(k,\ell,t)+o(N)$, again uniformly; here $\log0=-\infty$.
+Fix $p$ and $w$. A linear function $T(k,\ell,t)=Ak+b\ell+Ct$ is a \emph{score bound} if every $(k,\ell,t)$-free pair $(X,Y)$ with $1\le k,\ell,t\le N$ satisfies $\log\Phi(X,Y)\le T(k,\ell,t)+o(N)$, again uniformly; here $\log0=-\infty$.
 
 \begin{lemma}[Initial score bound]\label{lem:ub-initial}
 If $Ak+b\ell$ is a Ramsey exponent bound, $C\ge0$, and for some $0<r<1$ the function \eqref{eq:E} is nonpositive on $[0,1]$, then $T$ is a score bound.
 \end{lemma}
+
+The first score bound is obtained from \Cref{lem:ub-local} with $x=0$, that is, with a vertex chosen arbitrarily. The key new ingredient of the proof is the following lemma, which allows \Cref{lem:ub-local} to be applied with $x>0$.
 
 \begin{lemma}[Interpolation]\label{lem:ub-interp}
 Let $T_0$ be a score bound, $G(k,\ell)$ a Ramsey exponent bound, and $H(k,t)\ge0$ an exponent bound at density $1-x$, where $0<x<1$. Let $0<\lambda<1$, and let $T=Ak+b\ell+Ct$ satisfy
@@ -255,7 +286,7 @@ If, for the new $A$ and $C$, there is $0<r<1$ such that \eqref{eq:E} is nonposit
 \end{lemma}
 
 \begin{proof}[Proof of \Cref{lem:ub-initial,lem:ub-interp}]
-For both statements we prove, for every fixed $\epsilon>0$, that $\log\Phi(X,Y)\le T(k,\ell,t)+\epsilon(N+k+t)$. Fix a sufficiently large $N$ and induct on $k+t$. If one of $k,\ell,t$ equals $1$, no pair of nonempty sets avoids the targets. If some pair violates the bound, we first pass to a maximal subpair, which still violates the bound and still avoids the targets.
+For both statements we prove, for every fixed $\epsilon>0$, that $\log\Phi(X,Y)\le T(k,\ell,t)+\epsilon(N+k+t)$. Fix a sufficiently large $N$ and induct on $k+t$. If one of $k,\ell,t$ equals $1$, no pair of nonempty sets is $(k,\ell,t)$-free. If some $(k,\ell,t)$-free pair violates the bound, we first pass to a maximal subpair, which still violates the bound and is still $(k,\ell,t)$-free.
 
 In the initial case, $\log|Y|\le Ak+b\ell+o(N)$; as $C\ge0$, the quantity $\delta$ of \Cref{lem:ub-weights} is exponentially small, and \eqref{eq:ub-step} can be applied to any row. In the interpolation case write $M_*=G+wH$. If $M_*\ge T_0$, then $T\ge T_0$, and the violation contradicts the score bound $T_0$. Hence $M_*<T_0$, and therefore $T\ge M_*$. Since $\log|Y|\le G+o(N)$,
 \begin{equation}\label{eq:ub-atoms}
@@ -263,7 +294,7 @@ In the initial case, $\log|Y|\le Ak+b\ell+o(N)$; as $C\ge0$, the quantity $\delt
 \end{equation}
 This single estimate controls all blue neighbourhoods at once. Let $m_*=\lceil\exp(H(k,t)+\epsilon N/(4w))\rceil$, so that $m_*\delta=o(1)$. Draw $m_*$ points of $X$ without replacement, each time according to $\alpha$ renormalized on the points not yet drawn; by \eqref{eq:ub-atoms} there are enough points. Let $q_*=\max_v\alpha(X\cap N_B(v))$. For every point already drawn and given all previous choices, the next point is a blue neighbour of it with probability at most $q_*/(1-m_*\delta)$. Hence the expected blue density of the subgraph spanned by the drawn points is at most this quantity. On the other hand, each such subgraph has blue density greater than $x$: otherwise its red density is at least $1-x$, and the density exponent bound $H$, with its uniform $o(N)$ error, would force a red $K_k$ or a blue $K_t$ in it. Therefore $q_*\ge x-o(1)$, and \eqref{eq:ub-step} can be applied to a row attaining the maximum; here $\delta$ is exponentially small because $H\ge0$.
 
-After the red choice the remaining targets are $(k-1,\ell,t)$, and after the blue choice they are $(k,\ell,t-1)$. Both subpairs avoid the corresponding targets, since in the red choice $v$ is joined in red to every vertex of $U\cup V$, and in the blue choice $v$ is joined in blue to every vertex of $P$. By \eqref{eq:ub-step}, at least one nonempty subpair still violates its induction bound, a contradiction. All estimates use the same $N$, and the largeness condition on $N$ does not depend on the induction step. Letting $\epsilon\to0$ gives the conclusion.
+The pair $(U,V)$ is $(k-1,\ell,t)$-free, since $v$ is joined in red to every vertex of $U\cup V$, and the pair $(P,Y)$ is $(k,\ell,t-1)$-free, since $v$ is joined in blue to every vertex of $P$. By \eqref{eq:ub-step}, at least one nonempty subpair still violates its induction bound, a contradiction. All estimates use the same $N$, and the largeness condition on $N$ does not depend on the induction step. Letting $\epsilon\to0$ gives the conclusion.
 \end{proof}
 
 \begin{lemma}\label{lem:ub-density}
@@ -271,12 +302,11 @@ For every score bound $T$, the function $T(k,\ell,\ell)/(1+w)$ is an exponent bo
 \end{lemma}
 
 \begin{proof}
-A colouring of red density at least $p$ on a vertex set $V$ has a balanced bipartition $V=X\cup Y$ whose cross red density is at least $p$, as one sees by averaging over uniformly random balanced bipartitions. If there is no red $K_k$ and no blue $K_\ell$, the pair $(X,Y)$ avoids the targets $(k,\ell,\ell)$, and \eqref{eq:ub-lower} gives $(1+w)\log|V|\le T(k,\ell,\ell)+o(N)$.
+A colouring of red density at least $p$ on a vertex set $V$ has a balanced bipartition $V=X\cup Y$ whose cross red density is at least $p$, as one sees by averaging over uniformly random balanced bipartitions. If there is no red $K_k$ and no blue $K_\ell$, the pair $(X,Y)$ is $(k,\ell,\ell)$-free, and \eqref{eq:ub-lower} gives $(1+w)\log|V|\le T(k,\ell,\ell)+o(N)$.
 \end{proof}
+\subsection{Two exponent bounds}\label{sec:ub-graph}
 
-\section{Two graph bounds used in the interpolation}\label{sec:ub-graph}
-
-For $0<s,r<1$ put
+We now provide the functions $G$ and $H$ to which \Cref{lem:ub-interp} is applied. For $0<s,r<1$ put
 \[
 \Lambda=\log\frac1{1-s}+\frac{s(1-r)}{r},\qquad \Omega=\log\frac1s-(1-s)(1-r).
 \]
@@ -290,7 +320,7 @@ is an exponent bound at density $p$.
 \end{lemma}
 
 \begin{proof}
-Apply \Cref{lem:ub-scalar} with the weight $v$ in place of $w$ and $z=v(1-s)(1-r)/r$: the red loss $a$ and the blue loss $c$ satisfy \eqref{eq:ub-scalar} with equality, so \eqref{eq:E} is nonpositive on $[0,1]$. By \Cref{lem:cfw,lem:ub-initial}, $ak+B\ell+ct$ is a score bound for the weight $v$, and \Cref{lem:ub-density} gives \eqref{eq:ub-Hp}.
+Apply \Cref{lem:ub-scalar} with the weight $v$ in place of $w$ and $z=v(1-s)(1-r)/r$: the numbers $A=a$ and $C=c$ satisfy \eqref{eq:ub-scalar} with equality, so \eqref{eq:E} is nonpositive on $[0,1]$. By \Cref{lem:cfw,lem:ub-initial}, $ak+B\ell+ct$ is a score bound for the weight $v$, and \Cref{lem:ub-density} gives \eqref{eq:ub-Hp}.
 \end{proof}
 
 \begin{lemma}\label{lem:ub-diag}
@@ -312,18 +342,15 @@ Using $\Lambda>1.139$, $\Omega/\Lambda>0.503$, $\log(1+t)\ge2t/(2+t)$ for $t\ge0
 \[
 \frac{2\gamma d_0}{1.139}+\Bigl(\frac12+d_0-0.57\Bigr)\Bigl(\frac{r^2}{r+0.43u}-0.503\Bigr)-0.86\,(0.503-r)-\frac{4ur(0.43)^2}{0.86u+r}<0 .
 \]
-Moreover $F(0)<-0.0002$ and $|F'(0)|<0.00002$, so the tangent-line bound for the concave function $F$ gives \eqref{eq:ub-F}. The evaluation of these constants in rational arithmetic is described in \Cref{sec:ub-logs}.
+Moreover $F(0)<-0.0002$ and $|F'(0)|<0.00002$, so the tangent-line bound for the concave function $F$ gives \eqref{eq:ub-F}. The evaluation of these constants in rational arithmetic is described in \Cref{sec:ub-recursion}.
 
 The uniformity of \eqref{eq:ub-Hp} when $p$ varies with $y$ can be seen as follows. If a sequence of colourings exceeded $G$ in the exponent by at least $\epsilon N$, we could fix the colour case and pass to a subsequence along which $y$ converges to some $y_*$. Take a fixed density threshold slightly below $1/2-d_0y_*$. By the strictness of \eqref{eq:ub-F} and the continuity of \eqref{eq:ub-Hp}, this single fixed density bound already suffices in a neighbourhood of $y_*$, a contradiction.
 \end{proof}
+\subsection{The rational recursion and the proof of \Cref{thm:upper}}\label{sec:ub-recursion}
 
-\section{The rational recursion and the proof of \Cref{thm:upper}}\label{sec:ub-recursion}
+Throughout this subsection $p=1/2$ and $w=3/8$. We construct an initial score bound and then apply \Cref{lem:ub-interp} in $141$ successive steps. All coefficients are defined by explicit formulas from rational numbers, and every comparison below is made in exact rational arithmetic. This computation is carried out by the program \texttt{verify\_upper\_bound.py}, which accompanies this paper, uses only the Python standard library, and prints the final coefficients $A$, $b$, $C$ and the exponent $(A+b+C)/(1+w)$.
 
-Throughout this section $p=1/2$ and $w=3/8$. We construct an initial score bound and then apply \Cref{lem:ub-interp} in $141$ successive steps. All coefficients are defined by explicit formulas from rational numbers, and every comparison below is made in exact rational arithmetic. This computation is carried out by the program \texttt{verify\_upper\_bound.py}, which accompanies this paper, uses only the Python standard library, and prints the final coefficients $A$, $b$, $C$ and the exponent $(A+b+C)/(1+w)$.
-
-\subsection{Rational upper bounds for logarithms}\label{sec:ub-logs}
-
-Write $\lfloor t\rfloor_*$ and $\lceil t\rceil_*$ for rounding down and up to an integer multiple of $10^{-15}$. Let
+We first replace logarithms by rational upper bounds. Write $\lfloor t\rfloor_*$ and $\lceil t\rceil_*$ for rounding down and up to an integer multiple of $10^{-15}$. Let
 \[
 \mathcal L(t)=\Bigl\lfloor2\sum_{j=0}^{39}\frac{u^{2j+1}}{2j+1}\Bigr\rfloor_*+2\cdot10^{-15},\qquad u=\frac{t-1}{t+1}.
 \]
@@ -331,9 +358,7 @@ Each time $\mathcal L$ is used, the computation checks $|u|\le3/5$. The tail of 
 
 The constants $F(0)$, $F'(0)$, $\Lambda$ and $\Omega/\Lambda$ in the proof of \Cref{lem:ub-diag} are evaluated in the same way. Substituting $\mathcal L$ for the logarithms in $\log2$, $\log(1/s)$, $\log(1/(1-s))$, $D_{1/2}$ and $\partial_pD_{1/2}$ gives $\Lambda>1.13901$, $\Omega/\Lambda>0.50301$, $F(0)<-0.000201$ and $|F'(0)|<0.000019$. Since $\Lambda>1$ and every logarithm involved has absolute value less than $2$, this substitution changes each of the four expressions by less than $10^{-12}$.
 
-\subsection{The initial score bound}
-
-Let $s=0.345$ and
+Next we construct the initial score bound. Let $s=0.345$ and
 \[
 r=\frac{s}{(a-\mathcal L(2))/w-\mathcal L(1/(1-s))+s},\qquad A=a,\qquad b=B,
 \]
@@ -342,9 +367,7 @@ C=\Bigl\lceil\mathcal D_{1/2}(r)+w\bigl(\mathcal L(1/s)-(1-s)(1-r)\bigr)\Bigr\rc
 \]
 By the first case of \Cref{lem:ub-scalar} and by \Cref{lem:ub-initial}, $Ak+b\ell+Ct$ is a score bound.
 
-\subsection{The interpolation steps}
-
-For $j=350,351,\dots,490$ in turn, let $x=j/1000$. Each step uses the score bound of the previous step as $T_0$ in \Cref{lem:ub-interp}. To provide the function $H$ of \Cref{lem:ub-interp}, put
+The interpolation steps are as follows. For $j=350,351,\dots,490$ in turn, let $x=j/1000$. Each step uses the score bound of the previous step as $T_0$ in \Cref{lem:ub-interp}. To provide the function $H$ of \Cref{lem:ub-interp}, put
 \[
 \bar p=1-x,\qquad s_x=0.38+0.48(\bar p-1/2),\qquad r_x=0.365+0.95(\bar p-1/2),
 \]
@@ -354,7 +377,7 @@ v_x=\frac{a-\mathcal L(1/\bar p)}{\mathcal L(1/(1-s_x))+s_x(1-r_x)/r_x},\qquad c
 \[
 \xi_x=\Bigl\lceil\frac{a}{1+v_x}\Bigr\rceil_*,\qquad \theta_x=\Bigl\lceil\frac{B+c_x}{1+v_x}\Bigr\rceil_* .
 \]
-Since the logarithms are replaced by upper bounds, \eqref{eq:ub-scalar} still holds for the weight $v_x$, the red loss $a$ and the blue loss $c_x$, and the computation gives $v_x>0$ and $c_x>0$. As in the proof of \Cref{lem:ub-Hp}, $H(k,t)=\xi_xk+\theta_xt$ is an exponent bound at density $\bar p$. Put
+Since the logarithms are replaced by upper bounds, \eqref{eq:ub-scalar} still holds for the weight $v_x$, $A=a$ and $C=c_x$, and the computation gives $v_x>0$ and $c_x>0$. As in the proof of \Cref{lem:ub-Hp}, $H(k,t)=\xi_xk+\theta_xt$ is an exponent bound at density $\bar p$. Put
 \[
 K_*=\gamma+w\xi_x,\quad T_*=w\theta_x,\quad h_x=\frac{1-x}{x},\quad P_*=\mathcal L(2)+w\,\mathcal L\Bigl(\frac1{1-x}\Bigr),\quad z=h_x(A-P_*),
 \]
@@ -372,17 +395,21 @@ After the last step,
 A=\frac{25108422048479}{25000000000000},\qquad b=\frac{214706302779167}{500000000000000},\qquad C=\frac{132821058206651}{500000000000000}.
 \]
 
-\subsection{Proof of \Cref{thm:upper}}
+We can now prove the upper bound.
 
-On the diagonal we may always call red the colour with at least half of the edges. By \Cref{lem:ub-density} with $p=1/2$ and $w=3/8$, every red/blue colouring of a complete graph on a vertex set $V$ without a monochromatic $K_n$ satisfies
+\upperThm*
+
+\begin{proof}
+Consider a red/blue colouring of a complete graph on a vertex set $V$ without a monochromatic $K_k$. Exchanging the colours if necessary, we may assume that at least half of the edges are red. By \Cref{lem:ub-density}, applied with $p=1/2$, $w=3/8$, $N=k$ and the final score bound $Ak+b\ell+Ct$,
 \[
-\log|V|\le\frac{A+b+C}{1+w}\,n+o(n)=\frac{424847900977699}{343750000000000}\,n+o(n)=c_*n+o(n).
+\log|V|\le\frac{A+b+C}{1+w}\,k+o(k)=\frac{424847900977699}{343750000000000}\,k+o(k)=c_*k+o(k).
 \]
-Taking $|V|=R(n,n)-1$ gives $\limsup_{n\to\infty}R(n,n)^{1/n}\le e^{c_*}$, and $c_*<1.235922<\log3.44156$. \qed
+Taking $|V|=R(k,k)-1$ gives $\limsup_{k\to\infty}R(k,k)^{1/k}\le e^{c_*}$. Since $c_*<1.235922<\log3.44156$, also $R(k,k)\le3.44156^k$ for all sufficiently large $k$.
+\end{proof}
 
-\section{Notation and counting estimates}\label{sec:prelim}
+\section{The lower bound}\label{sec:lower}
 
-In Sections~\ref{sec:prelim}--\ref{sec:proof}, $\eps>0$ is fixed and $k\to\infty$; asymptotic notation refers to this limit, and $O_\eps(\cdot)$ indicates that the implied constant may depend on $\eps$. All logarithms are natural. We set
+In this section we prove \Cref{thm:lower}. Throughout, $\eps>0$ is fixed and $k\to\infty$; asymptotic notation refers to this limit, and $O_\eps(\cdot)$ indicates that the implied constant may depend on $\eps$. We set
 \begin{equation}\label{eq:params}
 b:=\tfrac12\ln k+\tfrac12\ln(2\pi)-3-\eps,\qquad
 N:=\Bigl\lfloor\frac{\sqrt2}{e}\,2^{k/2}(k+b)\Bigr\rfloor,
@@ -390,12 +417,16 @@ N:=\Bigl\lfloor\frac{\sqrt2}{e}\,2^{k/2}(k+b)\Bigr\rfloor,
 \begin{equation}\label{eq:params2}
 m:=\binom k2,\qquad d:=\binom{N-2}{k-2},\qquad \nu:=d\,2^{-m}.
 \end{equation}
-Since $N+1$ exceeds the right-hand side of \eqref{eq:main}, \Cref{thm:lower} follows once we exhibit a red/blue colouring of the edges of $K_N$ without a monochromatic $K_k$. Note that $N=\Theta(k2^{k/2})$, so $k^2/N=o(1)$, while $m=\Theta(k^2)$ and $\ln m=\Theta(\ln k)$.
+Since $N+1$ exceeds the right-hand side of the bound in \Cref{thm:lower}, the theorem follows once we exhibit a red/blue colouring of the edges of $K_N$ without a monochromatic $K_k$. Note that $N=\Theta(k2^{k/2})$, so $k^2/N=o(1)$, while $m=\Theta(k^2)$ and $\ln m=\Theta(\ln k)$.
 
 We call the edges of $K_N$ \emph{variables}. For a $k$-subset $X$ of the vertex set of $K_N$, the \emph{clique} $F_X:=\binom X2$ is the set of the $m$ variables inside $X$, and $\K$ denotes the set of all cliques. Every variable lies in exactly $d$ cliques, and two cliques $F_X,F_Y$ share exactly $\binom{|X\cap Y|}{2}$ variables. For a fixed $k$-set $X$ and $0\le j\le k$, the number of $k$-sets $Y$ with $|X\cap Y|=j$ is
 \[
 d_j:=\binom kj\binom{N-k}{k-j}.
 \]
+
+\subsection{Counting estimates}\label{sec:counting}
+
+We first determine the asymptotics of $\nu$ and compare the condition that we need with the conditions of earlier arguments.
 
 \begin{lemma}\label{lem:nu}
 Let $b'=b'(k)=O(\ln k)$ and $N':=\lfloor\frac{\sqrt2}{e}2^{k/2}(k+b')\rfloor$. Then
@@ -420,6 +451,8 @@ while $k^2/N'^2=(1+o(1))\,\frac{e^2}{2}\,2^{-k}$. Multiplying gives the first cl
 \begin{remark}\label{rem:compare}
 Let $b'$, $N'$ be as in \Cref{lem:nu} and $\nu':=\binom{N'-2}{k-2}2^{-m}$. Spencer's sufficient condition~\cite[Theorem~2]{Spe75} for $R(k,k)>n$ asks that $\binom k2\binom{n}{k-2}2^{1-\binom k2}$ be smaller than an absolute constant. Since $\binom{N'}{k-2}=(1+o(1))\binom{N'-2}{k-2}$, for $n=N'$ this condition reads $m\nu'=O(1)$, and by \Cref{lem:nu} it allows $b'=-\frac32\ln k+O(1)$. Radhakrishnan and Srinivasan~\cite[Section~4]{RS00} proved that, for large $n$, every $n$-uniform hypergraph in which every edge meets at most $0.17\sqrt{n/\ln n}\;2^n$ edges is $2$-colourable. In the clique hypergraph on $K_{N'}$, the number $D$ of cliques meeting a given clique satisfies $m\binom{N'-k}{k-2}\le D\le m\binom{N'-2}{k-2}$; the lower bound counts the cliques sharing exactly two vertices with the given one, and the upper bound counts by a shared variable. As $k^2/N'=o(1)$, we get $D=(1+o(1))\,m\binom{N'-2}{k-2}$. The condition $D\le0.17\sqrt{m/\ln m}\,2^m$ thus becomes $\nu'\le(0.17+o(1))/\sqrt{m\ln m}$, which by \Cref{lem:nu} allows $b'=-\frac12\ln k-\frac12\ln\ln k+O(1)$. The argument below works directly at the positive limit of $\nu$ given by \Cref{lem:nu}.
 \end{remark}
+
+The next two estimates control pairs of cliques sharing two or more variables and the cliques through two given variables.
 
 \begin{lemma}\label{lem:S}
 \[
@@ -456,31 +489,7 @@ For any two distinct variables $u\ne v$,
 Two distinct edges of $K_N$ span at least three vertices, all of which must lie in the $k$-set of the clique.
 \end{proof}
 
-We use the general form of the local lemma.
-
-\begin{lemma}[Local lemma~\cite{EL75,Spe77}]\label{lem:LLL}
-Let $A_1,\dots,A_n$ be events and let $G$ be a graph on $\{1,\dots,n\}$ such that each $A_i$ is mutually independent of the family $\{A_j:\ j\ne i,\ ij\notin E(G)\}$. If there are reals $x_1,\dots,x_n\in[0,1)$ with $\Prob(A_i)\le x_i\prod_{j:\,ij\in E(G)}(1-x_j)$ for every $i$, then $\Prob\bigl(\bigcap_i\overline{A_i}\bigr)\ge\prod_i(1-x_i)>0$.
-\end{lemma}
-
-\begin{corollary}\label{cor:LLL}
-Let $(Y_v)_{v\in\mathcal V}$ be independent random variables indexed by a finite set $\mathcal V$, and let $\A$ be a finite family of events, each $A\in\A$ being determined by $(Y_v)_{v\in V(A)}$ for a nonempty set $V(A)\subseteq\mathcal V$. If $z>1$ and
-\begin{equation}\label{eq:LLLcond}
-\max_{v\in\mathcal V}\ \sum_{A\in\A:\ v\in V(A)}\Prob(A)\,z^{|V(A)|}\ \le\ 1-z^{-1},
-\end{equation}
-then with positive probability none of the events in $\A$ occurs.
-\end{corollary}
-
-\begin{proof}
-For $A\in\A$ put $y_A:=\Prob(A)\,z^{|V(A)|}$; by \eqref{eq:LLLcond}, $y_A\le1-z^{-1}<1$. Let $G$ be the graph on $\A$ in which $A\sim B$ if $A\ne B$ and $V(A)\cap V(B)\ne\emptyset$. As the $Y_v$ are independent, each $A$ is mutually independent of the events not adjacent to it. For each $v\in\mathcal V$, using $\prod_i(1-y_i)\ge1-\sum_iy_i$ for $y_i\in[0,1]$,
-\[
-\prod_{B:\ v\in V(B)}(1-y_B)\ \ge\ 1-\sum_{B:\ v\in V(B)}y_B\ \ge\ z^{-1}.
-\]
-Every neighbour $B$ of $A$ satisfies $v\in V(B)$ for some $v\in V(A)$. Taking the product of the last inequality over $v\in V(A)$ and discarding factors, all of which lie in $(0,1]$, yields $\prod_{B\sim A}(1-y_B)\ge z^{-|V(A)|}$. Hence $\Prob(A)=y_A\,z^{-|V(A)|}\le y_A\prod_{B\sim A}(1-y_B)$, and \Cref{lem:LLL} applies with $x_A=y_A$.
-\end{proof}
-
-\section{The recolouring procedure}\label{sec:recolour}
-
-\subsection{Random input and the procedure}
+\subsection{The recolouring procedure}\label{sec:recolour}
 
 Every variable $e$ independently receives an \emph{initial colour} $\chi_0(e)\in\{\red,\blue\}$, uniformly at random, and a \emph{weight} $w(e)\in[0,1]$, uniformly at random and independent of the colours. We write $Y_e:=(\chi_0(e),w(e))$; the $Y_e$ are independent. Almost surely the weights are pairwise distinct, and we assume this from now on. We fix
 \begin{equation}\label{eq:ph}
@@ -490,9 +499,7 @@ A variable $e$ is \emph{free} if $w(e)\le p$. A clique $F$ is \emph{dangerous} i
 
 We maintain a current colouring, which is initially $\chi_0$. \emph{Flipping} a variable means changing its current colour. As long as some clique is monochromatic in the current colouring and contains a free variable that has not been flipped yet, choose such a clique $F$ (by any fixed rule) and flip the free variable of $F$ of smallest weight among those not flipped yet. Thus only free variables are flipped and each variable is flipped at most once, so the procedure stops after finitely many steps. Let $\chi_t$ be the colouring after $t$ steps and let $\chi_\tau$ be the final colouring.
 
-\subsection{Excluded configurations}
-
-We consider the following events, one for each clique, pair of cliques, or sequence of cliques as indicated.
+To analyse the procedure, we consider the following events in the initial data, one for each clique, pair of cliques, or sequence of cliques as indicated.
 \begin{enumerate}[label=\textbf{(E\arabic*)},leftmargin=*]
 \item\label{E1} A clique $F$ has at least $m/2$ free variables.
 \item\label{E2} Two distinct dangerous cliques $F\ne F'$ satisfy $|F\cap F'|\ge2$.
@@ -568,7 +575,9 @@ Finally, the variables $u_1,\dots,u_s$ are pairwise distinct. If $s=3$ and two o
 Thus $(F_1,\dots,F_s)$ is a dangerous cycle of length $3\le s\le2h-1$, so \ref{E3} occurs, a contradiction.
 \end{proof}
 
-\section{Witness trees}\label{sec:trees}
+\subsection{Witness trees}\label{sec:trees}
+
+A linear subtree of the tracing tree prescribes the initial colours of almost all variables of its cliques and the order of some of their weights. We now describe these events independently of the procedure.
 
 \begin{definition}\label{def:witness}
 A \emph{witness tree} is a linear rooted tree $T$ with $s\ge1$ nodes, carrying cliques $F_x$, in which every node $x$ has $a_x<m/2$ children. For a non-root node $x$, let $e_x$ be the unique variable in $F_x\cap F_{\mathrm{par}(x)}$, where $\mathrm{par}(x)$ is the parent of $x$. For every node $x$ let
@@ -629,10 +638,9 @@ For every variable $v$ and every $s\ge1$, the number of witness trees with $s$ n
 Since the cliques of a witness tree are distinct, a witness tree is determined by its set of cliques, its root, and its parent relation; we count these objects. Consider triples $(R,i,\phi)$, where $R$ is a rooted tree on the node set $\{1,\dots,s\}$, $i$ is a node, and $\phi$ assigns cliques to the nodes such that $v\in\phi(i)$ and $\phi(j)\cap\phi(j')\ne\emptyset$ for adjacent $j,j'$. There are at most $s\cdot s^{s-1}$ choices for $R$ (a root and a parent for every other node) and $s$ choices for $i$. Given $R$ and $i$, fix an ordering of the nodes in which every node other than $i$ comes after one of its neighbours, starting with $i$. There are $d$ choices for $\phi(i)$, and for each further node $j$ there are at most $md$ choices for $\phi(j)$: choose a variable of the clique of an earlier neighbour, then a clique containing it. Hence there are at most $s^{s+1}d(md)^{s-1}$ triples. Each witness tree $T$ with $v\in\bigcup_xF_x$ arises from at least $s!$ triples, one for each bijection between $\{1,\dots,s\}$ and the nodes of $T$ (with $i$ the image of a node whose clique contains $v$); distinct bijections give distinct $\phi$ because the cliques of $T$ are distinct. The bound follows, and $s!\ge(s/e)^s$ gives the second inequality.
 \end{proof}
 
+\subsection{Proof of \Cref{thm:lower}}\label{sec:proof}
 
-\section{Proof of \Cref{thm:lower}}\label{sec:proof}
-
-Let $\A$ be the family of all events of types \ref{E1}--\ref{E5}. It is finite, since a witness tree has distinct cliques and hence at most $|\K|$ nodes. For each event $A\in\A$, let $V(A)$ be the union of the cliques involved: $F$ for \ref{E1}, $F\cup F'$ for \ref{E2}, $F_1\cup\dots\cup F_s$ for \ref{E3}, and $\bigcup_xF_x$ for \ref{E4} and \ref{E5}. Whether a clique is dangerous depends only on the $Y_e$ with $e$ in that clique, and by \Cref{lem:Wprob} the events $W_T$ and $W_T^*$ depend only on the $Y_e$ with $e\in\bigcup_xB_x=\bigcup_xF_x$. Hence every $A\in\A$ is determined by $(Y_e)_{e\in V(A)}$.
+We apply \Cref{cor:LLL} to the excluded configurations. Let $\A$ be the family of all events of types \ref{E1}--\ref{E5}. It is finite, since a witness tree has distinct cliques and hence at most $|\K|$ nodes. For each event $A\in\A$, let $V(A)$ be the union of the cliques involved: $F$ for \ref{E1}, $F\cup F'$ for \ref{E2}, $F_1\cup\dots\cup F_s$ for \ref{E3}, and $\bigcup_xF_x$ for \ref{E4} and \ref{E5}. Whether a clique is dangerous depends only on the $Y_e$ with $e$ in that clique, and by \Cref{lem:Wprob} the events $W_T$ and $W_T^*$ depend only on the $Y_e$ with $e\in\bigcup_xB_x=\bigcup_xF_x$. Hence every $A\in\A$ is determined by $(Y_e)_{e\in V(A)}$.
 
 Let $z:=\exp(1/m^2)$, so that $1-z^{-1}=(1+o(1))\,m^{-2}$. For a variable $v$ and $1\le i\le5$, let $\Sigma_i(v)$ be the sum of $\Prob(A)\,z^{|V(A)|}$ over all events $A\in\A$ of type \textbf{(E$i$)} with $v\in V(A)$. The left-hand side of \eqref{eq:LLLcond} is $\max_v\sum_{i=1}^5\Sigma_i(v)$, and we show in \Cref{lem:sigma1,lem:sigma2,lem:sigma3,lem:sigma45} that each $\Sigma_i(v)$ is $o(m^{-2})$, uniformly in $v$. Put $q:=(1+p)/2$. By \eqref{eq:ph},
 \begin{equation}\label{eq:pbounds}
@@ -703,9 +711,17 @@ By \Cref{lem:nu}, $\rho\to e^{-\eps}$, so $\rho\le e^{-\eps/2}$ for all large $k
 \end{align*}
 \end{proof}
 
-\begin{proof}[Proof of \Cref{thm:lower}]
-By \Cref{lem:sigma1,lem:sigma2,lem:sigma3,lem:sigma45}, the left-hand side of \eqref{eq:LLLcond} is $o(m^{-2})$, which is at most $1-z^{-1}=(1+o(1))m^{-2}$ for all large $k$. By \Cref{cor:LLL}, with positive probability none of the events in $\A$ occurs. Since the weights are almost surely pairwise distinct, there is an input $(\chi_0,w)$ with pairwise distinct weights for which none of \ref{E1}--\ref{E5} occurs. By \Cref{lem:reduce}, the procedure applied to this input ends with a red/blue colouring of the edges of $K_N$ without a monochromatic $K_k$. Therefore $R(k,k)\ge N+1$, which exceeds the right-hand side of \eqref{eq:main}.
+
+We can now prove the lower bound.
+
+\lowerThm*
+
+\begin{proof}
+By \Cref{lem:sigma1,lem:sigma2,lem:sigma3,lem:sigma45}, the left-hand side of \eqref{eq:LLLcond} is $o(m^{-2})$, which is at most $1-z^{-1}=(1+o(1))m^{-2}$ for all large $k$. By \Cref{cor:LLL}, with positive probability none of the events in $\A$ occurs. Since the weights are almost surely pairwise distinct, there is an input $(\chi_0,w)$ with pairwise distinct weights for which none of \ref{E1}--\ref{E5} occurs. By \Cref{lem:reduce}, the procedure applied to this input ends with a red/blue colouring of the edges of $K_N$ without a monochromatic $K_k$. Therefore $R(k,k)\ge N+1$, which exceeds the right-hand side of the bound in \Cref{thm:lower}.
 \end{proof}
+
+\subsection*{Use of AI-assisted tools}
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
