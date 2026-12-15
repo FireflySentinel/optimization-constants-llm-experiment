@@ -6,6 +6,7 @@ Proofs and checkers for bounds on mathematical constants, one folder each.
 |---|---|---|
 | Erdős minimum overlap (1b) | C₁b ≤ 0.380854886984126670 | [proof](erdos-minimum-overlap/PROOF.md) |
 | Cap set growth constant (4a) | C₄ > 2.229710563 | [proof](cap-set-constant/PROOF.md) |
+| Behrend constant for three-term progression-free sets (4c) | C₄c < 2.505333822 | [proof](behrend-constant/PROOF.md) |
 | Real Grothendieck constant (10a) | 1.77325029862512 < K_G^ℝ < 1.77966856 | [upper](real-grothendieck-constant/PROOF.md) · [lower](real-grothendieck-constant/PROOF_lower.md) |
 | Beardwood–Halton–Hammersley constant (12a) | 0.66575 < β₂ < 0.83422 | [proof](bhh-tsp-constant/PROOF.md) |
 | Lebesgue universal covering constant (13b) | C₁₃b < 0.84408618768656634 | [proof](lebesgue-universal-cover/PROOF.md) |
