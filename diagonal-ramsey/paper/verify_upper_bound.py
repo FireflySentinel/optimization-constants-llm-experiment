@@ -1,4 +1,4 @@
-"""Exact rational check of the recursion in Section 3 of the paper
+"""Exact rational check of the recursion in Section 5 of the paper
 (upper bound for diagonal Ramsey numbers). Uses only the Python standard library.
 
 log_hi: the rational upper bound for the logarithm; div_hi: the upper bound for D_p(r);
