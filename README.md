@@ -12,6 +12,7 @@ Proofs and checkers for bounds on mathematical constants, one folder each.
 | Diagonal Ramsey numbers (17a) | lim sup R(k,k)^(1/k) < 3.4271; R(k,k) − (√2/e)·k·2^(k/2) → ∞ | [paper](diagonal-ramsey/paper/diagonal_ramsey_bounds.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25218092) |
 | Tight knot constant (22a) | C₂₂a < 8.568893 | [proof](tight-knot-constant/PROOF.md) |
 | Stanley–Wilf limit of 1324 (30a) | C₃₀ < 12.994 | [paper](stanley-wilf-1324/paper/stanley-wilf-1324-12994.pdf) · [Zenodo](https://doi.org/10.5281/zenodo.25217451) |
+| Binary Chvátal–Sankoff constant (31a) | γ₂ < 0.82196291938286845 | [proof](chvatal-sankoff-constant/PROOF.md) |
 | Square-lattice self-avoiding walk connective constant (38a) | μ > 2.632845 | [proof](saw-connective-constant/PROOF.md) |
 | Landau's constant (57b) | L ≥ 2581/5000 = 0.5162 | [proof](landau-constant/PROOF.md) |
 | Fourier Entropy-Influence constant (71a) | C₇₁ ≥ C_mon > 6.52185116767 | [proof](fourier-entropy-influence/PROOF.md) |
