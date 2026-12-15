@@ -129,8 +129,7 @@ The original certificate gives, for the value of (6) with $b$ replaced by $w$, t
 
 $$
  P_{\rm cert}=\frac{71707670591217509}{S}
-   +f\frac{385991980983321}{S}
- >1.00042271165502.
+   +f\frac{385991980983321}{S}>1.00042271165502.
 $$
 
 The additional mass of the original family from (10) exceeds $0.00007287347451$. Together with the corresponding upper-end computation,
@@ -302,7 +301,7 @@ $$
  \tag{22}
 $$
 
-Similarly, for the right pieces of width $j\le6$ in (7), let $q'_j=\sum_{i=18-j}^{17}V_i^+$. For fixed $j$, attaching $F_j$ next to $F_{17-j}$ can be read back uniquely at the designated cut. Using (18) once for each $j$ separately,
+Similarly, for the right pieces of width $j\le6$ in (7), let $`q'_j=\sum_{i=18-j}^{17}V_i^+`$. For fixed $j$, attaching $F_j$ next to $F_{17-j}$ can be read back uniquely at the designated cut. Using (18) once for each $j$ separately,
 
 $$
  M_E=\sum_{j=1}^6\left(\frac{\mathcal E_{17}}{10\log t}+
@@ -347,7 +346,7 @@ $$
  =\mathbf1_{\operatorname{col}(u)=j}+z\sum_{w\sim u,\ w\ne v}g_{uw}.
 $$
 
-By induction, the weight of non-reversing walks truncated at any number of steps is bounded by this supersolution. Adding the weight of the starting point, take $B=z(1-z^2)(M^{-1})_{1d}$ and $A=z(1-z^2)(M^{-1})_{11}$. With $D_i$ the leading principal minors and $D_0=1$, these two entries of the inverse are $z^{d-1}/D_d$ and $D_{d-1}/D_d$.
+By induction, the weight of non-reversing walks truncated at any number of steps is bounded by this supersolution. Adding the weight of the starting point, take $`B=z(1-z^2)(M^{-1})_{1d}`$ and $`A=z(1-z^2)(M^{-1})_{11}`$. With $D_i$ the leading principal minors and $D_0=1$, these two entries of the inverse are $z^{d-1}/D_d$ and $D_{d-1}/D_d$.
 
 ### 6.3 Single paths of width 4 to 10
 
