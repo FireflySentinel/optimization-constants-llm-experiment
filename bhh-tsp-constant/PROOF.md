@@ -241,8 +241,8 @@ The last step uses $\sin(\theta/2)\le\sqrt t$ and $\theta+\sin\theta=4\int_0^{\t
 $$
  \mathbb E_G\delta_G
  =\int_0^{1/5}\mathbb P_G(\max_i n_i\le2-t)\,dt
- \ge\int_0^{1/5}\left(1-\frac{52}{3\pi}t^{3/2}\right)dt
- >0.16 . \tag{14}
+ \ge\int_0^{1/5}\left(1-\frac{52}{3\pi}t^{3/2}\right)dt >
+ 0.16 . \tag{14}
 $$
 
 ## 4　Integrating the exit cost
@@ -324,8 +324,8 @@ From (13) and $\lambda>0.45999$ we get $I_2>0.00012884$ and $I_3>0.00010007$. Al
 $$
  0.16J_{r_1}(\sqrt{21})>
  \frac{0.16\cdot15\lambda}{4\cdot21^{7/2}}
- \left[0.92+0.81\cdot\frac74\left(1-\frac{C_0}{21}\right)\right]
- >0.00001157 .
+ \left[0.92+0.81\cdot\frac74\left(1-\frac{C_0}{21}\right)\right] >
+ 0.00001157 .
 $$
 
 These elementary numerical bounds can be checked term by term using $3.14159<\pi<3.14160$, $\sqrt2<1.4143$, $\sqrt{1/5}<0.448$, $\sqrt{21}<4.583$ and the parameter ranges of Section 1. Combining (3) and (16),

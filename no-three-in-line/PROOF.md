@@ -59,6 +59,7 @@ $$
 $$
 
 Therefore
+
 $$
 \sum_i m_i= n\left[
 \lambda\left(\frac{1445069063}{921600000}-\frac{28A}{U}\right)
@@ -435,11 +436,13 @@ The geometric and fractional computations of the program use only integers. Roun
 * All six levels have $d\le512,\ N\le16384$. Checked directly from the input, the four times of each original cell differ by at most $150000$. Every cell that enters the treatment of partial cells has a time interval meeting the time interval of the receiving triangle, so any two times involved differ by at most $300000$. The right-hand side of a half-plane has absolute value at most $d(300000+2k\cdot150000)<2^{34}$, and at most $d(300000+2k)<2^{28}$ when $|a|=|b|=1$. Coordinates, indices and grid products formed in ordinary 32-bit integers stay in range, and the time interpolation is promoted to 64 bits before multiplication.
 * At lines 131 to 174, in the general case $|A|<2^{32}$, $|B|<2^{18}$ and $2j+1<2^{15}$; the tangent numerator, including $R$ and $u$, is below $2^{34+17+49}=2^{100}$, and the cross products and the squared denominator also fit in signed 128 bits. For the general fractions converted back to 64 bits the program checks that the absolute value is below $2^{56}$. If $AB=0$, the direct numerator is below $2^{34+17}$. If $|a|=|b|=1$, the secant numerator is below $2^{28+14+14+3}=2^{59}$. The tangent numerator without $u$ has absolute value at most $2^{48}$; the direct 64-bit multiplication is used only for $|u|\le12000$, and since the denominators are positive at both ends, $|2A+B(2j+1)|\ge3$. So every returned value has absolute value below $2^{59}$, and the twelve summands at the six endpoints total less than $2^{63}$.
 * A cell arrives entirely early when the largest time at its vertices is at most a given threshold. The function $\mathrm{check\_input}$ of the program adds the cells with the same largest time together, updates the four corner coefficients, and verifies $\sum|C_{xy}|<300000000$ for every possible threshold. Reflecting or exchanging the coordinates only permutes the coefficients or changes their signs. Each corner occurs at most once in the difference sum at an endpoint and at most once in the endpoint correction, and its affine quantity has absolute value at most $2kdN$. For each triangle of a partial cell, after the width bound of line 229, each endpoint value before multiplication by the height integer is at most $3d(2N-1)R$. So the endpoint accumulators, including intermediate corrections, have absolute value at most
+
 $$
 2R\cdot300000000\cdot 2kdN
 +2\cdot1445069063\cdot3d(2N-1)R
 \le8894628937416400896<2^{63}.
 $$
+
 * Line 274 multiplies by 10 only when the value is at most $8\cdot10^{17}$. The numbers squared at line 278 are at most $16Q$, and a single fractional accumulation is below $2^{63}$ before the cap. The acceptance test is carried out in 128 bits. The timing and the unsigned digest play no part in the acceptance test.
 
 Hence the six replayed maxima can be read as the rational inequalities above, and the continuous enclosure lemma is proved.
