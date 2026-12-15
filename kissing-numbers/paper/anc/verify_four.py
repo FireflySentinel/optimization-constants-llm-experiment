@@ -1,7 +1,7 @@
 """Verify the rational strengthening of the published Wave 5 bound.
 
 The input is the first matrix of the original CL2C file. For the global
-polynomial enclosures we invoke the published verification (Section 6 of the paper).
+polynomial enclosures we invoke the published verification (Section 5 of the paper).
 Python 3.10+, curl. An optional argument names a local CL2C file.
 """
 
