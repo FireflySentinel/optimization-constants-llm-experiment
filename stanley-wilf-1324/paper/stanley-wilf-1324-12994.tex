@@ -10,7 +10,6 @@
 \usepackage{cite}
 \usepackage{url}
 \usepackage{booktabs}
-\usepackage{listings}
 \usepackage[nameinlink,noabbrev]{cleveref}
 \usepackage{enumitem}
 \usepackage{thm-restate}
@@ -32,7 +31,6 @@
 \Crefname{definition}{Definition}{Definitions}
 \Crefname{remark}{Remark}{Remarks}
 \Crefname{section}{Section}{Sections}
-\Crefname{appendix}{Appendix}{Appendices}
 \Crefname{table}{Table}{Tables}
 
 \numberwithin{equation}{section}
@@ -45,8 +43,6 @@
 \newcommand{\epos}{\varepsilon_{\mathrm{pos}}}
 \newcommand{\eval}{\varepsilon_{\mathrm{val}}}
 
-\lstset{language=Python,basicstyle=\ttfamily\footnotesize,columns=fullflexible,keepspaces=true,breaklines=true,showstringspaces=false,upquote=true}
-
 \title{An upper bound of $12.994$ for the growth rate\\ of $1324$-avoiding permutations}
 \author{Alex Gu\thanks{%
 University of Chicago,
@@ -58,32 +54,48 @@ Email: \texttt{phoenix1203@uchicago.edu}.}
 \maketitle
 
 \begin{abstract}
-Let $S_n$ be the number of permutations of length $n$ that avoid the pattern $1324$. We prove that the Stanley--Wilf limit $\lim_{n\to\infty}S_n^{1/n}$ is less than $12.994$. The previous upper bounds were $13.167248$, due to Brignall, and $13.080539616$, the smallest upper bound recorded in the table of optimization constants of Tao and collaborators. A greedy colouring splits every $1324$-avoider into a $213$-avoiding blue part and a $132$-avoiding red part, with no red point to the northeast of a blue point. The position order and the value order of the permutation are then two projections of the same pair of one-coloured permutations, so $S_n$ is at most the sum, over such pairs, of the product of the numbers of admissible interleavings in the two projections. Hölder's inequality splits this sum into two first moments, which keep all constraints of the domino and are both equal to Brignall's weighted domino count, and a weighted sixth moment of the number of admissible shuffles of a pair of binary words, in which a few pairs of words may have many shuffles. We bound the sixth moment by a potential on the blue word, built from two polynomials of degree $11$ and two binary sextic forms. All inequalities are verified by a short program in exact rational arithmetic.
+Let $S_n$ be the number of permutations of length $n$ that avoid the pattern $1324$. We prove that the Stanley--Wilf limit $\lim_{n\to\infty}S_n^{1/n}$ is less than $12.994$, improving the upper bound $13.167248$ of Brignall and the smallest upper bound $13.080539616$ previously recorded in the table of optimization constants of Tao and collaborators. Every $1324$-avoiding permutation splits into a $213$-avoiding part and a $132$-avoiding part, and it is determined by these two parts together with the interleavings of their points in the order of positions and in the order of values. Using Hölder's inequality, we bound $S_n$ in terms of a weighted count of dominoes, whose growth rate was determined by Brignall, and a weighted sixth moment of the number of restricted shuffles of pairs of binary words. We bound the sixth moment by means of an explicit potential function. The inequalities which the potential has to satisfy reduce to the positivity of the coefficients of finitely many polynomials, and we check them in exact rational arithmetic.
 \end{abstract}
 
 \section{Introduction}
 
-A permutation $\pi$ of $[n]=\{1,\dots,n\}$ \emph{contains} the pattern $1324$ if there are indices $i<j<k<l$ with $\pi(i)<\pi(k)<\pi(j)<\pi(l)$, and \emph{avoids} it otherwise. Let $\Av_n(1324)$ be the set of $1324$-avoiding permutations of $[n]$ and $S_n=|\Av_n(1324)|$. The Stanley--Wilf limit
+A permutation $\pi$ of $[n]=\{1,\dots,n\}$ \emph{contains} the pattern $1324$ if there are indices $i<j<k<l$ with $\pi(i)<\pi(k)<\pi(j)<\pi(l)$, and \emph{avoids} it otherwise. Let $\Av_n(1324)$ be the set of $1324$-avoiding permutations of $[n]$ and $S_n=|\Av_n(1324)|$. Since $S_{m+n}\ge S_mS_n$ for all $m,n\ge1$ (\Cref{lem:fekete}), the Stanley--Wilf limit
 \[
 C=\lim_{n\to\infty}S_n^{1/n}
 \]
-exists, and it is the constant $C_{30}$ of the table of optimization constants~\cite{Tao26}. Its exact value is unknown. Brignall~\cite{Bri26} proved $C\le 13.167248$, and the smallest upper bound recorded in~\cite{Tao26} before this work was $13.080539616$. We prove:
+exists. It is the constant $C_{30}$ of the table of optimization constants~\cite{Tao26}, and its exact value is unknown. Brignall~\cite{Bri26} proved $C\le 13.167248$, and the smallest upper bound recorded in~\cite{Tao26} before this work was $13.080539616$. We prove:
 
-\begin{theorem}\label{thm:main}
+\begin{restatable}{theorem}{mainThm}\label{thm:main}
 The Stanley--Wilf limit of $1324$ satisfies
 \[
 C\le\left[\left(\frac{59514}{10000}\right)^{10}\left(\frac{59341}{25000}\right)^{12}\right]^{1/11}=12.9939949508\ldots .
 \]
 In particular, $C<12.994$.
-\end{theorem}
+\end{restatable}
 
-We now describe the proof. It regards the position order and the value order of a $1324$-avoider as two projections of the same pair of one-coloured permutations. A greedy colouring splits every $1324$-avoider into a $213$-avoiding blue part $\sigma$ and a $132$-avoiding red part $\tau$, and the colours read in position order give an admissible interleaving for $(\sigma,\tau)$, while the colours read in value order give one for $(\sigma^{-1},\tau^{-1})$. Hence $S_n\le\sum FG$, where $F$ and $G$ are the numbers of admissible interleavings in the two projections. We apply Hölder's inequality to the product $FG$. The two first moments keep all constraints of the domino, and both are Brignall's weighted domino count~\cite{Bri26}, whose growth rate is known exactly. The remaining factor is a weighted sixth moment of the number $s(u,v)$ of admissible shuffles of a pair of binary words; the high moment allows a few pairs of words to have many shuffles. We bound this sixth moment first by fixing the blue word and taking an $\ell^6$ norm over the red word, and then by a potential on the blue word. The potential is given by two polynomials of degree $11$ and two binary sextic forms, and all the required inequalities reduce to the positivity of finitely many rational coefficients.
+We now describe the proof. Colouring the points of a $1324$-avoider greedily from left to right, we split them into a $213$-avoiding set of blue points and a $132$-avoiding set of red points such that no red point lies northeast of a blue point (\Cref{lem:colouring}). Let $\sigma$ and $\tau$ be the permutations formed by the blue and by the red points. Moving all blue points above all red points, without changing the positions or the relative order of the values within each colour, produces a \emph{domino}, that is, a $1324$-avoiding permutation divided by a horizontal line into a $213$-avoiding upper cell and a $132$-avoiding lower cell. The same holds after the roles of positions and values are exchanged (\Cref{lem:projections}). Since the permutation is determined by $\sigma$, $\tau$ and the sets of positions and of values of its blue points, it follows that
+\[
+S_n\le\sum_{\sigma,\tau}F(\sigma,\tau)\,F(\sigma^{-1},\tau^{-1}),
+\]
+where $F(\sigma,\tau)$ is the number of dominoes with upper cell $\sigma$ and lower cell $\tau$ (\Cref{cor:product}).
 
-The paper is organized as follows. \Cref{sec:prelim} contains the notation for dominoes and the theorem of Brignall on the weighted domino count which we use. In \Cref{sec:projections} we define the colouring and show that the two projections give admissible interleavings (\Cref{lem:projections}). In \Cref{sec:holder} we apply Hölder's inequality (\Cref{prop:holder}), identify the first moments with Brignall's count, and deduce \Cref{thm:main} from a bound on the sixth moment (\Cref{prop:Tn}). \Cref{prop:Tn} is proved in \Cref{sec:fixed,sec:blue,sec:certificate}: \Cref{sec:fixed} treats a fixed blue word, \Cref{sec:blue} constructs the potential on the blue words from two functions and two sextic forms, and \Cref{sec:certificate} gives these explicitly. The inequalities of \Cref{sec:certificate} are checked in exact rational arithmetic by the program in \Cref{app:program}.
+We apply Hölder's inequality with the exponents $11/5$, $11/5$ and $11$ to this sum (\Cref{prop:holder}). The first two factors are both equal to a weighted count of dominoes whose growth rate was determined by Brignall~\cite{Bri26} (\Cref{thm:brignall}); for our choice of the weights it is less than $5.9514$ (\Cref{cor:Dn}). The third factor is a weighted sixth moment $T_n$ of the number $s(u,v)$ of shuffles of two binary words $u$ and $v$ in which no letter $1$ of $v$ immediately follows a letter $1$ of $u$. Here $u$ records which blue points have a blue point to their northeast, and $v$ records which red points have a red point to their southwest (\Cref{lem:shuffle}).
+
+The main step is the bound $\limsup_{n\to\infty}T_n^{1/n}\le K^6$ with $K=59341/25000$ (\Cref{prop:Tn}). For a fixed word $u$, Minkowski's inequality bounds the $\ell^6$ norm of $s(u,\cdot)$ over the words of a given length by a recursion in that length (\Cref{lem:recursion}), and this recursion is closed by a potential on the words $u$ (\Cref{lem:potential}). We construct the potential letter by letter from two functions $p_0,p_1$ of one real variable, and we control the sum over $u$ by a second potential given by two binary sextic forms (\Cref{prop:blue}). The functions $p_0,p_1$ are defined by two polynomials of degree $11$, and all the inequalities required in \Cref{prop:blue} reduce to the positivity of the coefficients of four polynomials of degree $66$ and to a few comparisons of rational numbers (\Cref{lem:certificate}).
+
+The paper is organized as follows. \Cref{sec:prelim} contains the notation, the supermultiplicativity of $S_n$, the definition of dominoes, and the theorem of Brignall which we use. In \Cref{sec:projections} we define the colouring and prove \Cref{cor:product}. In \Cref{sec:holder} we apply Hölder's inequality, identify the first two factors with Brignall's count, and deduce \Cref{thm:main} from \Cref{prop:Tn}. \Cref{prop:Tn} is proved in \Cref{sec:fixed,sec:blue,sec:certificate}: \Cref{sec:fixed} bounds the sum over $v$ for a fixed word $u$, \Cref{sec:blue} reduces \Cref{prop:Tn} to inequalities for two functions and two sextic forms, and \Cref{sec:certificate} gives these explicitly and verifies the inequalities.
 
 \section{Preliminaries}\label{sec:prelim}
 
 The points of a permutation $\pi$ are the pairs $(i,\pi(i))$ in the plane. A point $q$ lies \emph{northeast} of a point $p$ if $q$ is to the right of and above $p$, and \emph{southwest} of $p$ if $p$ is northeast of $q$. A set of points contains a pattern if the permutation obtained by standardizing it does. Words are read from left to right; for a word $u=u_1\cdots u_a$ and $0\le k\le a$ we write $u_{>k}=u_{k+1}\cdots u_a$, so $u_{>0}=u$ and $u_{>a}$ is the empty word $\varnothing$.
+
+\begin{lemma}\label{lem:fekete}
+For all $m,n\ge1$ we have $S_{m+n}\ge S_mS_n$. Consequently, $\lim_{n\to\infty}S_n^{1/n}$ exists in $[1,\infty]$ and equals $\sup_{n\ge1}S_n^{1/n}$.
+\end{lemma}
+
+\begin{proof}
+Place a $1324$-avoider of length $m$ to the left of and above a $1324$-avoider of length $n$. The resulting permutation of length $m+n$ avoids $1324$: an occurrence of $1324$ cannot lie inside one of the two parts, and an occurrence meeting both parts would have its first point in the left part and its last point in the right part, so its first entry would exceed its last, whereas in $1324$ the first entry is the smaller. Different pairs of avoiders give different permutations, so $S_{m+n}\ge S_mS_n$. Hence $\log S_n$ is superadditive, and the claim follows from Fekete's lemma.
+\end{proof}
 
 \subsection{Dominoes}\label{sec:dominoes}
 
@@ -107,7 +119,7 @@ has exactly one positive root $u_*$, and $\limsup_{n\to\infty}d_n(x,y)^{1/n}=2+1
 
 In~\cite{Bri26} the growth rate is given as $1/\rho$, where $\rho$ is the unique zero in $(0,\tfrac12)$ of a cubic $\Phi(z;x,y)$, and the proof shows that $(1+2u)^3\,\Phi\bigl(u/(1+2u);x,y\bigr)=\Theta(u)$ has exactly one positive root; thus $\rho=u_*/(1+2u_*)$ and $1/\rho=2+1/u_*$.
 
-\section{Two projections}\label{sec:projections}
+\section{A colouring of $1324$-avoiding permutations}\label{sec:projections}
 
 \subsection{A greedy colouring}\label{sec:colouring}
 
@@ -128,7 +140,7 @@ The colouring has the following properties.
 (c) Suppose that three blue points $b,c,d$, in this order from left to right, have values $c<b<d$. No point to the left of $b$ has value smaller than $c$, since it would form a $1324$ with $b,c,d$. Let $e$ be the leftmost blue point with value at most $c$. Then $e$ lies to the right of $b$, and $e$ is $c$ or lies to the left of $c$. No blue point to the left of $e$ has a smaller value, so $e$ was coloured blue because colouring it red would have created a red $132$: there are red points $f,g$ to the left of $e$, in this order, with $f<e<g$. Since $f<c$, the point $f$ lies to the right of $b$, and hence so does $g$. As $g$ is red and to the right of the blue point $b$, (b) gives $g<b$. Now $f,g,e,d$ occur in this order from left to right and $f<e<g<b<d$, so they form a $1324$, a contradiction.
 \end{proof}
 
-\subsection{The two projections}\label{sec:twoproj}
+\subsection{Interleavings in the order of positions and of values}\label{sec:twoproj}
 
 For $\pi\in\Av_n(1324)$ coloured as in \Cref{lem:colouring}, let $\sigma$ and $\tau$ be the standardizations of the blue and of the red points, let $\epos(\pi)$ be the word of colours read in increasing order of position, and let $\eval(\pi)$ be the word of colours read in increasing order of value.
 
@@ -167,10 +179,10 @@ The map $(\sigma,\tau)\mapsto(X(\sigma,\tau),Y(\sigma,\tau))$ is injective.
 \end{lemma}
 
 \begin{proof}
-The red points labelled $0$ are the left-to-right minima of $\tau$. The red word of $X$ gives their positions and the red word of $Y$ gives their values. Left-to-right minima decrease from left to right, so the $k$-th leftmost of them has the $k$-th largest of these values. The remaining positions are filled from left to right, and each receives the smallest unused value that exceeds the value of the last left-to-right minimum to its left: if it received a larger value, then a smaller unused value above that minimum would appear later, and the three points would form a $132$. Hence $\tau$ is determined. Rotating by $180^\circ$, which reverses both the order of positions and the order of values, maps $\Av(213)$ to $\Av(132)$ and the blue points with a blue point to their northeast to the points with a point to their southwest, so $\sigma$ is determined in the same way.
+The red points labelled $0$ are the left-to-right minima of $\tau$. The second word of $X$ gives their positions and the second word of $Y$ gives their values. Left-to-right minima decrease from left to right, so the $k$-th leftmost of them has the $k$-th largest of these values. The remaining positions are filled from left to right, and each receives the smallest unused value that exceeds the value of the last left-to-right minimum to its left: if it received a larger value, then a smaller unused value above that minimum would appear later, and the three points would form a $132$. Hence $\tau$ is determined. Rotating by $180^\circ$, which reverses both the order of positions and the order of values, maps $\Av(213)$ to $\Av(132)$ and the blue points with a blue point to their northeast to the points with a point to their southwest, so $\sigma$ is determined in the same way.
 \end{proof}
 
-For a pair $Z=(u,v)$ of binary words, a \emph{shuffle} of $u$ and $v$ is a word obtained by interleaving the letters of $u$ and of $v$, keeping the order within each of them. Let $s(Z)=s(u,v)$ be the number of shuffles of $u$ and $v$ in which no letter $1$ of $v$ immediately follows a letter $1$ of $u$. In what follows $u$ plays the role of a blue word and $v$ of a red word.
+For a pair $Z=(u,v)$ of binary words, a \emph{shuffle} of $u$ and $v$ is a word obtained by interleaving the letters of $u$ and of $v$, keeping the order within each of them. Let $s(Z)=s(u,v)$ be the number of shuffles of $u$ and $v$ in which no letter $1$ of $v$ immediately follows a letter $1$ of $u$. In what follows, $u$ stands for a word of labels of blue points and $v$ for a word of labels of red points.
 
 \begin{lemma}\label{lem:shuffle}
 $F(\sigma,\tau)\le s(X(\sigma,\tau))$ and $G(\sigma,\tau)\le s(Y(\sigma,\tau))$.
@@ -180,7 +192,11 @@ $F(\sigma,\tau)\le s(X(\sigma,\tau))$ and $G(\sigma,\tau)\le s(Y(\sigma,\tau))$.
 Writing the label of each point in place of its colour turns an interleaving for $(\sigma,\tau)$ into a shuffle of the two words of $X(\sigma,\tau)$, and this correspondence is injective. Suppose that $\varepsilon$ is admissible but that in $\pi_\varepsilon$ a red point $\rho$ labelled $1$ immediately follows a blue point $\beta$ labelled $1$ in position order. The red point $\alpha$ southwest of $\rho$ lies to the left of $\rho$, and hence to the left of $\beta$; the blue point $\delta$ northeast of $\beta$ lies to the right of $\beta$, and hence to the right of $\rho$. Since red points lie below blue points in $\pi_\varepsilon$, we have $\alpha<\rho<\beta<\delta$, and $\alpha,\beta,\rho,\delta$ occur in this order from left to right. They form a $1324$, a contradiction. This proves the first inequality, and the second follows from it applied to $(\sigma^{-1},\tau^{-1})$, by \eqref{eq:XYswap}.
 \end{proof}
 
-\section{From the product to a sixth moment}\label{sec:holder}
+\section{Reduction to a sixth moment}\label{sec:holder}
+
+In this section we bound $S_n$ by a product of two weighted counts of dominoes and a weighted sixth moment of numbers of shuffles, and we deduce \Cref{thm:main} from a bound on the sixth moment.
+
+\subsection{Hölder's inequality}\label{sec:hoelder}
 
 Fix
 \[
@@ -213,7 +229,7 @@ S_n\le D_n^{5/11}D_n^{5/11}\Bigl(\sum_{\sigma,\tau}W(X)W(Y)\Bigr)^{1/11}.
 By \Cref{lem:injective}, distinct $(\sigma,\tau)$ give distinct pairs $(X,Y)$, and each of $X$ and $Y$ is a pair of binary words of total length $n$. Hence the last sum is at most $T_n^2$.
 \end{proof}
 
-\subsection{The first moment}\label{sec:first}
+\subsection{Comparison with Brignall's count}\label{sec:first}
 
 We now identify $D_n$ with the weighted domino count $d_n(x,y)$ of \Cref{sec:brignall}.
 
@@ -234,7 +250,7 @@ Since $\Theta(0)=-4$, the leading coefficient of $\Theta$ is positive and $u_*$ 
 \[
 \Theta\Bigl(\frac1{M-2}\Bigr)=-\frac{157917116}{23135785773279}<0,
 \]
-which is also checked in \Cref{app:program}. Hence $1/(M-2)<u_*$, that is, $2+1/u_*<M$, and the claim follows from \Cref{lem:dn} and \Cref{thm:brignall}.
+which is \Cref{lem:certificate}(e). Hence $1/(M-2)<u_*$, that is, $2+1/u_*<M$, and the claim follows from \Cref{lem:dn} and \Cref{thm:brignall}.
 Numerically, $u_*=0.2530750651\ldots$ and $2+1/u_*=5.9513967902\ldots$ at $(x,y)=(4/5,8/9)$.
 \end{proof}
 
@@ -246,19 +262,23 @@ In \Cref{sec:fixed,sec:blue,sec:certificate} we prove the following bound for th
 Let $K=59341/25000$. Then $\limsup_{n\to\infty}T_n^{1/n}\le K^6$.
 \end{proposition}
 
-\begin{proof}[Proof of \Cref{thm:main}]
+We now deduce our main result from \Cref{prop:Tn}.
+
+\mainThm*
+
+\begin{proof}
 By \Cref{prop:holder}, $S_n^{1/n}\le\bigl(D_n^{1/n}\bigr)^{10/11}\bigl(T_n^{1/n}\bigr)^{2/11}$, so \Cref{cor:Dn} and \Cref{prop:Tn} give
 \[
 \limsup_{n\to\infty}S_n^{1/n}\le M^{10/11}K^{12/11}<\frac{6497}{500}
 \]
-by \Cref{lem:certificate}(f). Finally, placing a $1324$-avoider of length $m$ to the left of and above a $1324$-avoider of length $n$ gives a $1324$-avoider of length $m+n$: an occurrence of $1324$ meeting both parts would have its first point in the left part and its last point in the right part, so its first entry would exceed its last, whereas in $1324$ the first entry is the smaller. Hence $S_{m+n}\ge S_mS_n$, so $\log S_n$ is superadditive and, by Fekete's lemma, $\lim_{n\to\infty}S_n^{1/n}$ exists and equals $\limsup_{n\to\infty}S_n^{1/n}$.
+by \Cref{lem:certificate}(f). By \Cref{lem:fekete}, the limit $C$ exists and is equal to $\limsup_{n\to\infty}S_n^{1/n}$.
 \end{proof}
 
 \begin{remark}
 With the exact value $2+1/u_*$ in place of $M$, the bound $(2+1/u_*)^{10/11}K^{12/11}$ equals $12.9939885\ldots$.
 \end{remark}
 
-\section{The sixth moment for a fixed blue word}\label{sec:fixed}
+\section{The sum over $v$ for a fixed word $u$}\label{sec:fixed}
 
 Let
 \[
@@ -268,7 +288,7 @@ For $j\in\{0,1\}$ and a binary word $v=v_1\cdots v_b$, put $v_0=j$ and
 \[
 \omega_j(v)=\prod_{1\le m\le b,\ v_m=1}w_{v_{m-1}} ,
 \]
-that is, starting from the prefix letter $j$, each letter $0$ contributes the factor $1$ and each letter $1$ contributes $w_k$, where $k$ is the letter immediately before it. We write $\omega=\omega_0$. A letter $1$ contributes $tq$ if it starts a maximal run of $1$s and $t$ otherwise, so $\omega(v)=t^{i(v)}q^{r(v)}$, with $i(v)$ and $r(v)$ the number of $1$s and of maximal runs of $1$s in $v$. Hence
+that is, each letter $0$ contributes the factor $1$ and each letter $1$ contributes $w_k$, where $k$ is the letter immediately before it (for the first letter, $k=j$). We write $\omega=\omega_0$. A letter $1$ contributes $tq$ if it starts a maximal run of $1$s and $t$ otherwise, so $\omega(v)=t^{i(v)}q^{r(v)}$, with $i(v)$ and $r(v)$ the number of $1$s and of maximal runs of $1$s in $v$. Hence
 \[
 W(u,v)=\omega(u)\,\omega(v)\,s(u,v)^6 .
 \]
@@ -316,7 +336,7 @@ N_j(u,b)^6\le K^{6b}\Bigl(A(u)^6+w_j\bigl(V_1(u)+B(u)\bigr)^6\Bigr)\le K^{6b}\bi
 \]
 \end{proof}
 
-\section{Summing over blue words}\label{sec:blue}
+\section{The sum over $u$}\label{sec:blue}
 
 Let $I=[21/50,1]$. Suppose that $p_0,p_1\colon I\to\mathbb R$ are continuous functions and that
 \[
@@ -387,7 +407,7 @@ Prepending a letter $1$ to $u=cv$ starts a new run of $1$s exactly when $c=0$; h
 so $\sum_{|u|=a}\omega(u)E(u)=O(K^{6a})$. Since $B(u)\ge0$, $E(u)\ge h_{c,0}A(v)^6$. The continuous function $K-p_0$ has a positive lower bound $\kappa$ on $I$, so $V_0(u)\le A(u)\le(K/\kappa)A(v)$. Hence $\sum_{|u|=a}\omega(u)V_0(u)^6=O(K^{6a})$, which also holds for $a=0$. Substituting into \eqref{eq:Tsplit} gives $T_n=O\bigl((n+1)K^{6n}\bigr)$.
 \end{proof}
 
-\section{The certificate}\label{sec:certificate}
+\section{Explicit functions and forms}\label{sec:certificate}
 
 For $z\ge0$ let
 \[
@@ -444,7 +464,7 @@ The following hold.
 \end{lemma}
 
 \begin{proof}
-These are finitely many comparisons of rational numbers, carried out by the program in \Cref{app:program} in exact arithmetic. For (d), $w_0=184528125/33554432$, $w_1=3125/1024$ and $K^6=178.85\ldots$.
+These are finitely many comparisons of rational numbers. We carried them out in exact arithmetic with the program \texttt{verify.py}, which accompanies this paper and uses only the Python standard library: it computes the coefficients of $L$, $R$, $\cA$, $\cB$, $U_j$ and $V_j^*$ from the entries of \Cref{tab:cert} and checks (a)--(f). For (d), $w_0=184528125/33554432$, $w_1=3125/1024$ and $K^6=178.85\ldots$.
 \end{proof}
 
 \begin{corollary}\label{cor:certificate}
@@ -463,62 +483,8 @@ at $r=R/L$. By (c) both are positive for $z\ge0$, that is, for $r\in[21/50,1)$, 
 By \Cref{cor:certificate}, the functions $p_0,p_1$ and the forms $H_0,H_1$ satisfy \eqref{eq:c1}--\eqref{eq:c3}, so the claim follows from \Cref{prop:blue}.
 \end{proof}
 
-\appendix
-
-\section{Verification program}\label{app:program}
-
-The following Python~3 program, also distributed as the file \texttt{verify.py}, uses only integers and rational numbers. It checks every statement of \Cref{lem:certificate} and prints \texttt{OK}. The lists \texttt{h} and \texttt{P} are the coefficients of \Cref{tab:cert}, the lists \texttt{L}, \texttt{R}, \texttt{A}, \texttt{B}, \texttt{U}, \texttt{V} are the coefficient lists of $L$, $R$, $\cA$, $\cB$, $U_j$ and $V_j^*$ in increasing order of degree, and the last two assertions are \Cref{lem:certificate}(e) and~(f).
-
-\begin{lstlisting}
-from fractions import Fraction as Q
-x,y,K,M = Q(4,5),Q(8,9),Q(59341,25000),Q(59514,10000)
-w = [(x*y)**-5,x**-5]
-h = [[999975640,1465971472,2336696032,3823189408,4283204224,5402197504,4704849920],
-     [728444651,1167037446,1861731016,3236104768,3116497280,4718533120,4363542528]]
-P = [[1004969951,11095318091,55816953797,169097470777,343506826694,491690298302,
-      508044661786,377056791490,196737066763,68580152295,14356551537,1366088469],
-     [1002773605,11053316583,55458427515,167314543313,337665351890,479215589382,
-      488927495478,358977002626,185446942265,64126343971,13337280735,1262624669]]
-
-def scale(c,f):
-    return [c*t for t in f]
-
-def add(*fs):
-    assert len(set(map(len,fs))) == 1
-    return list(map(sum,zip(*fs)))
-
-def mul(f,g):
-    v = [0]*(len(f)+len(g)-1)
-    for i,c in enumerate(f):
-        for j,d in enumerate(g):
-            v[i+j] += c*d
-    return v
-
-def pw(f,n):
-    v = [1]
-    for i in range(n):
-        v = mul(f,v)
-    return v
-
-def H(s,A,B):
-    return add(*(scale(c,mul(pw(A,6-i),pw(B,i))) for i,c in enumerate(h[s])))
-
-L = scale(10**9,pw([1,1],11))
-R = mul([420000000,10**9],pw([1,1],10))
-A = add(scale(K,L),scale(-1,P[0]))
-B = add(scale(K,R),scale(-1,P[1]))
-assert min(A)>0 and B[0]<0 and B[-1]>A[-1]
-for s in (0,1):
-    assert min(h[s])>0 and min(P[s])>0 and K**6>1+w[s]
-    U = add(pw(P[s],6),scale(-1,pw(L,6)),scale(-w[s],pw(R,6)))
-    V = add(H(s,A,B),scale(-1,H(0,L,R)),scale(-w[s],H(1,L,scale(1/K,B))))
-    assert len(U)==len(V)==67 and min(U)>0 and min(V)>0
-
-u = 1/(M-2)
-assert 4*x*(x*x-9*x*y+27*y*y)*u**3+12*x*(6*y-x)*u**2+3*(4*x-3*y)*u < 4
-assert M**10*K**12 < Q(6497,500)**11
-print("OK")
-\end{lstlisting}
+\subsection*{Use of AI-assisted tools}
+The results of this paper were obtained with OpenAI's GPT-6.3 Astra and Anthropic's Claude Opus~5.5. The author takes full responsibility for the content.
 
 \begingroup
 \small
