@@ -405,13 +405,13 @@ So $SK$ satisfies (2) and (7), and by (9) it does not leave through the lower le
 Applying Section 4.2 to both, and recalling that $S$ maps $(b,c,d)$ to $(-b,d,c)$, we get
 
 $$
-\beta(x)<b<-\beta(y),\qquad c>\chi(x)\ge a,\quad d>\chi(y)\ge a.
+\beta(x)< b<-\beta(y),\qquad c>\chi(x)\ge a,\quad d>\chi(y)\ge a.
 $$
 
 Since $|L(c)-M(d)|\le1$, the strict monotonicity of (3) and the parameter ranges in (6) give
 
 $$
-\beta(x)+\beta(y)<0,\qquad \chi(y)<D(\chi(x)). \tag{10}
+\beta(x)+\beta(y)<0,\qquad \chi(y)< D(\chi(x)). \tag{10}
 $$
 
 The second inequality also holds with $x$ and $y$ exchanged.
@@ -459,16 +459,16 @@ The result is
 
 $$
 \begin{aligned}
-0.84376095360124491 &<P<0.84376095360124492,\\
-0.00031694164364815 &<P_c<0.00031694164364816,\\
-0.00000829244167301 &<P_g<0.00000829244167327 .
+0.84376095360124491 &< P<0.84376095360124492,\\
+0.00031694164364815 &< P_c<0.00031694164364816,\\
+0.00000829244167301 &< P_g<0.00000829244167327 .
 \end{aligned}
 $$
 
 Adding the enclosures at the internal precision gives
 
 $$
-0.84408618768656608<P+P_c+P_g<0.84408618768656634 .
+0.84408618768656608< P+P_c+P_g<0.84408618768656634 .
 $$
 
 This proves the theorem.

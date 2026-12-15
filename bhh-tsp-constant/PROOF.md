@@ -390,7 +390,7 @@ The strict order is guaranteed by the raw numbers of points. As the vertical lin
 Let $p$ be the probability that one side is feasible at a given $x$. The two sides are independent, so the probability that $x$ is admissible is $p^2$. In this section we prove
 
 $$
- 0.00388<p<0.0076 . \tag{18}
+ 0.00388< p<0.0076 . \tag{18}
 $$
 
 ### 7.1　A lower bound from boundary points

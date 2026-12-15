@@ -35,7 +35,7 @@ In the square take the open rectangle $P$ given in coordinates by
 
 $$
 (kx,ky)=\left(91-\frac{u+v}{D},91-\frac{u-v}{D}\right),
-\qquad 8<u<20,\quad -4<v<4.
+\qquad 8< u<20,\quad -4< v<4.
 $$
 
 It lies in the open cell with index $(90,90)$, where $\rho=28/U$. Its two axes are orthogonal, and its area is $A=2\cdot12\cdot8/(Dk)^2=1/196608$. Let $t=(20-u)/12$, which runs from 0 to 1 along the long side of the rectangle. Define
@@ -91,7 +91,7 @@ On each chart the supremum and the total variation of $g=y_\delta^2$ are uniform
 
 ```math
 \sum_{q\le n}\frac1{q^2}
- \sum_{\substack{0<r<q,\ (r,q)=1\\(r,q)\equiv(\alpha,\beta)\bmod2}}
+ \sum_{\substack{0< r< q,\ (r,q)=1\\(r,q)\equiv(\alpha,\beta)\bmod2}}
  g(r/q)
 =\frac{2}{\pi^2}\log n\int_0^1g(m)\,dm+O(1).
 ```
