@@ -1,0 +1,58 @@
+name: Černý Lean
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'cerny-conjecture/lean/**'
+      - '.github/workflows/lean.yml'
+  pull_request:
+    paths:
+      - 'cerny-conjecture/lean/**'
+      - '.github/workflows/lean.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: cerny-conjecture
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    defaults:
+      run:
+        working-directory: cerny-conjecture/lean
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install elan
+        run: |
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Fetch the Mathlib cache
+        run: lake exe cache get
+      - name: Build
+        run: lake build
+      - name: Check axioms of the main theorems
+        shell: bash
+        run: |
+          {
+            echo "import Solution"
+            for t in Cerny.cerny_main Cerny.cerny_sc Cerny.Rmax_bound Cerny.limsup_Rmax_lt; do
+              echo "#print axioms $t"
+            done
+          } > /tmp/axioms.lean
+          lake env lean /tmp/axioms.lean | tee /tmp/axioms.out
+          python3 - <<'PY'
+          import re
+          from pathlib import Path
+
+          output = Path('/tmp/axioms.out').read_text()
+          allowed = {'propext', 'Classical.choice', 'Quot.sound'}
+          if 'sorryAx' in output:
+              raise SystemExit('sorry found')
+          for group in re.findall(r'axioms:\s*\[([^\]]*)\]', output):
+              extra = {name.strip() for name in group.split(',') if name.strip()} - allowed
+              if extra:
+                  raise SystemExit(f'Unexpected axioms: {sorted(extra)}')
+          PY
